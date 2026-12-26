@@ -1,0 +1,17 @@
+All 12 known bills are right.
+One unit more, from 200 to 201: Rs 2,355 becomes Rs 6,653
+The same units with and without the protected rate, before taxes and fixed charge:
+  100 units: Rs 1,054 protected, Rs 2,244 not protected
+  150 units: Rs 1,704 protected, Rs 4,336 not protected
+  200 units: Rs 2,355 protected, Rs 5,782 not protected
+
+Inputs from readings are the same as in the training table (200 bills checked).
+
+1545 families, a random day from 5 to 27, whole units from the meter
+  average error: simple rule 9.7%, tool 8.0%, tool without the reading of 3 days ago 8.6%
+  real units inside the 80% range: 81%
+
+741 families had not used 200 units yet. The tool said:
+  may cross    139 times, and  47% of them crossed 200
+  safe         188 times, and   4% of them crossed 200
+  will cross   414 times, and  99% of them crossed 200
