@@ -1,0 +1,28 @@
+# This repository is public. Everything named here stays private.
+
+# The teacher's slides are not ours to share
+ML slides/
+
+# LUMS data and the tables made from it: no licence for sharing was found. README.md says where to get the data
+electricity/data/rewdp/
+electricity/data/daily/daily_units.csv
+electricity/model/range_guesses.csv
+electricity/notebook/colab_files.zip
+
+# Readings of real families. make_trial_files.py makes an empty sheet
+electricity/trial/*.xlsx
+electricity/trial/*.csv
+
+# Report and slides, they get names and roll numbers
+electricity/report/
+
+# Personal notes
+SKILLS.md
+CLAUDE.local.md
+
+# Python and program files
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.claude/
+~$*

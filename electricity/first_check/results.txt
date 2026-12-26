@@ -1,0 +1,28 @@
+55 homes, 1545 bills of 30 days. Left out, meter mostly off: homes [30, 53, 55, 58]
+Bills at or under 200 units: 260, 201-300: 245, over 300: 1040
+
+Average error in %, homes never seen          day     5     10     15     20     25
+  simple rule                                      18.0   13.6   10.2    6.9    3.5
+  linear regression                                16.5   11.9    9.0    5.4    2.6
+  SVM                                              15.4   11.2    8.5    5.3    2.6
+  gradient boosting                                16.2   11.4    8.7    5.3    2.6
+  average of the three                             15.8   11.3    8.6    5.3    2.6
+  linear regression, a whole city never seen       16.8   12.0    9.1    5.5    2.6
+
+Average error in units, bills up to 300 units
+  simple rule                                      30.7   23.6   17.3   11.9    6.2
+  average of the three                             30.3   21.9   15.9    9.9    4.7
+
+How sure is the gain? Error of the average model, compared with the simple rule (homes drawn again 2000 times)
+  day  5: 12% smaller error (95% range 8 to 16)
+  day 10: 17% smaller error (95% range 13 to 20)
+  day 15: 15% smaller error (95% range 12 to 18)
+  day 20: 24% smaller error (95% range 21 to 27)
+  day 25: 26% smaller error (95% range 24 to 29)
+
+Will the bill cross 200? Only bills of 100-400 units. Both make the same number of false alarms.
+  day  5: false alarms 15%, crossings caught: simple rule 88%, model 90%
+  day 10: false alarms 11%, crossings caught: simple rule 92%, model 93%
+  day 15: false alarms  8%, crossings caught: simple rule 94%, model 95%
+  day 20: false alarms  4%, crossings caught: simple rule 96%, model 96%
+  day 25: false alarms  2%, crossings caught: simple rule 98%, model 99%
