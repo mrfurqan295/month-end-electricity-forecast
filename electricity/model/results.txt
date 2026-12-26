@@ -1,0 +1,69 @@
+===== compare_models.py =====
+55 homes, 1545 bills of 30 days. Average error in %.
+
+Homes never seen          day     5     10     15     20     25    all   difference from SVM (95% range)
+  simple rule                  18.0   13.6   10.2    6.9    3.5   10.4   +1.80 (+1.43 to +2.13)
+  linear regression            16.6   11.9    9.0    5.4    2.6    9.1   +0.45 (+0.26 to +0.64)
+  KNN                          15.6   11.6    8.9    5.7    2.8    8.9   +0.27 (+0.15 to +0.40)
+  neural network               16.1   11.5    8.9    5.3    2.6    8.9   +0.24 (+0.13 to +0.35)
+  SVM                          15.5   11.3    8.6    5.3    2.6    8.6   +0.00 (+0.00 to +0.00)
+
+A whole city never seen   day     5     10     15     20     25    all   difference from SVM (95% range)
+  simple rule                  18.0   13.6   10.2    6.9    3.5   10.4   +1.68 (+1.33 to +1.99)
+  linear regression            16.8   12.0    9.1    5.5    2.6    9.2   +0.45 (+0.23 to +0.69)
+  KNN                          16.5   12.0    9.1    5.8    2.8    9.2   +0.47 (+0.34 to +0.59)
+  neural network               16.1   11.6    9.0    5.4    2.6    8.9   +0.17 (+0.05 to +0.32)
+  SVM                          16.0   11.3    8.6    5.3    2.6    8.8   +0.00 (+0.00 to +0.00)
+
+
+===== cross_limit.py =====
+Will the bill cross 200 units? 691 bills of 100-400 units, 204 of them did not cross.
+Crossings caught in %, when every method makes the same number of false alarms
+  (in % of the quiet bills):   14.7   10.8    7.8    3.9    2.5
+
+Homes never seen          day     5     10     15     20     25    all   difference from simple rule (95% range)
+  simple rule                  88.9   91.8   94.5   95.9   98.2   93.8   +0.00 (+0.00 to +0.00)
+  logistic regression          89.1   91.2   94.5   96.3   97.3   93.7   -0.16 (-1.32 to +0.99)
+  SVM, yes or no               88.7   89.5   94.0   95.9   97.3   93.1   -0.74 (-1.88 to +0.35)
+  SVM, units                   90.6   93.6   95.3   95.7   98.6   94.7   +0.90 (+0.08 to +1.78)
+
+A whole city never seen   day     5     10     15     20     25    all   difference from simple rule (95% range)
+  simple rule                  88.9   91.8   94.5   95.9   98.2   93.8   +0.00 (+0.00 to +0.00)
+  logistic regression          88.7   88.7   94.0   95.1   97.3   92.8   -1.07 (-2.18 to -0.12)
+  SVM, yes or no               88.1   87.9   93.2   90.3   96.5   91.2   -2.63 (-4.17 to -1.28)
+  SVM, units                   91.0   93.2   94.9   95.7   98.6   94.7   +0.82 (+0.00 to +1.63)
+
+
+===== new_days.py =====
+Average error in %. No training bill has a day in common with the test bill.
+
+New homes and new days    day     5     10     15     20     25    all   difference from SVM (95% range)
+  simple rule                  18.0   13.6   10.2    6.9    3.5   10.4   +1.18 (+0.89 to +1.46)
+  linear regression            17.6   12.6    9.4    5.7    2.7    9.6   +0.32 (+0.19 to +0.47)
+  KNN                          16.8   12.6    9.6    6.2    2.9    9.6   +0.35 (+0.16 to +0.53)
+  neural network               17.1   12.3    9.2    5.7    2.7    9.4   +0.12 (+0.02 to +0.23)
+  SVM                          16.7   12.2    9.1    5.7    2.7    9.3   +0.00 (+0.00 to +0.00)
+
+How often the SVM settings were chosen:
+   6 of 10 times: {'model__C': 0.3, 'model__gamma': 0.01}
+   3 of 10 times: {'model__C': 1, 'model__gamma': 0.01}
+   1 of 10 times: {'model__C': 0.3, 'model__gamma': 0.03}
+
+
+===== past_months.py =====
+Average error in %, all check days together. A change with a minus means the older months helped.
+
+months  bills   test                      last month only   + older months   change (95% range)
+     2   1161   homes never seen                    8.53             8.49   -0.04 (-0.08 to +0.00)
+     2   1161   a whole city never seen             8.69             8.68   -0.01 (-0.05 to +0.03)
+     2   1161   new homes and new days              9.11             9.07   -0.04 (-0.08 to -0.00)
+     3    990   homes never seen                    8.56             8.53   -0.03 (-0.09 to +0.03)
+     3    990   a whole city never seen             8.71             8.70   -0.01 (-0.06 to +0.05)
+     3    990   new homes and new days              9.16             9.12   -0.04 (-0.11 to +0.03)
+     6    540   homes never seen                    8.69             8.41   -0.28 (-0.46 to -0.11)
+     6    540   a whole city never seen             8.79             8.56   -0.24 (-0.42 to -0.05)
+     6    540   new homes and new days              9.51             9.58   +0.07 (-0.13 to +0.27)
+
+Bills with all 12 past months: 2, from 1 home. So 12 months can not be tested with this data.
+
+
