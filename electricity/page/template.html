@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ur-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is mahine kitne units?</title>
+<style>
+  /* The look comes from the electricity meter: grey case, white face plate, black number drums. */
+  :root {
+    color-scheme: light;
+    --case: #c9d3d8; --plate: #fdfefe; --ink: #14252d; --quiet: #4a5f69; --line: #a9b8bf;
+    --drum: #1b2329; --blue: #0a5c8c; --band: #8fc0de;
+    --good: #0b6b3a; --warn: #8a5a00; --bad: #b3261e;
+    --cell: 34px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--case); color: var(--ink); font: 17px/1.5 Roboto, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
+  h1 { font-size: 30px; line-height: 1.12; font-weight: 750; letter-spacing: -0.02em; max-width: 15ch; text-wrap: balance; }
+  h2 { font-size: 21px; line-height: 1.25; font-weight: 700; }
+  button { font: inherit; cursor: pointer; border-radius: 6px; }
+  .plain { background: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 8px 12px; min-height: 44px; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .main { background: var(--ink); color: #fff; border: 0; width: 100%; min-height: 54px; font-weight: 700; font-size: 18px; }
+  .main:hover { background: var(--blue); }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+  .meter { background: var(--plate); border-radius: 18px 18px 6px 6px; padding: 22px 18px 20px; }
+  .field { border: 0; padding: 0; margin-bottom: 22px; min-width: 0; }
+  .field > label, .field > legend { display: block; font-weight: 650; margin-bottom: 2px; padding: 0; }
+  .hint { color: var(--quiet); font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  select, input[type=date], .units { font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 6px; min-height: 48px; padding: 8px 10px; }
+  select { width: 100%; max-width: 300px; }
+  .units { width: 130px; }
+
+  /* Every digit sits on its own black drum, as on a real meter. */
+  .drums {
+    font: 700 28px/1 Roboto, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+    width: calc(var(--cell) * 6 + 2px); height: 50px; border: 0; border-radius: 5px; color: #fff; caret-color: #fff;
+    letter-spacing: calc(var(--cell) - 1ch); padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
+    background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) - 2px), var(--plate) calc(var(--cell) - 2px) var(--cell)),
+                linear-gradient(#0d1215, #2e3940 32%, #2e3940 68%, #0d1215);
+    background-size: calc(var(--cell) * 6 - 2px) 100%; background-repeat: no-repeat;
+  }
+  .drums::placeholder { color: #71828b; opacity: 1; }
+  .choice { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+  .choice input { width: 22px; height: 22px; accent-color: var(--blue); flex: none; }
+  .error { color: var(--bad); font-weight: 650; font-size: 16px; margin-bottom: 14px; }
+  .error:empty { display: none; }
+  .under { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
+  .link { background: none; border: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 2px; }
+
+  .result:focus { outline: none; }
+  .result { background: var(--plate); border-radius: 6px 6px 18px 18px; padding: 24px 18px; margin-top: 6px; }
+  .verdict { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
+  .sign { flex: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 20px; line-height: 34px; text-align: center; }
+  .safe .sign { background: var(--good); } .may .sign { background: var(--warn); } .will .sign { background: var(--bad); }
+  .range { font-size: 46px; line-height: 1.05; font-weight: 750; letter-spacing: -0.03em; }
+  .range small { font-size: 19px; font-weight: 600; letter-spacing: 0; }
+
+  .ruler { position: relative; height: 92px; margin: 14px 0 6px; font-size: 14px; }
+  .track, .used, .band { position: absolute; top: 32px; height: 26px; }
+  .track { left: 0; right: 0; background: #e3eaed; border-radius: 4px; }
+  .used { left: 0; background: var(--blue); border-radius: 4px 0 0 4px; }
+  .band { background: var(--band); border-left: 2px solid var(--plate); }
+  .guess { position: absolute; top: 28px; height: 34px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+  .limit { position: absolute; top: 22px; height: 44px; border-left: 2px dashed var(--bad); }
+  .limit b { position: absolute; bottom: 45px; left: -1px; transform: translateX(-50%); white-space: nowrap; }
+  .tick { position: absolute; top: 64px; transform: translateX(-50%); color: var(--quiet); font-variant-numeric: tabular-nums; }
+  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--quiet); margin-bottom: 20px; }
+  .key i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
+  .key .stick { width: 3px; border-radius: 0; margin-left: 5px; }
+
+  dl { border-top: 1.5px solid var(--line); }
+  dl div { padding: 14px 0; border-bottom: 1.5px solid var(--line); }
+  dt { font-weight: 650; }
+  dd { margin: 0; }
+  dd.big { font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+  dd.more { color: var(--quiet); font-size: 15.5px; }
+  .notes { color: var(--quiet); font-size: 15px; margin-top: 16px; padding-left: 18px; }
+  .notes li { margin-bottom: 5px; }
+  [hidden] { display: none !important; }
+
+  @media (min-width: 860px) {
+    .wrap { padding-top: 36px; }
+    h1 { font-size: 42px; max-width: 20ch; }
+    .both { display: grid; grid-template-columns: 1fr 1.12fr; gap: 8px; align-items: start; }
+    .meter { border-radius: 18px 6px 6px 18px; padding: 28px; }
+    .result { border-radius: 6px 18px 18px 6px; padding: 28px; margin-top: 0; }
+  }
+  @media (max-width: 350px) { :root { --cell: 30px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 data-t="title"></h1>
+    <button class="plain" id="language" type="button"></button>
+  </header>
+
+  <div class="both">
+    <form class="meter" id="form" novalidate>
+      <div class="field">
+        <label for="city" data-t="city"></label>
+        <p class="hint" data-t="cityHint"></p>
+        <select id="city"></select>
+      </div>
+      <div class="field">
+        <label for="first" data-t="first"></label>
+        <p class="hint" data-t="firstHint"></p>
+        <div class="row">
+          <input class="drums" id="first" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+          <input type="date" id="firstDate">
+        </div>
+      </div>
+      <div class="field">
+        <label for="today" data-t="today"></label>
+        <p class="hint" data-t="todayHint"></p>
+        <div class="row">
+          <input class="drums" id="today" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+          <input type="date" id="todayDate">
+        </div>
+      </div>
+      <div class="field">
+        <label for="three"><span data-t="three"></span></label>
+        <p class="hint" id="threeHint"></p>
+        <input class="drums" id="three" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="lastUnits" data-t="last"></label>
+        <p class="hint" data-t="lastHint"></p>
+        <input class="units" id="lastUnits" inputmode="numeric" maxlength="4" autocomplete="off">
+      </div>
+      <fieldset class="field">
+        <legend data-t="protected"></legend>
+        <label class="choice"><input type="radio" name="protected" value="yes" checked><span data-t="yes"></span></label>
+        <label class="choice"><input type="radio" name="protected" value="no"><span data-t="no"></span></label>
+      </fieldset>
+      <div class="field">
+        <label for="kw" data-t="load"></label>
+        <p class="hint" data-t="loadHint"></p>
+        <select id="kw" style="max-width:130px"></select>
+      </div>
+      <p class="error" id="error" role="alert"></p>
+      <button class="main" type="submit" data-t="go"></button>
+      <div class="under">
+        <button class="link" type="button" id="example" data-t="example"></button>
+        <button class="link" type="button" id="clear" data-t="clear"></button>
+      </div>
+    </form>
+
+    <section class="result" id="result" aria-live="polite" tabindex="-1">
+      <div id="empty">
+        <h2 data-t="emptyTitle"></h2>
+        <ul class="notes"><li data-t="empty1"></li><li data-t="empty2"></li><li data-t="empty3"></li></ul>
+      </div>
+      <div id="answer" hidden>
+        <div class="verdict" id="verdict"><span class="sign" aria-hidden="true"></span><h2></h2></div>
+        <p data-t="atEnd"></p>
+        <p class="range"><span id="range"></span> <small>units</small></p>
+        <div class="ruler" id="ruler" aria-hidden="true"></div>
+        <p class="key" id="key"></p>
+        <dl>
+          <div><dt id="safeTitle"></dt><dd class="big" id="safe"></dd><dd class="more" id="safeMore"></dd></div>
+          <div><dt data-t="bill"></dt><dd class="big" id="bill"></dd><dd class="more" data-t="billMore"></dd></div>
+          <div id="jump"><dt data-t="jump"></dt><dd id="jumpText"></dd></div>
+        </dl>
+        <ul class="notes"><li data-t="note1"></li><li id="unusual"></li><li data-t="note2"></li><li data-t="note3"></li></ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script id="engine">/* ENGINE */</script>
+<script>
+// Both languages. {x} is filled in with a number.
+const TEXT = {
+  ur: {
+    other: "English", title: "Is mahine kitne units aur kitna bill?",
+    city: "Sheher", cityHint: "Aap ka sheher list mein nahi? Wo chunein jis ka mausam aap ke sheher jaisa ho.",
+    first: "Mahine ki pehli reading", firstHint: "Pichle bill par likhi hui aakhri (present) reading aur us ki tareekh.",
+    today: "Aaj ki reading", todayHint: "Meter par jo poore units likhe hain. Point ke baad wala hissa chhor dein.",
+    three: "3 din pehle ki reading (zaroori nahi)", threeHint: "{date} ko meter par kya tha? Is se andaza behtar hota hai.",
+    last: "Pichle mahine ke units (zaroori nahi)", lastHint: "Pichle bill par likhe hote hain. Is se andaza behtar hota hai.",
+    protected: "Kya pichle 6 mahinon mein har bill {limit} units ya us se kam tha?",
+    yes: "Haan, sab {limit} ya kam the", no: "Nahi, koi bill {limit} se upar tha",
+    load: "Sanctioned load (kW)", loadHint: "Bill par likha hota hai. Pata na ho to 1 rehne dein.",
+    go: "Hisaab dikhayen", example: "Misaal bhar ke dekhein", clear: "Sab mitayen",
+    emptyTitle: "Readings likhein, phir yahan nazar aayega:",
+    empty1: "mahine ke aakhir tak kitne units ho sakte hain", empty2: "kitna bill ban sakta hai",
+    empty3: "rozana kitne units tak rehna hai",
+    atEnd: "Mahine ke aakhir tak (30 din)", to: "se",
+    safe: "Umeed hai ke {limit} units se neeche rahenge", may: "{limit} units paar ho sakte hain",
+    will: "Isi tarah chala to {limit} units paar ho jayenge",
+    crossed: "{limit} units paar ho chuke hain. ", top: "Aap {last} units se upar hain, sab se mehnge rate par",
+    limit: "hadd {limit}", keyUsed: "ab tak {n}", keyBand: "andaza {a} se {b}", keyGuess: "sab se mumkin {n}",
+    safeTitle: "{limit} se neeche rehne ke liye rozana", topTitle: "Abhi rozana",
+    safeValue: "{n} units ya kam", reached: "Aap hadd par pohanch chuke hain",
+    less: "Abhi rozana {now} units lag rahe hain, yani {cut} units kam karne honge. Is mein 2 din ki gunjaish hai, agar meter reader der se aaye.",
+    fine: "Abhi rozana {now} units lag rahe hain. Mausam badalne par khayal rakhein. Is mein 2 din ki gunjaish hai, agar meter reader der se aaye.",
+    none: "Ab se har unit is hadd se upar jayega.",
+    nowOnly: "Is se neeche koi sasta rate is mahine mumkin nahi.",
+    bill: "Bill ka andaza", billMore: "Fixed charge shamil hai. Tax, surcharge aur adjustment shamil nahi, is liye asli bill zyada hoga.",
+    jump: "Hadd paar karne ka farq",
+    jumpProtected: "{a} units par Rs {ra}, lekin {b} units par Rs {rb}. Us ke baad agle 6 mahine bhi sasta rate nahi milta.",
+    jumpOther: "{a} units par Rs {ra}, lekin {b} units par Rs {rb}, kyun ke naya rate sab units par lagta hai.",
+    note1: "Ye andaza hai. Jin gharon ko model ne pehle nahi dekha tha, un mein 100 mein se 80 dafa asli units is range ke andar the.",
+    unusual: "Aap ka istemal hamare data ke gharon se bohat alag hai, is liye ye andaza kamzor ho sakta hai.",
+    note2: "Rates: IESCO ki list, February 2026, 5 kW tak ke ghar.",
+    note3: "Aap ki readings isi phone mein rehti hain. Ye page unhe kahin nahi bhejta.",
+    eReading: "Pehli aur aaj ki reading dono likhein.", eDate: "Dono tareekhein chunein.",
+    eOrder: "Aaj ki reading pehli reading se zyada honi chahiye.",
+    eEarly: "Pehli reading ke kam az kam 5 din baad hisaab ho sakta hai. Abhi {n} din hue hain.",
+    eLate: "Pehli reading ko {n} din ho gaye. Ye page 30 din ke mahine ke liye hai, is liye naye bill ki reading likhein.",
+    eThree: "3 din pehle ki reading, pehli aur aaj ki reading ke darmiyan honi chahiye.",
+    eLast: "Pichle mahine ke units 1 ya zyada hone chahiyen. Na pata hon to khali chhor dein.",
+  },
+  en: {
+    other: "Roman Urdu", title: "How many units this month, and what bill?",
+    city: "City", cityHint: "Your city is not in the list? Choose the one with the most similar weather.",
+    first: "First reading of the month", firstHint: "The last (present) reading printed on your previous bill, and its date.",
+    today: "Today's reading", todayHint: "The whole units on the meter. Leave out the part after the point.",
+    three: "Reading of 3 days ago (optional)", threeHint: "What did the meter show on {date}? It makes the estimate better.",
+    last: "Units of last month (optional)", lastHint: "Printed on your previous bill. It makes the estimate better.",
+    protected: "Was every bill of the last 6 months {limit} units or less?",
+    yes: "Yes, all were {limit} or less", no: "No, at least one was above {limit}",
+    load: "Sanctioned load (kW)", loadHint: "Printed on the bill. Leave it at 1 if you do not know.",
+    go: "Show my estimate", example: "Try an example", clear: "Clear all",
+    emptyTitle: "Enter your readings to see:",
+    empty1: "how many units you may reach by month end", empty2: "what the bill may be", empty3: "how many units a day are safe",
+    atEnd: "By the end of the month (30 days)", to: "to",
+    safe: "You will probably stay under {limit} units", may: "You may cross {limit} units",
+    will: "At this rate you will cross {limit} units",
+    crossed: "You have already crossed {limit} units. ", top: "You are above {last} units, at the highest rate",
+    limit: "limit {limit}", keyUsed: "so far {n}", keyBand: "range {a} to {b}", keyGuess: "most likely {n}",
+    safeTitle: "To stay under {limit}, use per day", topTitle: "Your use per day",
+    safeValue: "{n} units or less", reached: "You have reached the limit",
+    less: "You now use {now} units a day, so you need to save {cut} units a day. This leaves room for a meter reader who comes up to 2 days late.",
+    fine: "You now use {now} units a day. Watch out when the weather changes. This leaves room for a meter reader who comes up to 2 days late.",
+    none: "From now on every unit is above this limit.",
+    nowOnly: "No cheaper rate can be reached this month.",
+    bill: "Estimated bill", billMore: "With the fixed charge, but without taxes, surcharges and adjustments, so the real bill will be higher.",
+    jump: "What crossing the limit costs",
+    jumpProtected: "{a} units cost Rs {ra}, but {b} units cost Rs {rb}. You then also lose the cheap rate for the next 6 months.",
+    jumpOther: "{a} units cost Rs {ra}, but {b} units cost Rs {rb}, because the new rate counts for all units.",
+    note1: "This is an estimate. For homes the model had never seen, the real units were inside this range 80 times out of 100.",
+    unusual: "Your use is very different from the homes in our data, so this estimate may be weak.",
+    note2: "Rates: IESCO list of February 2026, homes up to 5 kW.",
+    note3: "Your readings stay on this phone. This page does not send them anywhere.",
+    eReading: "Enter both the first reading and today's reading.", eDate: "Choose both dates.",
+    eOrder: "Today's reading must be higher than the first reading.",
+    eEarly: "The estimate works from 5 days after the first reading. So far it is {n} days.",
+    eLate: "The first reading is {n} days old. This page is for a month of 30 days, so enter the reading of your new bill.",
+    eThree: "The reading of 3 days ago must lie between the first reading and today's reading.",
+    eLast: "The units of last month must be 1 or more. Leave it empty if you do not know.",
+  },
+};
+
+const $ = id => document.getElementById(id);
+const FIELDS = ["city", "first", "firstDate", "today", "todayDate", "three", "lastUnits", "kw"];
+let language = "ur", shown = false;
+const RULE = { limit: MODEL.limit, last: Math.max(...MODEL.unprotected.map(s => s[0] || 0)) };    // the limits from settings.py
+const t = (name, values = {}) => TEXT[language][name].replace(/\{(\w+)\}/g, (_, key) => ({ ...RULE, ...values })[key]);
+const whole = n => Math.round(n).toLocaleString("en-US");
+const rupees = n => (Math.round(n / 10) * 10).toLocaleString("en-US");        // to the nearest 10 rupees
+const dayText = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const store = {                                                               // some phones block this for files
+  read() { try { return JSON.parse(localStorage.getItem("units-page")) || {}; } catch { return {}; } },
+  write(values) { try { localStorage.setItem("units-page", JSON.stringify(values)); } catch {} },
+};
+
+function showLanguage() {
+  document.documentElement.lang = language === "ur" ? "ur-Latn" : "en";
+  document.title = t("title");
+  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+  $("language").textContent = t("other");
+  showThreeHint();
+  if (shown) show();
+}
+
+function showThreeHint() {
+  const date = Date.parse($("todayDate").value);
+  const text = isNaN(date) ? "" : new Date(date - 3 * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  $("threeHint").textContent = text ? t("threeHint", { date: text }) : "";
+}
+
+// Reads the form. Gives either the family for estimate() or the text of what has to be fixed.
+function read() {
+  const number = id => $(id).value.trim() === "" ? null : Number($(id).value);
+  const [first, today, three, lastUnits] = ["first", "today", "three", "lastUnits"].map(number);
+  if (first === null || today === null || isNaN(first) || isNaN(today)) return { error: t("eReading") };
+  const days = Math.round((Date.parse($("todayDate").value) - Date.parse($("firstDate").value)) / DAY);
+  if (isNaN(days)) return { error: t("eDate") };
+  if (days < 5) return { error: t("eEarly", { n: Math.max(0, days) }) };
+  if (days > 29) return { error: t("eLate", { n: days }) };
+  if (today <= first) return { error: t("eOrder") };
+  if (three !== null && !(three >= first && three <= today)) return { error: t("eThree") };
+  if (lastUnits !== null && !(lastUnits >= 1)) return { error: t("eLast") };
+  return { family: {
+    city: $("city").value, start: $("firstDate").value, days, used: today - first, last3: three === null ? null : today - three,
+    lastUnits, monthDays: 30, isProtected: document.querySelector("[name=protected]:checked").value === "yes", kw: Number($("kw").value),
+  } };
+}
+
+function show() {
+  const { family, error } = read();
+  $("error").textContent = error || "";
+  shown = !error;
+  $("answer").hidden = !shown;
+  $("empty").hidden = shown;
+  if (error) return false;
+  const r = estimate(family), limit = r.limit;
+
+  // 1. The answer in one sentence
+  const kind = limit === null ? "will" : { safe: "safe", "may cross": "may", "will cross": "will" }[r.answer];
+  $("verdict").className = "verdict " + kind;
+  $("verdict").firstElementChild.textContent = { safe: "✓", may: "?", will: "!" }[kind];
+  const gone = family.isProtected && family.used > MODEL.limit ? t("crossed") : "";
+  $("verdict").lastElementChild.textContent = gone + (limit === null ? t("top") : t(kind, { limit }));
+  $("range").textContent = `${whole(r.low)} ${t("to")} ${whole(r.high)}`;
+
+  // 2. The ruler: units so far, range, most likely value and the limit
+  const end = Math.max(r.high, limit || 0) * 1.12, at = units => (units / end * 100).toFixed(2) + "%";
+  const step = end > 1600 ? 500 : end > 800 ? 200 : 100;
+  let ticks = "";
+  for (let u = 0; u <= end * 0.97; u += step) ticks += `<span class="tick" style="left:${u ? at(u) : "4px"}">${u}</span>`;
+  $("ruler").innerHTML = `<div class="track"></div><div class="used" style="width:${at(family.used)}"></div>
+    <div class="band" style="left:${at(r.low)};width:${at(r.high - r.low)}"></div>
+    <div class="guess" style="left:${at(r.units)}"></div>
+    ${limit === null ? "" : `<div class="limit" style="left:${at(limit)}"><b>${t("limit", { limit })}</b></div>`}${ticks}`;
+  $("key").innerHTML = `<span><i style="background:var(--blue)"></i>${t("keyUsed", { n: whole(family.used) })}</span>
+    <span><i style="background:var(--band)"></i>${t("keyBand", { a: whole(r.low), b: whole(r.high) })}</span>
+    <span><i class="stick" style="background:var(--ink)"></i>${t("keyGuess", { n: whole(r.units) })}</span>`;
+
+  // 3. Safe units per day, always rounded down
+  const now = r.perDayNow.toFixed(1), safe = limit === null ? 0 : Math.floor(r.perDaySafe * 10) / 10;
+  $("safeTitle").textContent = limit === null ? t("topTitle") : t("safeTitle", { limit });
+  $("safe").textContent = limit === null ? `${now} units` : safe > 0 ? t("safeValue", { n: safe.toFixed(1) }) : t("reached");
+  const cut = Number(now) - safe;
+  $("safeMore").textContent = limit === null ? t("nowOnly") : safe <= 0 ? t("none") : cut > 0.05 ? t("less", { now, cut: cut.toFixed(1) }) : t("fine", { now });
+
+  // 4. The bill, and what one unit above the limit costs
+  $("bill").textContent = `Rs ${rupees(r.billLow)} ${t("to")} ${rupees(r.billHigh)}`;
+  $("jump").hidden = limit === null;
+  if (limit !== null) {
+    const cheap = family.isProtected && family.used <= MODEL.limit;
+    $("jumpText").textContent = t(cheap ? "jumpProtected" : "jumpOther", { a: limit, b: limit + 1,
+      ra: rupees(bill(limit, cheap, family.kw)), rb: rupees(bill(limit + 1, cheap, family.kw)) });
+  }
+  const strange = r.perDayNow < MODEL.usual[0] || r.perDayNow > MODEL.usual[1];
+  $("unusual").hidden = !strange;
+  $("unusual").textContent = t("unusual");
+  return true;
+}
+
+function save() {
+  const values = Object.fromEntries(FIELDS.map(id => [id, $(id).value]));
+  values.protected = document.querySelector("[name=protected]:checked").value;
+  store.write({ ...values, language });
+}
+
+function fill(values) {
+  FIELDS.forEach(id => { if (values[id] !== undefined) $(id).value = values[id]; });
+  if (values.protected) document.querySelector(`[name=protected][value=${values.protected}]`).checked = true;
+  $("todayDate").value = dayText(new Date());                                 // today is always today
+  showThreeHint();
+}
+
+$("city").innerHTML = Object.keys(MODEL.normal).map(c => `<option>${c}</option>`).join("");
+$("kw").innerHTML = [1, 2, 3, 4, 5].map(k => `<option>${k}</option>`).join("");
+document.querySelectorAll(".drums, .units").forEach(e => e.addEventListener("input", () => { e.value = e.value.replace(/\D/g, ""); }));
+$("todayDate").addEventListener("change", showThreeHint);
+$("language").addEventListener("click", () => { language = language === "ur" ? "en" : "ur"; showLanguage(); save(); });
+$("form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (show()) { save(); $("result").focus({ preventScroll: true }); $("result").scrollIntoView({ block: "start" }); }
+});
+$("example").addEventListener("click", () => {
+  const start = new Date(); start.setDate(start.getDate() - 12);
+  fill({ city: "Lahore", first: "004512", firstDate: dayText(start), today: "004590", three: "004570", lastUnits: "185", protected: "yes", kw: "1" });
+  $("error").textContent = "";
+});
+$("clear").addEventListener("click", () => {
+  $("form").reset(); $("todayDate").value = dayText(new Date()); $("error").textContent = "";
+  shown = false; $("answer").hidden = true; $("empty").hidden = false; store.write({ language }); showThreeHint();
+});
+
+const saved = store.read();
+if (saved.todayDate !== dayText(new Date())) { delete saved.today; delete saved.three; }   // old readings do not belong to today
+language = saved.language || "ur";
+fill(saved);
+showLanguage();
+</script>
+</body>
+</html>

@@ -1,0 +1,7202 @@
+[
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 247,
+"start": "2026-02-24",
+"last_3": 39,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 441.79757853688324,
+"low": 393.29901577156204,
+"high": 500.2965999538085,
+"bill": 19715.9,
+"bill_low": 16328.78,
+"bill_high": 21975.0,
+"limit": 400,
+"answer": "may cross",
+"per_day_now": 15.4375,
+"per_day_safe": 9.5625
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 21,
+"used": 202,
+"start": "2028-10-24",
+"last_3": 45,
+"last_units": 425,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 298.75143985812156,
+"low": 276.79189692258024,
+"high": 325.6348960597413,
+"bill": 10946.9,
+"bill_low": 10218.7,
+"bill_high": 13085.960000000001,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 9.619047619047619,
+"per_day_safe": 8.909090909090908
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 14,
+"used": 51,
+"start": "2027-04-01",
+"last_3": 10,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 120.44230868787133,
+"low": 102.99442796502959,
+"high": 141.91751280542246,
+"bill": 4669.2,
+"bill_low": 4177.73,
+"bill_high": 5305.22,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.642857142857143,
+"per_day_safe": 8.277777777777779
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 7,
+"used": 44,
+"start": "2028-04-21",
+"last_3": null,
+"last_units": 99,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 207.278045832579,
+"low": 165.60738607796958,
+"high": 265.45357958319187,
+"bill": 7201.700000000001,
+"bill_low": 5099.06,
+"bill_high": 9121.5,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.285714285714286,
+"per_day_safe": 6.24
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 16,
+"used": 743,
+"start": "2028-12-12",
+"last_3": 127,
+"last_units": 2781,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 1413.0199525576954,
+"low": 1246.2057397363371,
+"high": 1614.2314452714952,
+"bill": 67368.6,
+"bill_low": 59486.200000000004,
+"bill_high": 76855.8,
+"limit": null,
+"answer": null,
+"per_day_now": 46.4375,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 10,
+"used": 69,
+"start": "2027-11-17",
+"last_3": 31,
+"last_units": 517,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 252.98511288230054,
+"low": 208.41795365194415,
+"high": 312.2473103198888,
+"bill": 9424.300000000001,
+"bill_low": 7934.8,
+"bill_high": 12575.52,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 6.9,
+"per_day_safe": 5.954545454545454
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 23,
+"used": 81,
+"start": "2027-10-11",
+"last_3": 18,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 116.47356419934795,
+"low": 108.69339724210306,
+"high": 126.36480073096877,
+"bill": 3653.56,
+"bill_low": 3451.19,
+"bill_high": 3942.66,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.5217391304347827,
+"per_day_safe": 13.222222222222221
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 12,
+"used": 66,
+"start": "2028-01-24",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 164.02311233574557,
+"low": 139.83641760189266,
+"high": 194.96683627243223,
+"bill": 3086.64,
+"bill_low": 2774.4,
+"bill_high": 3489.95,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.5,
+"per_day_safe": 6.7
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 16,
+"used": 146,
+"start": "2028-10-28",
+"last_3": 26,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 251.43095897336576,
+"low": 225.18191614858733,
+"high": 283.09258420153617,
+"bill": 10058.1,
+"bill_low": 9197.5,
+"bill_high": 11117.300000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.125,
+"per_day_safe": 3.375
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 19,
+"used": 176,
+"start": "2027-09-13",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 268.2725992779158,
+"low": 246.55754687768666,
+"high": 294.39567317507976,
+"bill": 10620.800000000001,
+"bill_low": 9925.7,
+"bill_high": 11481.4,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.263157894736842,
+"per_day_safe": 1.8461538461538463
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 11,
+"used": 96,
+"start": "2028-03-25",
+"last_3": 43,
+"last_units": 328,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 390.8729460360584,
+"low": 318.7798670247736,
+"high": 484.90513554217074,
+"bill": 16255.86,
+"bill_low": 13630.74,
+"bill_high": 21390.75,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.727272727272727,
+"per_day_safe": 4.9523809523809526
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 5,
+"used": 81,
+"start": "2027-05-15",
+"last_3": 40,
+"last_units": 959,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 793.6532177484911,
+"low": 605.607897550496,
+"high": 1063.8153654352009,
+"bill": 38151.8,
+"bill_low": 26036.100000000002,
+"bill_high": 50895.8,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 16.2,
+"per_day_safe": 4.407407407407407
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 5,
+"used": 49,
+"start": "2026-06-25",
+"last_3": 47,
+"last_units": 507,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 393.40833437202974,
+"low": 302.5305078178204,
+"high": 523.9712687387806,
+"bill": 16328.78,
+"bill_low": 13047.380000000001,
+"bill_high": 24450.28,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.8,
+"per_day_safe": 5.592592592592593
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 23,
+"used": 823,
+"start": "2026-04-09",
+"last_3": 163,
+"last_units": 602,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 1111.0750563648007,
+"low": 1047.8935834758408,
+"high": 1191.4001825729144,
+"bill": 53114.200000000004,
+"bill_low": 50140.600000000006,
+"bill_high": 56890.200000000004,
+"limit": null,
+"answer": null,
+"per_day_now": 35.78260869565217,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 6,
+"used": 67,
+"start": "2027-06-07",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 312.95155090572905,
+"low": 249.11736034146622,
+"high": 403.3868004954888,
+"bill": 12611.98,
+"bill_low": 9291.9,
+"bill_high": 17196.85,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 11.166666666666666,
+"per_day_safe": 5.115384615384615
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 12,
+"used": 878,
+"start": "2026-02-02",
+"last_3": 137,
+"last_units": 3984,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 1964.971660619333,
+"low": 1696.7670391449562,
+"high": 2308.1045217551964,
+"bill": 94098.0,
+"bill_low": 81448.40000000001,
+"bill_high": 110287.6,
+"limit": null,
+"answer": null,
+"per_day_now": 73.16666666666667,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 27,
+"used": 256,
+"start": "2028-10-20",
+"last_3": null,
+"last_units": 456,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 283.3877175340124,
+"low": 277.5903602647146,
+"high": 291.05099250645304,
+"bill": 10417.300000000001,
+"bill_low": 10251.800000000001,
+"bill_high": 10682.1,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 9.481481481481481,
+"per_day_safe": 8.8
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 7,
+"used": 191,
+"start": "2026-02-26",
+"last_3": null,
+"last_units": 1926,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 937.3626114900482,
+"low": 746.8812624613238,
+"high": 1203.2896261938904,
+"bill": 46251.4,
+"bill_low": 37283.4,
+"bill_high": 58806.600000000006,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 27.285714285714285,
+"per_day_safe": 20.36
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 27,
+"used": 70,
+"start": "2027-05-21",
+"last_3": null,
+"last_units": 176,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 79.25416248498809,
+"low": 77.29526663735196,
+"high": 81.84354189106811,
+"bill": 1232.6599999999999,
+"bill_low": 1211.58,
+"bill_high": 1264.28,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.5925925925925926,
+"per_day_safe": 26.0
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 28,
+"used": 894,
+"start": "2026-11-17",
+"last_3": null,
+"last_units": 2052,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 961.1391540786607,
+"low": 946.9273212572857,
+"high": 979.9251591001774,
+"bill": 46709.200000000004,
+"bill_low": 46048.4,
+"bill_high": 47606.0,
+"limit": null,
+"answer": null,
+"per_day_now": 31.928571428571427,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 18,
+"used": 163,
+"start": "2028-12-27",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 272.3470484097016,
+"low": 246.11685065726886,
+"high": 303.9309195870405,
+"bill": 9703.2,
+"bill_low": 8842.6,
+"bill_high": 11883.84,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.055555555555555,
+"per_day_safe": 2.642857142857143
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 26,
+"used": 179,
+"start": "2027-05-20",
+"last_3": 20,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 206.33037068873924,
+"low": 200.54515244307146,
+"high": 213.97759961266988,
+"bill": 7868.6,
+"bill_low": 7703.1,
+"bill_high": 8133.400000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 6.884615384615385,
+"per_day_safe": 3.5
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 17,
+"used": 223,
+"start": "2028-03-13",
+"last_3": 23,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 353.86443043854626,
+"low": 321.87793934802244,
+"high": 392.4136469802555,
+"bill": 14906.84,
+"bill_low": 13740.12,
+"bill_high": 16292.32,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 13.117647058823529,
+"per_day_safe": 5.133333333333334
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 10,
+"used": 26,
+"start": "2026-10-21",
+"last_3": 11,
+"last_units": 114,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 82.60479341014005,
+"low": 68.89327729021909,
+"high": 100.83737967994101,
+"bill": 1674.82,
+"bill_low": 1527.26,
+"bill_high": 2267.01,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.6,
+"per_day_safe": 7.909090909090909
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 29,
+"used": 222,
+"start": "2027-03-05",
+"last_3": 36,
+"last_units": 600,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 232.78121819981934,
+"low": 230.4990793678781,
+"high": 235.79787847829976,
+"bill": 8762.3,
+"bill_low": 8663.0,
+"bill_high": 8861.6,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 7.655172413793103,
+"per_day_safe": 26.0
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 7,
+"used": 72,
+"start": "2027-10-23",
+"last_3": 59,
+"last_units": 731,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 315.1770553218708,
+"low": 253.11513952189864,
+"high": 401.8203937885625,
+"bill": 12284.9,
+"bill_low": 9074.300000000001,
+"bill_high": 16657.9,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.285714285714286,
+"per_day_safe": 9.12
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 26,
+"used": 154,
+"start": "2028-03-10",
+"last_3": 5,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 168.00381729622285,
+"low": 165.03952748640745,
+"high": 171.92218334740997,
+"bill": 3138.68,
+"bill_low": 3099.65,
+"bill_high": 3190.7200000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.923076923076923,
+"per_day_safe": 7.666666666666667
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 21,
+"used": 119,
+"start": "2028-09-28",
+"last_3": 1,
+"last_units": 126,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 148.61380661289508,
+"low": 141.89240113557804,
+"high": 156.84232987010398,
+"bill": 4907.59,
+"bill_low": 4705.22,
+"bill_high": 5138.87,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.666666666666667,
+"per_day_safe": 7.363636363636363
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 13,
+"used": 49,
+"start": "2026-12-07",
+"last_3": 19,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 131.0044226224423,
+"low": 110.5852383620516,
+"high": 156.62794625871354,
+"bill": 2657.31,
+"bill_low": 2397.1099999999997,
+"bill_high": 2995.5699999999997,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.769230769230769,
+"per_day_safe": 7.947368421052632
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 7,
+"used": 103,
+"start": "2026-02-26",
+"last_3": 23,
+"last_units": 210,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 391.0016053309495,
+"low": 317.49988718304223,
+"high": 493.6158118259311,
+"bill": 15455.86,
+"bill_low": 12757.82,
+"bill_high": 20741.300000000003,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 14.714285714285714,
+"per_day_safe": 7.88
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 18,
+"used": 33,
+"start": "2027-01-01",
+"last_3": 1,
+"last_units": 15,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 47.236287559216535,
+"low": 43.821283282744304,
+"high": 51.348305934226964,
+"bill": 1095.3799999999999,
+"bill_low": 1063.76,
+"bill_high": 1137.54,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.8333333333333333,
+"per_day_safe": 11.928571428571429
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 43,
+"start": "2026-06-26",
+"last_3": 0,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 140.7057880523186,
+"low": 116.61552328596565,
+"high": 173.29079159662913,
+"bill": 3087.41,
+"bill_low": 2775.17,
+"bill_high": 3503.73,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.777777777777778,
+"per_day_safe": 6.826086956521739
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 11,
+"used": 32,
+"start": "2028-10-22",
+"last_3": 6,
+"last_units": 232,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 89.38758802042045,
+"low": 75.35697594481378,
+"high": 107.68794627497188,
+"bill": 1338.06,
+"bill_low": 1190.5,
+"bill_high": 1758.08,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.909090909090909,
+"per_day_safe": 8.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 20,
+"used": 199,
+"start": "2026-08-28",
+"last_3": 27,
+"last_units": 588,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 290.8975202236693,
+"low": 269.6883550321505,
+"high": 316.3875542270888,
+"bill": 9982.1,
+"bill_low": 9287.0,
+"bill_high": 11921.36,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.95,
+"per_day_safe": 0.08333333333333333
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 8,
+"used": 127,
+"start": "2028-10-13",
+"last_3": 65,
+"last_units": 128,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 433.44235722511127,
+"low": 356.5602422567605,
+"high": 539.1341122290305,
+"bill": 19365.350000000002,
+"bill_low": 15016.220000000001,
+"bill_high": 25053.579999999998,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 15.875,
+"per_day_safe": 3.0416666666666665
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 11,
+"used": 66,
+"start": "2028-12-03",
+"last_3": null,
+"last_units": 120,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 179.92694183104683,
+"low": 152.07310128938065,
+"high": 216.2571644849719,
+"bill": 2694.8,
+"bill_low": 2330.52,
+"bill_high": 7849.6,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.0,
+"per_day_safe": 6.380952380952381
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 215,
+"start": "2028-06-10",
+"last_3": 77,
+"last_units": 1026,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 513.7116562813164,
+"low": 439.3417071284348,
+"high": 603.4167733034838,
+"bill": 22698.079999999998,
+"bill_low": 18599.050000000003,
+"bill_high": 27260.55,
+"limit": 500,
+"answer": "may cross",
+"per_day_now": 13.4375,
+"per_day_safe": 17.8125
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 18,
+"used": 102,
+"start": "2027-08-12",
+"last_3": 32,
+"last_units": 313,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 206.12588782729617,
+"low": 181.14814340182085,
+"high": 236.2016756532397,
+"bill": 7518.6,
+"bill_low": 2707.81,
+"bill_high": 8511.6,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.666666666666667,
+"per_day_safe": 7.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 10,
+"used": 53,
+"start": "2028-02-19",
+"last_3": 11,
+"last_units": 317,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 160.82147427426537,
+"low": 134.7036175783977,
+"high": 195.55111840879388,
+"bill": 3347.61,
+"bill_low": 3009.35,
+"bill_high": 3802.96,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.3,
+"per_day_safe": 6.681818181818182
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 14,
+"used": 73,
+"start": "2027-04-24",
+"last_3": null,
+"last_units": 156,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 179.20829843027235,
+"low": 152.52269770929527,
+"high": 212.053474964074,
+"bill": 6074.89,
+"bill_low": 5323.2300000000005,
+"bill_high": 8067.200000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.214285714285714,
+"per_day_safe": 7.055555555555555
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 14,
+"used": 104,
+"start": "2028-10-10",
+"last_3": 27,
+"last_units": 197,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 212.22597837729165,
+"low": 185.03342102256124,
+"high": 245.6951273786691,
+"bill": 8767.2,
+"bill_low": 3659.85,
+"bill_high": 9892.6,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 7.428571428571429,
+"per_day_safe": 5.333333333333333
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 14,
+"used": 38,
+"start": "2027-07-26",
+"last_3": null,
+"last_units": 225,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 87.88587472509124,
+"low": 75.35168903333529,
+"high": 103.31320372014571,
+"bill": 2524.7200000000003,
+"bill_low": 2233.0,
+"bill_high": 3577.73,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.7142857142857144,
+"per_day_safe": 9.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 22,
+"used": 98,
+"start": "2027-06-21",
+"last_3": 13,
+"last_units": 339,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 134.50046053798613,
+"low": 126.35553610515669,
+"high": 144.66027367854343,
+"bill": 2109.35,
+"bill_low": 1992.26,
+"bill_high": 2239.45,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.454545454545454,
+"per_day_safe": 10.2
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 7,
+"used": 19,
+"start": "2026-12-05",
+"last_3": 7,
+"last_units": 161,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 90.7088978951741,
+"low": 72.4078637890224,
+"high": 116.25858761890774,
+"bill": 1759.1399999999999,
+"bill_low": 1558.8799999999999,
+"bill_high": 2462.16,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.7142857142857144,
+"per_day_safe": 7.24
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 16,
+"used": 224,
+"start": "2026-05-27",
+"last_3": 10,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 369.9817739746898,
+"low": 333.6368343667064,
+"high": 413.8210813540122,
+"bill": 14690.2,
+"bill_low": 13377.64,
+"bill_high": 17625.300000000003,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 14.0,
+"per_day_safe": 4.75
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 18,
+"used": 39,
+"start": "2026-12-17",
+"last_3": null,
+"last_units": 100,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 66.01184625936453,
+"low": 59.53223771623554,
+"high": 73.81396515443807,
+"bill": 1695.6399999999999,
+"bill_low": 1632.4,
+"bill_high": 1779.96,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.1666666666666665,
+"per_day_safe": 11.5
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 12,
+"used": 88,
+"start": "2027-02-05",
+"last_3": 16,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 204.54793357420033,
+"low": 175.79033524815134,
+"high": 241.33953298351852,
+"bill": 7835.5,
+"bill_low": 2942.76,
+"bill_high": 9027.1,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 7.333333333333333,
+"per_day_safe": 5.6
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 20,
+"used": 273,
+"start": "2027-06-12",
+"last_3": 77,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 470.98662073112195,
+"low": 425.2929944550628,
+"high": 525.9030720387883,
+"bill": 19345.45,
+"bill_low": 17553.75,
+"bill_high": 22505.72,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 13.65,
+"per_day_safe": 10.583333333333334
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 29,
+"used": 98,
+"start": "2028-03-28",
+"last_3": 8,
+"last_units": 297,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 101.58947380027777,
+"low": 100.8296637867872,
+"high": 102.59383368181004,
+"bill": 1680.02,
+"bill_low": 1667.01,
+"bill_high": 1693.03,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.3793103448275863,
+"per_day_safe": 34.0
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 21,
+"used": 217,
+"start": "2027-02-23",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 310.6130997883949,
+"low": 289.3658616372429,
+"high": 336.624533538111,
+"bill": 12139.06,
+"bill_low": 10265.9,
+"bill_high": 13087.02,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.333333333333334,
+"per_day_safe": 7.545454545454546
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 22,
+"used": 56,
+"start": "2027-06-13",
+"last_3": null,
+"last_units": 126,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 77.91420451026677,
+"low": 73.02414183404551,
+"high": 84.01396927122263,
+"bill": 1422.12,
+"bill_low": 1369.42,
+"bill_high": 1485.36,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.5454545454545454,
+"per_day_safe": 14.4
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 22,
+"used": 135,
+"start": "2028-02-05",
+"last_3": 17,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 182.29512894973647,
+"low": 171.74141960857258,
+"high": 195.45961141120614,
+"bill": 5861.62,
+"bill_low": 5572.52,
+"bill_high": 6237.45,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.136363636363637,
+"per_day_safe": 6.5
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 5,
+"used": 139,
+"start": "2026-03-05",
+"last_3": 22,
+"last_units": 1507,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 1258.292445880581,
+"low": 962.9486501340604,
+"high": 1682.6088504622658,
+"bill": 60052.600000000006,
+"bill_low": 46128.600000000006,
+"bill_high": 80112.6,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 27.8,
+"per_day_safe": 2.259259259259259
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 14,
+"used": 37,
+"start": "2027-06-28",
+"last_3": null,
+"last_units": 53,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 77.35429591344592,
+"low": 67.21498811887312,
+"high": 89.83396080558785,
+"bill": 3102.88,
+"bill_low": 2878.48,
+"bill_high": 3394.6000000000004,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.642857142857143,
+"per_day_safe": 9.055555555555555
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 15,
+"used": 116,
+"start": "2027-04-17",
+"last_3": 42,
+"last_units": 152,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 291.4873291129645,
+"low": 246.99893840293996,
+"high": 345.1934287942064,
+"bill": 10332.1,
+"bill_low": 8875.7,
+"bill_high": 13378.7,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.733333333333333,
+"per_day_safe": 4.9411764705882355
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 11,
+"used": 96,
+"start": "2026-12-11",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 259.4276252665728,
+"low": 219.4714310502037,
+"high": 311.5431470063023,
+"bill": 9272.9,
+"bill_low": 7948.900000000001,
+"bill_high": 12175.52,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.727272727272727,
+"per_day_safe": 4.9523809523809526
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 281,
+"start": "2028-10-10",
+"last_3": 67,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 468.9902119358399,
+"low": 425.6036716937136,
+"high": 521.1339137777575,
+"bill": 19267.550000000003,
+"bill_low": 17592.7,
+"bill_high": 22304.62,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 14.05,
+"per_day_safe": 9.916666666666666
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 15,
+"used": 49,
+"start": "2026-05-21",
+"last_3": null,
+"last_units": 93,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 99.82869220564959,
+"low": 86.9429372650813,
+"high": 115.38429285250058,
+"bill": 1654.0,
+"bill_low": 1516.98,
+"bill_high": 2149.15,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.2666666666666666,
+"per_day_safe": 8.882352941176471
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 19,
+"used": 77,
+"start": "2026-01-17",
+"last_3": 12,
+"last_units": 325,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 126.1270801652671,
+"low": 114.56571602892207,
+"high": 140.03532980331892,
+"bill": 1692.26,
+"bill_low": 1549.15,
+"bill_high": 1874.4,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.052631578947368,
+"per_day_safe": 9.461538461538462
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 7,
+"used": 45,
+"start": "2026-12-20",
+"last_3": 30,
+"last_units": 267,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 243.94185874869663,
+"low": 193.16933471097698,
+"high": 314.82431424985856,
+"bill": 9826.400000000001,
+"bill_low": 3763.9300000000003,
+"bill_high": 13484.9,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.428571428571429,
+"per_day_safe": 6.2
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 7,
+"used": 7,
+"start": "2028-04-27",
+"last_3": null,
+"last_units": 14,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 30.849218341571326,
+"low": 24.7625907251186,
+"high": 39.34663144742429,
+"bill": 726.74,
+"bill_low": 663.5,
+"bill_high": 811.06,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.0,
+"per_day_safe": 7.72
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 26,
+"used": 521,
+"start": "2027-04-24",
+"last_3": 106,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 641.7119653689581,
+"low": 616.1599861266623,
+"high": 675.4880177887064,
+"bill": 29567.7,
+"bill_low": 28479.600000000002,
+"bill_high": 30948.75,
+"limit": 600,
+"answer": "will cross",
+"per_day_now": 20.03846153846154,
+"per_day_safe": 13.166666666666666
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 9,
+"used": 20,
+"start": "2026-11-05",
+"last_3": 7,
+"last_units": 125,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 74.28195417291742,
+"low": 60.89823685045541,
+"high": 92.38505435127624,
+"bill": 979.9599999999999,
+"bill_low": 842.9399999999999,
+"bill_high": 1169.6799999999998,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.2222222222222223,
+"per_day_safe": 7.826086956521739
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 10,
+"used": 17,
+"start": "2026-04-18",
+"last_3": null,
+"last_units": 57,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 63.80482240054602,
+"low": 52.46717697915739,
+"high": 78.88080644446617,
+"bill": 2536.16,
+"bill_low": 2266.88,
+"bill_high": 2872.76,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.7,
+"per_day_safe": 8.318181818181818
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 13,
+"used": 29,
+"start": "2028-01-10",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 68.84631867673102,
+"low": 58.92454498283576,
+"high": 81.29690433760969,
+"bill": 2923.36,
+"bill_low": 2698.96,
+"bill_high": 3192.6400000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.230769230769231,
+"per_day_safe": 9.0
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 11,
+"used": 439,
+"start": "2028-07-13",
+"last_3": 54,
+"last_units": 3285,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 1084.7423430509734,
+"low": 926.8656901252984,
+"high": 1290.6634598918006,
+"bill": 53912.0,
+"bill_low": 46454.4,
+"bill_high": 63635.200000000004,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 39.90909090909091,
+"per_day_safe": 12.428571428571429
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 19,
+"used": 213,
+"start": "2026-04-21",
+"last_3": 14,
+"last_units": 135,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 292.45539364606554,
+"low": 273.7566894802874,
+"high": 314.9498192500617,
+"bill": 11065.2,
+"bill_low": 10469.4,
+"bill_high": 13084.9,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 11.210526315789474,
+"per_day_safe": 6.6923076923076925
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 19,
+"used": 456,
+"start": "2026-11-20",
+"last_3": 75,
+"last_units": 1146,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 741.4698492088495,
+"low": 674.2885539731433,
+"high": 822.2885323786412,
+"bill": 37000.200000000004,
+"bill_low": 30231.9,
+"bill_high": 40823.4,
+"limit": 700,
+"answer": "may cross",
+"per_day_now": 24.0,
+"per_day_safe": 18.76923076923077
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 7,
+"used": 32,
+"start": "2028-07-11",
+"last_3": 19,
+"last_units": 330,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 164.6712211764145,
+"low": 130.81181718440644,
+"high": 211.94162465244324,
+"bill": 3399.65,
+"bill_low": 2957.31,
+"bill_high": 8767.2,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 4.571428571428571,
+"per_day_safe": 6.72
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 19,
+"used": 763,
+"start": "2026-11-25",
+"last_3": 236,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 1412.4804198374018,
+"low": 1259.6343803840894,
+"high": 1596.3532611244705,
+"bill": 70021.40000000001,
+"bill_low": 62847.0,
+"bill_high": 78706.20000000001,
+"limit": null,
+"answer": null,
+"per_day_now": 40.1578947368421,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 10,
+"used": 97,
+"start": "2027-12-05",
+"last_3": 10,
+"last_units": null,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 254.22071147450004,
+"low": 216.13675798052128,
+"high": 304.8620090160048,
+"bill": 9107.4,
+"bill_low": 7849.6,
+"bill_high": 11920.300000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.7,
+"per_day_safe": 4.681818181818182
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 5,
+"used": 3,
+"start": "2026-05-08",
+"last_3": 0,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 27.345052016372712,
+"low": 20.921208009719663,
+"high": 36.574101116953784,
+"bill": 1155.88,
+"bill_low": 1021.24,
+"bill_high": 1380.2800000000002,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 0.6,
+"per_day_safe": 7.296296296296297
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 29,
+"used": 141,
+"start": "2026-05-07",
+"last_3": 10,
+"last_units": 400,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 145.22818200812677,
+"low": 144.33317198510144,
+"high": 146.41125691466334,
+"bill": 4491.95,
+"bill_low": 4463.04,
+"bill_high": 4520.86,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.862068965517241,
+"per_day_safe": 19.666666666666668
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 7,
+"used": 68,
+"start": "2026-08-16",
+"last_3": 5,
+"last_units": 757,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 344.05495660989374,
+"low": 273.60217704723516,
+"high": 442.41260391876693,
+"bill": 13742.24,
+"bill_low": 10119.4,
+"bill_high": 18715.9,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.714285714285714,
+"per_day_safe": 5.28
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 6,
+"used": 12,
+"start": "2026-10-24",
+"last_3": 3,
+"last_units": 153,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 88.12767008811771,
+"low": 68.3695177946164,
+"high": 116.11946286093345,
+"bill": 1127.52,
+"bill_low": 916.7199999999999,
+"bill_high": 1562.16,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.0,
+"per_day_safe": 7.230769230769231
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 27,
+"used": 151,
+"start": "2028-06-01",
+"last_3": null,
+"last_units": 268,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 169.0039492981383,
+"low": 165.192922467954,
+"high": 174.04158026866997,
+"bill": 2851.69,
+"bill_low": 2799.65,
+"bill_high": 2916.74,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.592592592592593,
+"per_day_safe": 9.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 7,
+"used": 38,
+"start": "2027-12-07",
+"last_3": 18,
+"last_units": 86,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 160.15179970997087,
+"low": 128.97708753006953,
+"high": 203.67416127725758,
+"bill": 5525.6,
+"bill_low": 4629.389999999999,
+"bill_high": 7802.400000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.428571428571429,
+"per_day_safe": 6.48
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 28,
+"used": 234,
+"start": "2026-12-04",
+"last_3": 5,
+"last_units": 617,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 242.53176743827095,
+"low": 240.72578620172604,
+"high": 244.91901565635226,
+"bill": 8743.3,
+"bill_low": 8677.1,
+"bill_high": 8809.5,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 8.357142857142858,
+"per_day_safe": 16.5
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 29,
+"used": 130,
+"start": "2027-03-23",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 134.4843507331032,
+"low": 133.53511561380748,
+"high": 135.73910344106287,
+"bill": 2696.34,
+"bill_low": 2696.34,
+"bill_high": 2722.36,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.482758620689655,
+"per_day_safe": 23.333333333333332
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 19,
+"used": 84,
+"start": "2028-03-24",
+"last_3": null,
+"last_units": 134,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 135.5590066343557,
+"low": 123.42532296736965,
+"high": 150.15575313238136,
+"bill": 4531.76,
+"bill_low": 4155.93,
+"bill_high": 4936.5,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.421052631578948,
+"per_day_safe": 8.923076923076923
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 14,
+"used": 52,
+"start": "2028-05-14",
+"last_3": 14,
+"last_units": 300,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 154.91324359537475,
+"low": 129.0555491583453,
+"high": 186.739416347548,
+"bill": 5381.05,
+"bill_low": 4629.389999999999,
+"bill_high": 6306.17,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.7142857142857144,
+"per_day_safe": 8.222222222222221
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 23,
+"used": 116,
+"start": "2028-09-22",
+"last_3": 19,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 154.19517986303225,
+"low": 145.81810011354796,
+"high": 164.8452954327555,
+"bill": 5352.14,
+"bill_low": 5120.86,
+"bill_high": 5670.15,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.043478260869565,
+"per_day_safe": 9.333333333333334
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 22,
+"used": 69,
+"start": "2028-10-19",
+"last_3": null,
+"last_units": 246,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 91.63465264966129,
+"low": 86.5838249976931,
+"high": 97.93495237280189,
+"bill": 1769.6799999999998,
+"bill_low": 1716.98,
+"bill_high": 1832.9199999999998,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.1363636363636362,
+"per_day_safe": 13.1
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 10,
+"used": 157,
+"start": "2026-12-25",
+"last_3": 29,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 416.8868103647927,
+"low": 353.93379923281765,
+"high": 500.59718902524486,
+"bill": 18742.15,
+"bill_low": 14906.84,
+"bill_high": 23525.22,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 15.7,
+"per_day_safe": 1.9545454545454546
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 29,
+"used": 111,
+"start": "2026-11-27",
+"last_3": 18,
+"last_units": 261,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 116.17284835671086,
+"low": 115.07787394029555,
+"high": 117.62024751653438,
+"bill": 1862.16,
+"bill_low": 1849.15,
+"bill_high": 1888.18,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.8275862068965516,
+"per_day_safe": 29.666666666666668
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 27,
+"used": 258,
+"start": "2027-03-07",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 289.7332398506216,
+"low": 283.0160342821801,
+"high": 298.6124223688334,
+"bill": 9949.0,
+"bill_low": 9717.300000000001,
+"bill_high": 10246.9,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 9.555555555555555,
+"per_day_safe": 8.4
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 25,
+"used": 752,
+"start": "2026-05-16",
+"last_3": null,
+"last_units": 530,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 915.240229821061,
+"low": 880.6859836769751,
+"high": 960.9159881652771,
+"bill": 45888.0,
+"bill_low": 44283.200000000004,
+"bill_high": 48059.200000000004,
+"limit": null,
+"answer": null,
+"per_day_now": 30.08,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 17,
+"used": 295,
+"start": "2027-10-20",
+"last_3": 35,
+"last_units": 754,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 469.372503798812,
+"low": 426.75156760933874,
+"high": 520.7380535156774,
+"bill": 20767.550000000003,
+"bill_low": 19131.65,
+"bill_high": 24329.62,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 17.352941176470587,
+"per_day_safe": 7.0
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 29,
+"used": 491,
+"start": "2028-08-25",
+"last_3": 60,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 509.57257312868165,
+"low": 505.6411815585951,
+"high": 514.7693090251322,
+"bill": 23212.2,
+"bill_low": 23051.32,
+"bill_high": 23413.3,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 16.93103448275862,
+"per_day_safe": 3.0
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 17,
+"used": 46,
+"start": "2026-09-18",
+"last_3": 10,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 81.76000986632154,
+"low": 73.01938238524842,
+"high": 92.29396748376475,
+"bill": 1864.28,
+"bill_low": 1769.42,
+"bill_high": 1969.6799999999998,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.7058823529411766,
+"per_day_safe": 10.266666666666667
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 11,
+"used": 135,
+"start": "2026-10-19",
+"last_3": null,
+"last_units": 538,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 339.713430154138,
+"low": 289.6633265648834,
+"high": 404.99460402061493,
+"bill": 13996.4,
+"bill_low": 10999.0,
+"bill_high": 17774.75,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 12.272727272727273,
+"per_day_safe": 7.857142857142857
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 17,
+"used": 166,
+"start": "2027-12-06",
+"last_3": 57,
+"last_units": 791,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 351.14738241797613,
+"low": 305.89280041811435,
+"high": 405.6869277554151,
+"bill": 14797.460000000001,
+"bill_low": 13156.76,
+"bill_high": 18313.7,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 9.764705882352942,
+"per_day_safe": 8.933333333333334
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 8,
+"used": 67,
+"start": "2026-04-28",
+"last_3": null,
+"last_units": 654,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 366.1953832992927,
+"low": 291.1314330506714,
+"high": 469.38766205709766,
+"bill": 15344.36,
+"bill_low": 11382.1,
+"bill_high": 20767.550000000003,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.375,
+"per_day_safe": 5.541666666666667
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 11,
+"used": 185,
+"start": "2027-12-19",
+"last_3": 26,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 441.159625019952,
+"low": 378.5315123554343,
+"high": 522.8465031398094,
+"bill": 19676.95,
+"bill_low": 15818.34,
+"bill_high": 24410.059999999998,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 16.818181818181817,
+"per_day_safe": 0.7142857142857143
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 16,
+"used": 92,
+"start": "2027-09-05",
+"last_3": 32,
+"last_units": 65,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 196.27252872141497,
+"low": 170.3118991444062,
+"high": 227.58626956299355,
+"bill": 6866.36,
+"bill_low": 6114.7,
+"bill_high": 8946.8,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.75,
+"per_day_safe": 6.75
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 25,
+"used": 455,
+"start": "2027-01-21",
+"last_3": 96,
+"last_units": 228,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 573.7167412487331,
+"low": 548.5871056005283,
+"high": 606.9345160009123,
+"bill": 25111.28,
+"bill_low": 24105.78,
+"bill_high": 27427.95,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 18.2,
+"per_day_safe": 6.428571428571429
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 6,
+"used": 219,
+"start": "2027-01-27",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 1001.028800013391,
+"low": 798.061283594149,
+"high": 1288.5771787698998,
+"bill": 50622.200000000004,
+"bill_low": 41040.600000000006,
+"bill_high": 64215.8,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 36.5,
+"per_day_safe": 18.5
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 11,
+"used": 74,
+"start": "2027-02-18",
+"last_3": 1,
+"last_units": 496,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 204.83847947302922,
+"low": 172.8499604679252,
+"high": 246.56163129786637,
+"bill": 8185.5,
+"bill_low": 6201.43,
+"bill_high": 9575.7,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.7272727272727275,
+"per_day_safe": 6.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 7,
+"used": 16,
+"start": "2026-02-16",
+"last_3": 0,
+"last_units": 154,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 70.79202545063463,
+"low": 56.80839502330547,
+"high": 90.31427848602597,
+"bill": 2693.24,
+"bill_low": 2379.08,
+"bill_high": 3119.6000000000004,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.2857142857142856,
+"per_day_safe": 7.36
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 17,
+"used": 104,
+"start": "2028-10-25",
+"last_3": 1,
+"last_units": 185,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 175.0647145292536,
+"low": 157.6947473768115,
+"high": 195.99850883594576,
+"bill": 3529.75,
+"bill_low": 3308.58,
+"bill_high": 3802.96,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.117647058823529,
+"per_day_safe": 6.4
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 5,
+"used": 44,
+"start": "2026-04-07",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 274.41824978706836,
+"low": 213.61858947323174,
+"high": 361.7682928070895,
+"bill": 9769.4,
+"bill_low": 7783.400000000001,
+"bill_high": 13998.52,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.8,
+"per_day_safe": 5.777777777777778
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 5,
+"used": 23,
+"start": "2027-11-19",
+"last_3": 17,
+"last_units": 103,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 145.73008283821392,
+"low": 113.34572372712749,
+"high": 192.25625003927388,
+"bill": 1952.46,
+"bill_low": 1523.13,
+"bill_high": 2550.92,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.6,
+"per_day_safe": 6.555555555555555
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 27,
+"used": 391,
+"start": "2028-01-25",
+"last_3": 28,
+"last_units": 661,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 423.51756001772196,
+"low": 416.6343316977843,
+"high": 432.6162008058482,
+"bill": 17514.800000000003,
+"bill_low": 17242.15,
+"bill_high": 17865.350000000002,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 14.481481481481481,
+"per_day_safe": 1.8
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 7,
+"used": 114,
+"start": "2026-11-22",
+"last_3": 75,
+"last_units": 553,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 597.9368839170504,
+"low": 474.42995970330173,
+"high": 770.3623093925024,
+"bill": 25401.559999999998,
+"bill_low": 19462.300000000003,
+"bill_high": 37694.0,
+"limit": 500,
+"answer": "may cross",
+"per_day_now": 16.285714285714285,
+"per_day_safe": 15.44
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 26,
+"used": 294,
+"start": "2028-06-21",
+"last_3": 14,
+"last_units": 585,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 321.82869862858587,
+"low": 315.93799568522553,
+"high": 329.61536319642335,
+"bill": 13340.12,
+"bill_low": 13121.36,
+"bill_high": 13631.800000000001,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 11.307692307692308,
+"per_day_safe": 1.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 27,
+"used": 204,
+"start": "2028-12-25",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 226.83434418136835,
+"low": 222.00083255101424,
+"high": 233.2235534340147,
+"bill": 9263.7,
+"bill_low": 9098.2,
+"bill_high": 9462.3,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 7.555555555555555,
+"per_day_safe": 19.2
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 23,
+"used": 174,
+"start": "2028-08-28",
+"last_3": 14,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 211.7183656626205,
+"low": 203.44586221299548,
+"high": 222.2355292117516,
+"bill": 8067.200000000001,
+"bill_low": 7769.3,
+"bill_high": 8398.2,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.565217391304348,
+"per_day_safe": 2.888888888888889
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 22,
+"used": 142,
+"start": "2026-08-24",
+"last_3": null,
+"last_units": 211,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 192.84200946399443,
+"low": 181.49682863630392,
+"high": 206.99375736610813,
+"bill": 6179.63,
+"bill_low": 5832.71,
+"bill_high": 7551.700000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.454545454545454,
+"per_day_safe": 5.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 25,
+"used": 108,
+"start": "2028-10-23",
+"last_3": 10,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 126.237490284567,
+"low": 122.37702813602623,
+"high": 131.34046765697082,
+"bill": 1692.26,
+"bill_low": 1640.22,
+"bill_high": 1757.31,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.32,
+"per_day_safe": 13.142857142857142
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 28,
+"used": 78,
+"start": "2027-04-18",
+"last_3": 3,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 81.38164215705865,
+"low": 80.6658253783497,
+"high": 82.32784929081322,
+"bill": 2917.6400000000003,
+"bill_low": 2917.6400000000003,
+"bill_high": 2940.08,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.7857142857142856,
+"per_day_safe": 30.5
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 10,
+"used": 17,
+"start": "2026-02-10",
+"last_3": null,
+"last_units": 93,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 58.91902947454793,
+"low": 48.76488149970978,
+"high": 72.42128388087019,
+"bill": 2148.96,
+"bill_low": 1924.5600000000002,
+"bill_high": 2440.6800000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.7,
+"per_day_safe": 8.318181818181818
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 29,
+"used": 431,
+"start": "2028-04-24",
+"last_3": 72,
+"last_units": 667,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 449.7687157712562,
+"low": 445.79580526212936,
+"high": 455.02033375132703,
+"bill": 19527.5,
+"bill_low": 19371.7,
+"bill_high": 19722.25,
+"limit": 500,
+"answer": "safe",
+"per_day_now": 14.862068965517242,
+"per_day_safe": 23.0
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 29,
+"used": 147,
+"start": "2027-02-25",
+"last_3": null,
+"last_units": 186,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 152.33523596578323,
+"low": 151.20588778365595,
+"high": 153.82807231470048,
+"bill": 4994.32,
+"bill_low": 4965.41,
+"bill_high": 5052.14,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.068965517241379,
+"per_day_safe": 17.666666666666668
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 24,
+"used": 120,
+"start": "2026-10-27",
+"last_3": 19,
+"last_units": 268,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 154.98346077159908,
+"low": 147.44452102985505,
+"high": 164.75505881810795,
+"bill": 2369.55,
+"bill_low": 2265.4700000000003,
+"bill_high": 2499.65,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.0,
+"per_day_safe": 10.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 64,
+"start": "2026-05-03",
+"last_3": 40,
+"last_units": 329,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 318.93270402339425,
+"low": 256.07669047548325,
+"high": 403.9530823423821,
+"bill": 13230.74,
+"bill_low": 9873.6,
+"bill_high": 17735.800000000003,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 7.111111111111111,
+"per_day_safe": 10.26086956521739
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 8,
+"used": 8,
+"start": "2027-12-21",
+"last_3": 0,
+"last_units": 28,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 31.378011918502754,
+"low": 25.512794667450617,
+"high": 39.4410719032359,
+"bill": 1326.74,
+"bill_low": 1274.04,
+"bill_high": 1411.06,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.0,
+"per_day_safe": 8.0
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 22,
+"used": 369,
+"start": "2028-06-13",
+"last_3": 86,
+"last_units": 556,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 559.4023095576439,
+"low": 516.9148340484164,
+"high": 612.4003226819719,
+"bill": 23157.98,
+"bill_low": 21468.739999999998,
+"bill_high": 26287.2,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 16.772727272727273,
+"per_day_safe": 13.1
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 21,
+"used": 71,
+"start": "2028-10-10",
+"last_3": 11,
+"last_units": 84,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 101.3745242577307,
+"low": 94.48045972946737,
+"high": 109.81442131482027,
+"bill": 1667.01,
+"bill_low": 1390.7599999999998,
+"bill_high": 1784.1,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.380952380952381,
+"per_day_safe": 11.727272727272727
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 212,
+"start": "2026-01-03",
+"last_3": null,
+"last_units": 1157,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 418.32983523114615,
+"low": 366.96009778637887,
+"high": 480.2920708030432,
+"bill": 18781.1,
+"bill_low": 15380.82,
+"bill_high": 21196.0,
+"limit": 400,
+"answer": "may cross",
+"per_day_now": 13.25,
+"per_day_safe": 11.75
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 316,
+"start": "2028-06-22",
+"last_3": 84,
+"last_units": 1238,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 669.3328437650379,
+"low": 581.3639109420687,
+"high": 775.4410703146839,
+"bill": 30697.65,
+"bill_low": 26067.82,
+"bill_high": 39280.0,
+"limit": 600,
+"answer": "may cross",
+"per_day_now": 19.75,
+"per_day_safe": 17.75
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 15,
+"used": 91,
+"start": "2026-04-14",
+"last_3": 22,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 198.60033583285494,
+"low": 171.32220808848405,
+"high": 231.53031653963575,
+"bill": 6053.09,
+"bill_low": 5243.61,
+"bill_high": 8029.200000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.066666666666666,
+"per_day_safe": 6.411764705882353
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 20,
+"used": 189,
+"start": "2027-01-05",
+"last_3": null,
+"last_units": 344,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 284.76860789824104,
+"low": 262.6660286324251,
+"high": 311.3323831322715,
+"bill": 10133.5,
+"bill_low": 9405.300000000001,
+"bill_high": 12139.06,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.45,
+"per_day_safe": 0.9166666666666666
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 22,
+"used": 53,
+"start": "2027-11-23",
+"last_3": null,
+"last_units": 57,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 72.90541513012931,
+"low": 68.4636053652833,
+"high": 78.44603832300297,
+"bill": 969.42,
+"bill_low": 916.7199999999999,
+"bill_high": 1022.1199999999999,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.409090909090909,
+"per_day_safe": 14.7
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 8,
+"used": 13,
+"start": "2027-10-08",
+"last_3": 3,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 44.876988244040646,
+"low": 36.879496326750726,
+"high": 55.87133922821939,
+"bill": 1074.3,
+"bill_low": 989.98,
+"bill_high": 1190.24,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.625,
+"per_day_safe": 7.791666666666667
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 12,
+"used": 131,
+"start": "2027-11-24",
+"last_3": 24,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 303.5332327181044,
+"low": 260.96155210359444,
+"high": 357.99815018416876,
+"bill": 11883.84,
+"bill_low": 9339.1,
+"bill_high": 13852.68,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.916666666666666,
+"per_day_safe": 8.45
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 7,
+"used": 30,
+"start": "2027-10-21",
+"last_3": 4,
+"last_units": 280,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 159.82293611527712,
+"low": 126.69045114696006,
+"high": 206.07850319452862,
+"bill": 3034.6,
+"bill_low": 2605.27,
+"bill_high": 8218.6,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 4.285714285714286,
+"per_day_safe": 6.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 14,
+"used": 69,
+"start": "2026-08-25",
+"last_3": 3,
+"last_units": 49,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 131.1824786248879,
+"low": 115.55868254727858,
+"high": 150.41256250655994,
+"bill": 2657.31,
+"bill_low": 2462.16,
+"bill_high": 2904.5,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.928571428571429,
+"per_day_safe": 7.277777777777778
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 12,
+"used": 207,
+"start": "2026-03-16",
+"last_3": 82,
+"last_units": 163,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 595.7092056107265,
+"low": 499.7972245246426,
+"high": 718.4160862989136,
+"bill": 25321.12,
+"bill_low": 20475.0,
+"bill_high": 35239.6,
+"limit": 500,
+"answer": "may cross",
+"per_day_now": 17.25,
+"per_day_safe": 14.65
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 8,
+"used": 132,
+"start": "2026-11-14",
+"last_3": null,
+"last_units": 1232,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 452.2540822852455,
+"low": 371.9067980641845,
+"high": 562.7094916170317,
+"bill": 19105.4,
+"bill_low": 14763.12,
+"bill_high": 24668.86,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 16.5,
+"per_day_safe": 2.8333333333333335
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 19,
+"used": 761,
+"start": "2028-12-04",
+"last_3": 130,
+"last_units": 2765,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 1210.2545872171552,
+"low": 1104.5288682192436,
+"high": 1337.441974072556,
+"bill": 58462.0,
+"bill_low": 53506.0,
+"bill_high": 64456.4,
+"limit": null,
+"answer": null,
+"per_day_now": 40.05263157894737,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 17,
+"used": 143,
+"start": "2026-12-06",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 253.50737195317112,
+"low": 226.49664752200323,
+"high": 286.0599349116634,
+"bill": 9807.4,
+"bill_low": 8880.6,
+"bill_high": 10866.6,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.411764705882353,
+"per_day_safe": 3.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 32,
+"start": "2026-02-23",
+"last_3": null,
+"last_units": 110,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 64.70099455086944,
+"low": 56.55945989409504,
+"high": 74.52132288838963,
+"bill": 2558.6000000000004,
+"bill_low": 2379.08,
+"bill_high": 2783.0,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.0,
+"per_day_safe": 10.5
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 6,
+"used": 19,
+"start": "2026-10-24",
+"last_3": null,
+"last_units": 260,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 107.10300524096508,
+"low": 84.23677811157555,
+"high": 139.49807345351925,
+"bill": 2045.07,
+"bill_low": 1485.36,
+"bill_high": 2461.39,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.1666666666666665,
+"per_day_safe": 6.961538461538462
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 6,
+"used": 35,
+"start": "2026-04-09",
+"last_3": 7,
+"last_units": 469,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 257.15733614448345,
+"low": 199.49868882767313,
+"high": 338.8435628360287,
+"bill": 9206.7,
+"bill_low": 6353.09,
+"bill_high": 13159.94,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.833333333333333,
+"per_day_safe": 6.346153846153846
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 11,
+"used": 318,
+"start": "2026-06-19",
+"last_3": 70,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 778.3944852170748,
+"low": 665.8332738706272,
+"high": 925.2099257770476,
+"bill": 40096.600000000006,
+"bill_low": 31247.100000000002,
+"bill_high": 47035.0,
+"limit": 700,
+"answer": "may cross",
+"per_day_now": 28.90909090909091,
+"per_day_safe": 18.19047619047619
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 15,
+"used": 76,
+"start": "2026-06-18",
+"last_3": 4,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 136.78691266837495,
+"low": 121.37661532943723,
+"high": 155.39012469276668,
+"bill": 5460.67,
+"bill_low": 4998.110000000001,
+"bill_high": 5981.05,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.066666666666666,
+"per_day_safe": 7.294117647058823
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 27,
+"used": 281,
+"start": "2026-08-17",
+"last_3": 58,
+"last_units": 183,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 325.76336582570553,
+"low": 316.2879787677805,
+"high": 338.2884687514359,
+"bill": 12285.960000000001,
+"bill_low": 11921.36,
+"bill_high": 12723.48,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 10.407407407407407,
+"per_day_safe": 3.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 7,
+"used": 52,
+"start": "2026-06-13",
+"last_3": null,
+"last_units": 283,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 248.62605676113117,
+"low": 198.44455521018136,
+"high": 318.68339816933354,
+"bill": 9641.9,
+"bill_low": 6924.18,
+"bill_high": 13230.74,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 7.428571428571429,
+"per_day_safe": 5.92
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 21,
+"used": 529,
+"start": "2027-08-23",
+"last_3": 22,
+"last_units": 1593,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 652.5892601606953,
+"low": 624.5383735914578,
+"high": 686.9299011619335,
+"bill": 29353.05,
+"bill_low": 28181.25,
+"bill_high": 30775.95,
+"limit": 600,
+"answer": "will cross",
+"per_day_now": 25.19047619047619,
+"per_day_safe": 6.454545454545454
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 28,
+"used": 153,
+"start": "2027-01-09",
+"last_3": 19,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 164.86655614048507,
+"low": 162.35467593662597,
+"high": 168.1869015678654,
+"bill": 5670.15,
+"bill_low": 5583.42,
+"bill_high": 5756.88,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.464285714285714,
+"per_day_safe": 11.75
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 24,
+"used": 41,
+"start": "2026-06-12",
+"last_3": null,
+"last_units": 141,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 52.144356809737566,
+"low": 49.74274666036909,
+"high": 55.257204219049264,
+"bill": 2541.88,
+"bill_low": 2497.0,
+"bill_high": 2609.2,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.7083333333333333,
+"per_day_safe": 19.875
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 134,
+"start": "2028-07-12",
+"last_3": 66,
+"last_units": 1309,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 523.1934651918276,
+"low": 427.2342205175505,
+"high": 652.9899766933513,
+"bill": 23735.059999999998,
+"bill_low": 18631.65,
+"bill_high": 30028.05,
+"limit": 500,
+"answer": "may cross",
+"per_day_now": 14.88888888888889,
+"per_day_safe": 15.91304347826087
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 22,
+"used": 36,
+"start": "2026-11-28",
+"last_3": null,
+"last_units": 35,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 48.9325665213351,
+"low": 46.04671863102719,
+"high": 52.53231450664753,
+"bill": 1316.46,
+"bill_low": 1284.84,
+"bill_high": 1358.62,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.6363636363636365,
+"per_day_safe": 16.4
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 28,
+"used": 719,
+"start": "2027-08-13",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 769.2587364621036,
+"low": 758.6201043522007,
+"high": 783.3214825379027,
+"bill": 38321.8,
+"bill_low": 37849.8,
+"bill_high": 38982.600000000006,
+"limit": null,
+"answer": null,
+"per_day_now": 25.678571428571427,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 6,
+"used": 44,
+"start": "2026-03-22",
+"last_3": 40,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 297.9435956954931,
+"low": 232.03515226220298,
+"high": 391.31748325128007,
+"bill": 10213.800000000001,
+"bill_low": 8029.200000000001,
+"bill_high": 14655.86,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.333333333333333,
+"per_day_safe": 6.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 29,
+"used": 185,
+"start": "2027-04-27",
+"last_3": 18,
+"last_units": 543,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 192.84818522954384,
+"low": 191.18690280851743,
+"high": 195.04416236323345,
+"bill": 6179.63,
+"bill_low": 6121.81,
+"bill_high": 6237.45,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.379310344827586,
+"per_day_safe": 5.0
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 23,
+"used": 93,
+"start": "2028-11-27",
+"last_3": 12,
+"last_units": 346,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 122.71520866980003,
+"low": 116.19798126853809,
+"high": 131.00081977692597,
+"bill": 2253.23,
+"bill_low": 2162.16,
+"bill_high": 2357.31,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.043478260869565,
+"per_day_safe": 11.88888888888889
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 23,
+"used": 91,
+"start": "2028-10-16",
+"last_3": 19,
+"last_units": 246,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 121.69802520646648,
+"low": 114.96524357725508,
+"high": 130.25767900004834,
+"bill": 4427.02,
+"bill_low": 4224.65,
+"bill_high": 4658.3,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.9565217391304346,
+"per_day_safe": 12.11111111111111
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 18,
+"used": 180,
+"start": "2028-01-28",
+"last_3": 51,
+"last_units": 498,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 336.6328320140135,
+"low": 299.0597084774972,
+"high": 381.87475907487647,
+"bill": 12687.02,
+"bill_low": 10246.9,
+"bill_high": 14327.720000000001,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.0,
+"per_day_safe": 8.571428571428571
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 210,
+"start": "2027-06-02",
+"last_3": null,
+"last_units": 478,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 328.14244665422825,
+"low": 300.8761759091517,
+"high": 360.91215551181085,
+"bill": 13558.880000000001,
+"bill_low": 12574.460000000001,
+"bill_high": 14762.06,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 10.5,
+"per_day_safe": 7.5
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 15,
+"used": 182,
+"start": "2027-11-17",
+"last_3": 63,
+"last_units": 93,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 382.4366803688673,
+"low": 331.6232946164956,
+"high": 443.7782734632508,
+"bill": 15127.720000000001,
+"bill_low": 13304.720000000001,
+"bill_high": 18793.800000000003,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 12.133333333333333,
+"per_day_safe": 1.0588235294117647
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 24,
+"used": 216,
+"start": "2027-02-12",
+"last_3": 23,
+"last_units": 297,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 266.8466146554214,
+"low": 255.8891634626537,
+"high": 281.0491169087682,
+"bill": 9537.7,
+"bill_low": 9173.6,
+"bill_high": 10001.1,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 9.0,
+"per_day_safe": 10.5
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 24,
+"used": 128,
+"start": "2026-02-04",
+"last_3": 11,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 153.33975984955717,
+"low": 147.87903874413794,
+"high": 160.41767445216152,
+"bill": 4723.2300000000005,
+"bill_low": 4578.68,
+"bill_high": 4925.6,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.333333333333333,
+"per_day_safe": 9.0
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 26,
+"used": 90,
+"start": "2026-08-21",
+"last_3": 8,
+"last_units": 32,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 101.9010140756916,
+"low": 99.38183991019051,
+"high": 105.23100107441287,
+"bill": 4448.82,
+"bill_low": 3596.56,
+"bill_high": 4535.55,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.4615384615384617,
+"per_day_safe": 18.333333333333332
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 10,
+"used": 71,
+"start": "2026-11-23",
+"last_3": 40,
+"last_units": null,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 253.83230238030086,
+"low": 209.54439122822737,
+"high": 312.7231758422296,
+"bill": 9807.4,
+"bill_low": 8351.0,
+"bill_high": 13011.98,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.1,
+"per_day_safe": 5.863636363636363
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 7,
+"used": 39,
+"start": "2027-02-27",
+"last_3": 2,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 176.86275571939294,
+"low": 141.67840526295583,
+"high": 225.9828891544157,
+"bill": 5717.07,
+"bill_low": 4705.22,
+"bill_high": 8180.6,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.571428571428571,
+"per_day_safe": 6.44
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 21,
+"used": 307,
+"start": "2027-11-01",
+"last_3": 31,
+"last_units": 483,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 411.9657468637456,
+"low": 388.14181382051976,
+"high": 441.1316389953751,
+"bill": 18047.4,
+"bill_low": 15746.48,
+"bill_high": 19176.95,
+"limit": 400,
+"answer": "may cross",
+"per_day_now": 14.619047619047619,
+"per_day_safe": 8.454545454545455
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 27,
+"used": 412,
+"start": "2027-08-10",
+"last_3": 0,
+"last_units": 463,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 446.7654502209656,
+"low": 439.4063946403527,
+"high": 456.49306641435953,
+"bill": 19410.65,
+"bill_low": 19099.050000000003,
+"bill_high": 19761.2,
+"limit": 500,
+"answer": "safe",
+"per_day_now": 15.25925925925926,
+"per_day_safe": 17.6
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 24,
+"used": 134,
+"start": "2027-03-13",
+"last_3": 22,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 177.98680099804702,
+"low": 168.5076404220991,
+"high": 190.27321661344084,
+"bill": 6045.9800000000005,
+"bill_low": 5785.79,
+"bill_high": 6392.9,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.583333333333333,
+"per_day_safe": 8.25
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 15,
+"used": 292,
+"start": "2026-12-15",
+"last_3": 10,
+"last_units": 1159,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 591.0626029133368,
+"low": 515.2462235062465,
+"high": 682.5876494462193,
+"bill": 25795.02,
+"bill_low": 22738.3,
+"bill_high": 30608.55,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 19.466666666666665,
+"per_day_safe": 12.235294117647058
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 216,
+"start": "2028-07-23",
+"last_3": null,
+"last_units": 664,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 322.8527216369696,
+"low": 298.19202329771065,
+"high": 352.4909480140809,
+"bill": 12176.58,
+"bill_low": 10213.800000000001,
+"bill_high": 13233.92,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.8,
+"per_day_safe": 7.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 25,
+"used": 277,
+"start": "2026-12-15",
+"last_3": 31,
+"last_units": 176,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 328.8283986870724,
+"low": 317.8575047631295,
+"high": 343.33034723488674,
+"bill": 13595.34,
+"bill_low": 13194.28,
+"bill_high": 14105.78,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 11.08,
+"per_day_safe": 3.2857142857142856
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 9,
+"used": 204,
+"start": "2028-03-03",
+"last_3": 88,
+"last_units": 1594,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 788.7295771310492,
+"low": 644.5590974634395,
+"high": 983.7376285790954,
+"bill": 38590.8,
+"bill_low": 28343.25,
+"bill_high": 47794.8,
+"limit": 700,
+"answer": "may cross",
+"per_day_now": 22.666666666666668,
+"per_day_safe": 21.565217391304348
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 24,
+"used": 45,
+"start": "2028-07-12",
+"last_3": 4,
+"last_units": 93,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 54.26841365640606,
+"low": 52.27106946815099,
+"high": 56.85727167049653,
+"bill": 1569.1599999999999,
+"bill_low": 1548.08,
+"bill_high": 1600.78,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.875,
+"per_day_safe": 19.375
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 662,
+"start": "2026-01-02",
+"last_3": 77,
+"last_units": 433,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 921.3302641820767,
+"low": 861.4790473177807,
+"high": 993.2618814447407,
+"bill": 44821.200000000004,
+"bill_low": 41989.200000000004,
+"bill_high": 48219.600000000006,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 33.1,
+"per_day_safe": 3.1666666666666665
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 28,
+"used": 141,
+"start": "2027-01-19",
+"last_3": null,
+"last_units": 230,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 151.55563112258739,
+"low": 149.3212439472209,
+"high": 154.50917055863505,
+"bill": 5594.32,
+"bill_low": 5507.59,
+"bill_high": 5681.05,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.035714285714286,
+"per_day_safe": 14.75
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 9,
+"used": 127,
+"start": "2027-10-09",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 407.2844240089195,
+"low": 338.1777096692937,
+"high": 500.75963291727186,
+"bill": 17352.65,
+"bill_low": 13523.48,
+"bill_high": 22175.22,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 14.11111111111111,
+"per_day_safe": 3.1739130434782608
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 20,
+"used": 27,
+"start": "2028-12-20",
+"last_3": 5,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 43.233918596163456,
+"low": 39.48726841045999,
+"high": 47.73679458256435,
+"bill": 653.22,
+"bill_low": 611.06,
+"bill_high": 705.92,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.35,
+"per_day_safe": 14.416666666666666
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 10,
+"used": 205,
+"start": "2026-05-03",
+"last_3": 87,
+"last_units": 1756,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 873.7854780158775,
+"low": 711.7839528775305,
+"high": 1089.203434505234,
+"bill": 44627.8,
+"bill_low": 36981.4,
+"bill_high": 54775.8,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 20.5,
+"per_day_safe": 22.5
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 8,
+"used": 15,
+"start": "2027-07-06",
+"last_3": 7,
+"last_units": 47,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 57.59923481806026,
+"low": 46.91168072631311,
+"high": 72.29168115777242,
+"bill": 2676.52,
+"bill_low": 2429.6800000000003,
+"bill_high": 2990.6800000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.875,
+"per_day_safe": 7.708333333333333
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 21,
+"used": 48,
+"start": "2027-01-12",
+"last_3": 2,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 60.01335609989254,
+"low": 57.28670097762882,
+"high": 63.351399781924755,
+"bill": 1232.4,
+"bill_low": 1200.78,
+"bill_high": 1264.02,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.2857142857142856,
+"per_day_safe": 13.818181818181818
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 24,
+"used": 83,
+"start": "2027-10-06",
+"last_3": 0,
+"last_units": null,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 93.84687263876016,
+"low": 91.50937036178783,
+"high": 96.87662661820885,
+"bill": 1390.7599999999998,
+"bill_low": 1369.6799999999998,
+"bill_high": 1422.3799999999999,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.4583333333333335,
+"per_day_safe": 14.625
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 15,
+"used": 75,
+"start": "2026-04-01",
+"last_3": 26,
+"last_units": 38,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 166.20883527454578,
+"low": 143.08617268454066,
+"high": 194.12236512211385,
+"bill": 2812.66,
+"bill_low": 2513.43,
+"bill_high": 3176.94,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.0,
+"per_day_safe": 7.352941176470588
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 14,
+"used": 203,
+"start": "2028-11-13",
+"last_3": 71,
+"last_units": 539,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 499.0917702309133,
+"low": 424.69657819856155,
+"high": 590.6588756941926,
+"bill": 21936.050000000003,
+"bill_low": 19053.75,
+"bill_high": 27145.02,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 14.5,
+"per_day_safe": 10.944444444444445
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 23,
+"used": 62,
+"start": "2028-08-15",
+"last_3": null,
+"last_units": 142,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 82.30250302053712,
+"low": 77.8496980454833,
+"high": 87.96353156651475,
+"bill": 2665.08,
+"bill_low": 2575.32,
+"bill_high": 2799.7200000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.6956521739130435,
+"per_day_safe": 15.333333333333334
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 14,
+"used": 60,
+"start": "2028-07-15",
+"last_3": null,
+"last_units": 197,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 131.37314076589615,
+"low": 113.44012456254154,
+"high": 153.4454594347315,
+"bill": 4087.21,
+"bill_low": 3566.83,
+"bill_high": 4723.2300000000005,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.285714285714286,
+"per_day_safe": 7.777777777777778
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 19,
+"used": 12,
+"start": "2026-02-18",
+"last_3": 1,
+"last_units": 54,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 18.35098063829173,
+"low": 16.856367086353426,
+"high": 20.148991508602826,
+"bill": 1503.92,
+"bill_low": 1481.48,
+"bill_high": 1548.8,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 0.631578947368421,
+"per_day_safe": 14.461538461538462
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 22,
+"used": 234,
+"start": "2027-11-19",
+"last_3": 35,
+"last_units": 850,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 327.4353896288002,
+"low": 306.5856749495414,
+"high": 353.4428998177702,
+"bill": 13522.42,
+"bill_low": 12793.220000000001,
+"bill_high": 14470.380000000001,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 10.636363636363637,
+"per_day_safe": 6.6
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 26,
+"used": 72,
+"start": "2027-02-19",
+"last_3": 1,
+"last_units": 28,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 78.21188082262219,
+"low": 76.89696685075445,
+"high": 79.95000853555288,
+"bill": 2025.3200000000002,
+"bill_low": 2002.88,
+"bill_high": 2070.2,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.769230769230769,
+"per_day_safe": 21.333333333333332
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 13,
+"used": 285,
+"start": "2026-01-23",
+"last_3": 0,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 656.4386865406927,
+"low": 563.9500775197905,
+"high": 772.5003288233409,
+"bill": 29478.600000000002,
+"bill_low": 24709.079999999998,
+"bill_high": 38510.600000000006,
+"limit": 600,
+"answer": "may cross",
+"per_day_now": 21.923076923076923,
+"per_day_safe": 16.57894736842105
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 10,
+"used": 35,
+"start": "2026-01-27",
+"last_3": 12,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 110.43920742704083,
+"low": 92.16538561101362,
+"high": 134.73841911345846,
+"bill": 4080.1,
+"bill_low": 2889.48,
+"bill_high": 4802.85,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.5,
+"per_day_safe": 7.5
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 25,
+"used": 248,
+"start": "2028-04-23",
+"last_3": 48,
+"last_units": 366,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 328.9451352796785,
+"low": 311.8108900529575,
+"high": 351.59415042886855,
+"bill": 13195.34,
+"bill_low": 12575.52,
+"bill_high": 14033.92,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 9.92,
+"per_day_safe": 7.428571428571429
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 27,
+"used": 138,
+"start": "2027-04-07",
+"last_3": 6,
+"last_units": 168,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 149.16410619517148,
+"low": 146.80091867779578,
+"high": 152.28790121346316,
+"bill": 4907.59,
+"bill_low": 4849.77,
+"bill_high": 4994.32,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.111111111111111,
+"per_day_safe": 12.4
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 24,
+"used": 117,
+"start": "2026-06-03",
+"last_3": 17,
+"last_units": 32,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 146.94930595935867,
+"low": 140.4952271474087,
+"high": 155.3147613246081,
+"bill": 2265.4700000000003,
+"bill_low": 2174.4,
+"bill_high": 2369.55,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.875,
+"per_day_safe": 10.375
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 23,
+"used": 97,
+"start": "2027-04-16",
+"last_3": null,
+"last_units": 83,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 129.16567521218155,
+"low": 122.11100424545964,
+"high": 138.13455975772797,
+"bill": 4329.389999999999,
+"bill_low": 4127.02,
+"bill_high": 4589.58,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.217391304347826,
+"per_day_safe": 11.444444444444445
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 10,
+"used": 99,
+"start": "2027-11-18",
+"last_3": null,
+"last_units": 394,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 311.396666462,
+"low": 259.94730783772684,
+"high": 379.81031681537866,
+"bill": 12139.06,
+"bill_low": 9306.0,
+"bill_high": 14654.800000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.9,
+"per_day_safe": 4.590909090909091
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 26,
+"used": 831,
+"start": "2026-09-14",
+"last_3": null,
+"last_units": 2183,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 944.9093497288043,
+"low": 920.7973295916331,
+"high": 976.7819827008536,
+"bill": 45279.0,
+"bill_low": 44146.200000000004,
+"bill_high": 46789.4,
+"limit": null,
+"answer": null,
+"per_day_now": 31.96153846153846,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 113,
+"start": "2027-07-28",
+"last_3": 27,
+"last_units": 349,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 188.34067499273266,
+"low": 170.95268870461268,
+"high": 209.23826137734005,
+"bill": 5735.08,
+"bill_low": 5243.61,
+"bill_high": 7267.900000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.65,
+"per_day_safe": 7.25
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 11,
+"used": 24,
+"start": "2028-05-12",
+"last_3": 2,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 59.873432436869585,
+"low": 51.10278652362608,
+"high": 71.313130254132,
+"bill": 1621.4,
+"bill_low": 1419.44,
+"bill_high": 1868.24,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.1818181818181817,
+"per_day_safe": 8.380952380952381
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 6,
+"used": 32,
+"start": "2026-08-10",
+"last_3": 13,
+"last_units": 404,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 200.3990076253026,
+"low": 156.6927805086192,
+"high": 262.3185451487692,
+"bill": 2655.0,
+"bill_low": 2095.5699999999997,
+"bill_high": 9022.2,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.333333333333333,
+"per_day_safe": 6.461538461538462
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 29,
+"used": 296,
+"start": "2028-11-09",
+"last_3": 26,
+"last_units": 472,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 305.4835700747804,
+"low": 303.4761138549021,
+"high": 308.1371393294362,
+"bill": 11520.300000000001,
+"bill_low": 11447.380000000001,
+"bill_high": 11629.68,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 10.206896551724139,
+"per_day_safe": 1.3333333333333333
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 19,
+"used": 200,
+"start": "2028-04-21",
+"last_3": 29,
+"last_units": 238,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 304.8418801841824,
+"low": 280.16882513041685,
+"high": 334.5234130010921,
+"bill": 11920.300000000001,
+"bill_low": 9968.0,
+"bill_high": 13014.1,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 10.526315789473685,
+"per_day_safe": 0.0
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 23,
+"used": 135,
+"start": "2026-02-16",
+"last_3": 26,
+"last_units": null,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 189.1604614475645,
+"low": 177.28182894885373,
+"high": 204.26224067192106,
+"bill": 6963.99,
+"bill_low": 6617.07,
+"bill_high": 8502.400000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.869565217391305,
+"per_day_safe": 7.222222222222222
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 23,
+"used": 161,
+"start": "2028-12-01",
+"last_3": 12,
+"last_units": 344,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 197.2841043548608,
+"low": 189.32616733481638,
+"high": 207.40134705692168,
+"bill": 3515.9700000000003,
+"bill_low": 3411.89,
+"bill_high": 8251.7,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 7.0,
+"per_day_safe": 4.333333333333333
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 25,
+"used": 188,
+"start": "2028-09-15",
+"last_3": null,
+"last_units": 295,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 227.04823173852964,
+"low": 218.78260865981,
+"high": 237.97420016318276,
+"bill": 8563.7,
+"bill_low": 8298.900000000001,
+"bill_high": 8927.8,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.52,
+"per_day_safe": 1.7142857142857142
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 29,
+"used": 329,
+"start": "2028-04-09",
+"last_3": 62,
+"last_units": 904,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 349.7054656157842,
+"low": 345.3225891875901,
+"high": 355.49899975199395,
+"bill": 13961.0,
+"bill_low": 13778.7,
+"bill_high": 14143.300000000001,
+"limit": 400,
+"answer": "safe",
+"per_day_now": 11.344827586206897,
+"per_day_safe": 23.666666666666668
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 362,
+"start": "2027-10-05",
+"last_3": null,
+"last_units": 557,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 592.4338938999603,
+"low": 535.0629925237475,
+"high": 661.6347402127748,
+"bill": 25835.239999999998,
+"bill_low": 23542.7,
+"bill_high": 29729.7,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 22.625,
+"per_day_safe": 8.625
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 24,
+"used": 135,
+"start": "2027-10-04",
+"last_3": 12,
+"last_units": 318,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 161.47117432213602,
+"low": 155.76663327027418,
+"high": 168.8651161903738,
+"bill": 5854.51,
+"bill_low": 5709.96,
+"bill_high": 6085.79,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.625,
+"per_day_safe": 8.125
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 8,
+"used": 29,
+"start": "2026-02-18",
+"last_3": 7,
+"last_units": 274,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 128.42013317873625,
+"low": 103.47700789269308,
+"high": 162.7100676823563,
+"bill": 4900.48,
+"bill_low": 4177.73,
+"bill_high": 5912.33,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.625,
+"per_day_safe": 7.125
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 17,
+"used": 165,
+"start": "2028-06-02",
+"last_3": 21,
+"last_units": 127,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 267.05974579039446,
+"low": 242.11382932947652,
+"high": 297.12386044310193,
+"bill": 9887.7,
+"bill_low": 9060.2,
+"bill_high": 10880.7,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.705882352941176,
+"per_day_safe": 2.3333333333333335
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 28,
+"used": 388,
+"start": "2028-10-07",
+"last_3": 52,
+"last_units": 573,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 413.88985619621604,
+"low": 408.40956212520376,
+"high": 421.1340190871966,
+"bill": 16625.300000000003,
+"bill_low": 16391.6,
+"bill_high": 16897.95,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 13.857142857142858,
+"per_day_safe": 3.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 12,
+"used": 15,
+"start": "2026-12-23",
+"last_3": 6,
+"last_units": 85,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 49.11518487819425,
+"low": 40.69743989156683,
+"high": 59.88459260016179,
+"bill": 1649.5600000000002,
+"bill_low": 1470.04,
+"bill_high": 1896.4,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.25,
+"per_day_safe": 9.25
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 29,
+"used": 164,
+"start": "2027-03-24",
+"last_3": 15,
+"last_units": 419,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 169.49231851372963,
+"low": 168.3297195267448,
+"high": 171.02910765852297,
+"bill": 2251.69,
+"bill_low": 2238.68,
+"bill_high": 2277.71,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.655172413793103,
+"per_day_safe": 12.0
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 17,
+"used": 92,
+"start": "2028-01-20",
+"last_3": 14,
+"last_units": 214,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 160.74584073763498,
+"low": 143.94266347322508,
+"high": 180.99655586363278,
+"bill": 3347.61,
+"bill_low": 3126.44,
+"bill_high": 3607.81,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.411764705882353,
+"per_day_safe": 7.2
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 25,
+"used": 224,
+"start": "2027-06-18",
+"last_3": null,
+"last_units": 570,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 270.3957480001086,
+"low": 260.5748227404953,
+"high": 283.377602878499,
+"bill": 9987.0,
+"bill_low": 9689.1,
+"bill_high": 10417.300000000001,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 8.96,
+"per_day_safe": 10.857142857142858
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 25,
+"used": 49,
+"start": "2027-05-01",
+"last_3": 10,
+"last_units": 148,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 65.73915979391995,
+"low": 62.195860152659144,
+"high": 70.4228938126138,
+"bill": 2856.04,
+"bill_low": 2766.2799999999997,
+"bill_high": 2945.8,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.96,
+"per_day_safe": 21.571428571428573
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 17,
+"used": 38,
+"start": "2027-12-02",
+"last_3": null,
+"last_units": 106,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 68.73249622990016,
+"low": 61.22071695150498,
+"high": 77.78548066626331,
+"bill": 1127.26,
+"bill_low": 1042.94,
+"bill_high": 1222.12,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.235294117647059,
+"per_day_safe": 10.8
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 15,
+"used": 341,
+"start": "2028-12-12",
+"last_3": 78,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 694.9189600113764,
+"low": 605.1957586141056,
+"high": 803.2322327788758,
+"bill": 31785.75,
+"bill_low": 28019.25,
+"bill_high": 40601.600000000006,
+"limit": 600,
+"answer": "will cross",
+"per_day_now": 22.733333333333334,
+"per_day_safe": 15.235294117647058
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 23,
+"used": 692,
+"start": "2028-11-09",
+"last_3": 29,
+"last_units": 729,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 810.40328047256,
+"low": 784.4347230086065,
+"high": 843.4181432219721,
+"bill": 40257.0,
+"bill_low": 39029.8,
+"bill_high": 41814.600000000006,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 30.08695652173913,
+"per_day_safe": 0.8888888888888888
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 5,
+"used": 23,
+"start": "2028-07-22",
+"last_3": 17,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 147.26692445105334,
+"low": 114.47704430114663,
+"high": 194.3756981996439,
+"bill": 3165.4700000000003,
+"bill_low": 2736.14,
+"bill_high": 3776.94,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.6,
+"per_day_safe": 6.555555555555555
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 7,
+"used": 270,
+"start": "2026-10-11",
+"last_3": 91,
+"last_units": 2288,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 1221.3200637354694,
+"low": 978.530933748563,
+"high": 1560.2728739144068,
+"bill": 58306.200000000004,
+"bill_low": 46883.8,
+"bill_high": 74307.0,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 38.57142857142857,
+"per_day_safe": 17.2
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 8,
+"used": 81,
+"start": "2026-12-08",
+"last_3": 58,
+"last_units": 493,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 385.18368350166816,
+"low": 308.8682382798047,
+"high": 490.0964235157092,
+"bill": 14437.1,
+"bill_low": 11666.14,
+"bill_high": 19585.5,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 10.125,
+"per_day_safe": 4.958333333333333
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 20,
+"used": 130,
+"start": "2028-12-05",
+"last_3": null,
+"last_units": 491,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 198.86879466617543,
+"low": 182.97446325156682,
+"high": 217.97124610929052,
+"bill": 3241.99,
+"bill_low": 3033.83,
+"bill_high": 8265.8,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.5,
+"per_day_safe": 5.833333333333333
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 21,
+"used": 118,
+"start": "2027-12-14",
+"last_3": 25,
+"last_units": 105,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 181.23676981515726,
+"low": 166.88400603306536,
+"high": 198.80780476978572,
+"bill": 3007.81,
+"bill_low": 2825.67,
+"bill_high": 3241.99,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.619047619047619,
+"per_day_safe": 7.454545454545454
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 6,
+"used": 20,
+"start": "2026-11-28",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 102.97731343010668,
+"low": 81.44140679116784,
+"high": 133.48768843162745,
+"bill": 2593.0299999999997,
+"bill_low": 1853.7399999999998,
+"bill_high": 2983.33,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.3333333333333335,
+"per_day_safe": 6.923076923076923
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 26,
+"used": 665,
+"start": "2028-10-11",
+"last_3": 4,
+"last_units": 476,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 723.7217984843915,
+"low": 711.2917285128085,
+"high": 740.152568522212,
+"bill": 36872.8,
+"bill_low": 36259.200000000004,
+"bill_high": 37628.0,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 25.576923076923077,
+"per_day_safe": 5.833333333333333
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 10,
+"used": 73,
+"start": "2027-12-13",
+"last_3": 42,
+"last_units": 281,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 285.8866725949811,
+"low": 234.3186185990537,
+"high": 354.458155502002,
+"bill": 10166.6,
+"bill_low": 8445.400000000001,
+"bill_high": 13706.84,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.3,
+"per_day_safe": 5.7727272727272725
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 10,
+"used": 37,
+"start": "2028-01-12",
+"last_3": 14,
+"last_units": 204,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 134.16382150226565,
+"low": 110.6275938342608,
+"high": 165.460601352826,
+"bill": 5073.9400000000005,
+"bill_low": 4409.01,
+"bill_high": 5970.15,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.7,
+"per_day_safe": 7.409090909090909
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 16,
+"used": 786,
+"start": "2028-03-10",
+"last_3": 105,
+"last_units": 1507,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 1378.2954086655716,
+"low": 1230.8321995818926,
+"high": 1556.165698722146,
+"bill": 67066.6,
+"bill_low": 60128.200000000004,
+"bill_high": 75468.20000000001,
+"limit": null,
+"answer": null,
+"per_day_now": 49.125,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 19,
+"used": 296,
+"start": "2026-10-24",
+"last_3": null,
+"last_units": 960,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 468.31539045958226,
+"low": 427.76339818367666,
+"high": 517.099186665827,
+"bill": 18728.600000000002,
+"bill_low": 17170.600000000002,
+"bill_high": 21468.739999999998,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 15.578947368421053,
+"per_day_safe": 8.0
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 29,
+"used": 498,
+"start": "2026-01-01",
+"last_3": 98,
+"last_units": 174,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 520.0348405901268,
+"low": 515.3705656970349,
+"high": 526.2003431445596,
+"bill": 22939.399999999998,
+"bill_low": 22738.3,
+"bill_high": 23180.72,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 17.17241379310345,
+"per_day_safe": 0.6666666666666666
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 17,
+"used": 70,
+"start": "2026-04-04",
+"last_3": 12,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 128.1223890318505,
+"low": 113.91584510928102,
+"high": 145.24371492003712,
+"bill": 4900.48,
+"bill_low": 4495.74,
+"bill_high": 5391.95,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.117647058823529,
+"per_day_safe": 8.666666666666666
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 7,
+"used": 63,
+"start": "2026-12-22",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 267.09469367793474,
+"low": 215.00709981553015,
+"high": 339.8130905685753,
+"bill": 9187.7,
+"bill_low": 7466.5,
+"bill_high": 12796.4,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.0,
+"per_day_safe": 5.48
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 23,
+"used": 222,
+"start": "2027-07-27",
+"last_3": 32,
+"last_units": 468,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 295.49668605906845,
+"low": 279.3771756222154,
+"high": 315.9900625355683,
+"bill": 10464.5,
+"bill_low": 9934.9,
+"bill_high": 12321.36,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 9.652173913043478,
+"per_day_safe": 8.666666666666666
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 8,
+"used": 99,
+"start": "2027-10-13",
+"last_3": 45,
+"last_units": 804,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 332.78108068949035,
+"low": 274.1286669509047,
+"high": 413.4120121590396,
+"bill": 14141.18,
+"bill_low": 10819.4,
+"bill_high": 18586.35,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 12.375,
+"per_day_safe": 4.208333333333333
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 6,
+"used": 17,
+"start": "2028-02-20",
+"last_3": 3,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 109.13593015028813,
+"low": 85.22299891903359,
+"high": 143.01388623001898,
+"bill": 4351.1900000000005,
+"bill_low": 3007.4,
+"bill_high": 5334.13,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.8333333333333335,
+"per_day_safe": 7.038461538461538
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 25,
+"used": 1020,
+"start": "2027-11-21",
+"last_3": 56,
+"last_units": 831,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 1152.1713078679002,
+"low": 1124.1936462935475,
+"high": 1189.1537644892294,
+"bill": 55724.4,
+"bill_low": 54402.8,
+"bill_high": 57470.8,
+"limit": null,
+"answer": null,
+"per_day_now": 40.8,
+"per_day_safe": null
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 24,
+"used": 116,
+"start": "2027-08-11",
+"last_3": 13,
+"last_units": 59,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 142.38271998954446,
+"low": 136.69724085633206,
+"high": 149.75195474863716,
+"bill": 5305.22,
+"bill_low": 5160.67,
+"bill_high": 5536.5,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.833333333333333,
+"per_day_safe": 10.5
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 10,
+"used": 230,
+"start": "2027-09-05",
+"last_3": null,
+"last_units": 517,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 680.4598912418361,
+"low": 571.3439014459289,
+"high": 825.5544730494728,
+"bill": 31158.0,
+"bill_low": 25665.62,
+"bill_high": 41687.200000000004,
+"limit": 600,
+"answer": "may cross",
+"per_day_now": 23.0,
+"per_day_safe": 16.818181818181817
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 15,
+"used": 251,
+"start": "2028-08-09",
+"last_3": 78,
+"last_units": 1348,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 592.1883702887912,
+"low": 505.692544066755,
+"high": 696.605576462206,
+"bill": 24485.239999999998,
+"bill_low": 21026.32,
+"bill_high": 29844.45,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 16.733333333333334,
+"per_day_safe": 14.647058823529411
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 5,
+"used": 22,
+"start": "2026-01-02",
+"last_3": 15,
+"last_units": 60,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 119.36529138181159,
+"low": 93.67385136852101,
+"high": 156.27583296746096,
+"bill": 4340.29,
+"bill_low": 2934.36,
+"bill_high": 5409.96,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.4,
+"per_day_safe": 6.592592592592593
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 24,
+"used": 128,
+"start": "2026-10-03",
+"last_3": 10,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 150.62199351469144,
+"low": 145.7469513609478,
+"high": 156.94078024306899,
+"bill": 4965.41,
+"bill_low": 4820.86,
+"bill_high": 5138.87,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 5.333333333333333,
+"per_day_safe": 9.0
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 14,
+"used": 182,
+"start": "2026-07-21",
+"last_3": 17,
+"last_units": 1099,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 362.97850293111657,
+"low": 317.5063492512361,
+"high": 418.94654841767704,
+"bill": 14834.98,
+"bill_low": 13194.28,
+"bill_high": 18320.050000000003,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 13.0,
+"per_day_safe": 6.555555555555555
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 29,
+"used": 91,
+"start": "2026-01-19",
+"last_3": null,
+"last_units": 107,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 94.13420976791184,
+"low": 93.47076880175821,
+"high": 95.0111835881285,
+"bill": 2934.36,
+"bill_low": 2911.92,
+"bill_high": 2956.8,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.1379310344827585,
+"per_day_safe": 36.333333333333336
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 20,
+"used": 91,
+"start": "2027-11-09",
+"last_3": 8,
+"last_units": 323,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 123.6796404990751,
+"low": 116.13745772790375,
+"high": 132.74414132035406,
+"bill": 5084.84,
+"bill_low": 4853.5599999999995,
+"bill_high": 5345.030000000001,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.55,
+"per_day_safe": 9.083333333333334
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 14,
+"used": 101,
+"start": "2026-04-15",
+"last_3": null,
+"last_units": 216,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 255.38497881528357,
+"low": 216.59463980344148,
+"high": 303.12891180639815,
+"bill": 9490.5,
+"bill_low": 8232.7,
+"bill_high": 12247.380000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.214285714285714,
+"per_day_safe": 5.5
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 16,
+"used": 114,
+"start": "2028-06-04",
+"last_3": 6,
+"last_units": 614,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 208.54079709447487,
+"low": 185.00306723043687,
+"high": 236.9320335540991,
+"bill": 8317.900000000001,
+"bill_low": 6548.35,
+"bill_high": 9244.7,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 7.125,
+"per_day_safe": 5.375
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 22,
+"used": 99,
+"start": "2028-12-03",
+"last_3": 10,
+"last_units": 354,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 130.32675681273903,
+"low": 123.33632263178274,
+"high": 139.04648228540478,
+"bill": 4658.3,
+"bill_low": 4455.93,
+"bill_high": 4918.49,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.5,
+"per_day_safe": 10.1
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 12,
+"used": 130,
+"start": "2026-02-08",
+"last_3": 27,
+"last_units": 886,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 339.90147097604324,
+"low": 288.109371320043,
+"high": 406.1627130139435,
+"bill": 13596.4,
+"bill_low": 10582.800000000001,
+"bill_high": 17313.7,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.833333333333334,
+"per_day_safe": 8.5
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 62,
+"start": "2026-08-22",
+"last_3": null,
+"last_units": 64,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 188.51147312084925,
+"low": 157.31890055973702,
+"high": 230.7032089659295,
+"bill": 3411.89,
+"bill_low": 2995.5699999999997,
+"bill_high": 9046.1,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.888888888888889,
+"per_day_safe": 6.0
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 22,
+"used": 238,
+"start": "2026-12-22",
+"last_3": null,
+"last_units": 602,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 328.03851259530353,
+"low": 307.9467967559951,
+"high": 353.1005104424263,
+"bill": 12358.880000000001,
+"bill_low": 11629.68,
+"bill_high": 13270.380000000001,
+"limit": 300,
+"answer": "will cross",
+"per_day_now": 10.818181818181818,
+"per_day_safe": 6.2
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 15,
+"used": 147,
+"start": "2026-03-05",
+"last_3": 20,
+"last_units": 277,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 272.23114393267315,
+"low": 240.48336995661757,
+"high": 310.5568528783866,
+"bill": 10753.2,
+"bill_low": 9694.0,
+"bill_high": 13339.06,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 9.8,
+"per_day_safe": 3.1176470588235294
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 28,
+"used": 696,
+"start": "2027-07-06",
+"last_3": 37,
+"last_units": 1250,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 729.163844448947,
+"low": 722.1438124051962,
+"high": 738.4433201423819,
+"bill": 35758.8,
+"bill_low": 35428.4,
+"bill_high": 36183.6,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 24.857142857142858,
+"per_day_safe": 1.0
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 17,
+"used": 451,
+"start": "2026-11-11",
+"last_3": 82,
+"last_units": 543,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 795.6515608521929,
+"low": 711.4102277138445,
+"high": 897.1768386240502,
+"bill": 40271.200000000004,
+"bill_low": 36259.200000000004,
+"bill_high": 45038.4,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 26.529411764705884,
+"per_day_safe": 16.6
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 18,
+"used": 375,
+"start": "2027-07-07",
+"last_3": 85,
+"last_units": 690,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 647.5757386521652,
+"low": 582.19020121568,
+"high": 726.3066887862904,
+"bill": 27793.8,
+"bill_low": 24083.04,
+"bill_high": 34942.200000000004,
+"limit": 600,
+"answer": "may cross",
+"per_day_now": 20.833333333333332,
+"per_day_safe": 16.071428571428573
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 7,
+"used": 40,
+"start": "2028-05-15",
+"last_3": 20,
+"last_units": 458,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 288.83207949219843,
+"low": 225.32692870674975,
+"high": 377.49028804019156,
+"bill": 11315.9,
+"bill_low": 9197.5,
+"bill_high": 15745.42,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 5.714285714285714,
+"per_day_safe": 6.4
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 19,
+"used": 480,
+"start": "2026-09-27",
+"last_3": 80,
+"last_units": 429,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 691.7840588635138,
+"low": 641.9436731830044,
+"high": 751.7417349583392,
+"bill": 30985.2,
+"bill_low": 28892.7,
+"bill_high": 37519.4,
+"limit": 600,
+"answer": "will cross",
+"per_day_now": 25.263157894736842,
+"per_day_safe": 9.23076923076923
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 6,
+"used": 93,
+"start": "2028-06-28",
+"last_3": null,
+"last_units": 692,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 479.5234319843747,
+"low": 379.20525824656994,
+"high": 621.6463131578116,
+"bill": 21196.0,
+"bill_low": 15818.34,
+"bill_high": 29405.7,
+"limit": 400,
+"answer": "may cross",
+"per_day_now": 15.5,
+"per_day_safe": 11.807692307692308
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 14,
+"used": 64,
+"start": "2028-01-16",
+"last_3": 5,
+"last_units": 282,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 132.38337516229166,
+"low": 115.20155912244857,
+"high": 153.53110149233208,
+"bill": 2070.3199999999997,
+"bill_low": 1849.15,
+"bill_high": 2356.54,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.571428571428571,
+"per_day_safe": 7.555555555555555
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 12,
+"used": 77,
+"start": "2028-06-25",
+"last_3": 36,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 230.26279173048567,
+"low": 192.44599251535254,
+"high": 278.644458095354,
+"bill": 7963.0,
+"bill_low": 5850.72,
+"bill_high": 9584.9,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.416666666666667,
+"per_day_safe": 6.15
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 20,
+"used": 74,
+"start": "2028-07-21",
+"last_3": 11,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 112.04361480320959,
+"low": 103.26347243505938,
+"high": 122.59594562330761,
+"bill": 4437.92,
+"bill_low": 4177.73,
+"bill_high": 4755.93,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.7,
+"per_day_safe": 10.5
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 6,
+"used": 31,
+"start": "2027-06-23",
+"last_3": 4,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 197.0465825036568,
+"low": 153.9509030861048,
+"high": 258.10114417218847,
+"bill": 5995.27,
+"bill_low": 4752.14,
+"bill_high": 8889.800000000001,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 5.166666666666667,
+"per_day_safe": 6.5
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 12,
+"used": 255,
+"start": "2026-02-01",
+"last_3": 13,
+"last_units": 451,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 564.1940032844275,
+"low": 487.9019860980761,
+"high": 661.7996970083896,
+"bill": 24034.079999999998,
+"bill_low": 20007.600000000002,
+"bill_high": 29054.7,
+"limit": 500,
+"answer": "may cross",
+"per_day_now": 21.25,
+"per_day_safe": 12.25
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 7,
+"used": 210,
+"start": "2026-10-25",
+"last_3": 149,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 1035.6651697494754,
+"low": 824.9447867094846,
+"high": 1329.8474751815136,
+"bill": 49574.200000000004,
+"bill_low": 39615.0,
+"bill_high": 63451.00000000001,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 30.0,
+"per_day_safe": 19.6
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 26,
+"used": 216,
+"start": "2027-02-15",
+"last_3": 2,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 231.45806623099708,
+"low": 228.1859449772904,
+"high": 235.78334130816322,
+"bill": 7996.1,
+"bill_low": 7896.8,
+"bill_high": 8161.6,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 8.307692307692308,
+"per_day_safe": 14.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 18,
+"used": 34,
+"start": "2026-07-14",
+"last_3": 2,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 49.220210125459204,
+"low": 45.56918225382849,
+"high": 53.61642532180722,
+"bill": 2199.5600000000004,
+"bill_low": 2132.24,
+"bill_high": 2311.76,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.8888888888888888,
+"per_day_safe": 11.857142857142858
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 22,
+"used": 220,
+"start": "2028-09-26",
+"last_3": 17,
+"last_units": null,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 268.00033193542515,
+"low": 257.28925951051986,
+"high": 281.3611059081568,
+"bill": 9220.800000000001,
+"bill_low": 8856.7,
+"bill_high": 9651.1,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 10.0,
+"per_day_safe": 8.0
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 16,
+"used": 139,
+"start": "2028-01-23",
+"last_3": 2,
+"last_units": 737,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 266.10081616507375,
+"low": 234.45665017181813,
+"high": 304.2700450784687,
+"bill": 10554.6,
+"bill_low": 9495.400000000001,
+"bill_high": 13083.84,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.6875,
+"per_day_safe": 3.8125
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 27,
+"used": 99,
+"start": "2028-10-21",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 110.23671782120279,
+"low": 107.8581600730846,
+"high": 113.38083008045413,
+"bill": 2684.1,
+"bill_low": 2658.08,
+"bill_high": 2723.13,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.6666666666666665,
+"per_day_safe": 20.2
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 17,
+"used": 113,
+"start": "2028-12-11",
+"last_3": 1,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 188.55530499660716,
+"low": 170.08772689293988,
+"high": 210.8119090518768,
+"bill": 3111.89,
+"bill_low": 2864.7,
+"bill_high": 8034.1,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.647058823529412,
+"per_day_safe": 5.8
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 11,
+"used": 92,
+"start": "2028-09-04",
+"last_3": 27,
+"last_units": 165,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 243.13900136214102,
+"low": 206.18723581917698,
+"high": 291.3357973344358,
+"bill": 9793.3,
+"bill_low": 8568.6,
+"bill_high": 11382.1,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.363636363636363,
+"per_day_safe": 5.142857142857143
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 6,
+"used": 37,
+"start": "2026-03-23",
+"last_3": 4,
+"last_units": 46,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 199.14447573424616,
+"low": 157.06154791839532,
+"high": 258.7642507615958,
+"bill": 2641.99,
+"bill_low": 2095.5699999999997,
+"bill_high": 8922.9,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.166666666666667,
+"per_day_safe": 6.269230769230769
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 10,
+"used": 13,
+"start": "2027-05-07",
+"last_3": 5,
+"last_units": 70,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 56.02335135801975,
+"low": 45.60170082033164,
+"high": 69.88131139980189,
+"bill": 1531.64,
+"bill_low": 1307.24,
+"bill_high": 1845.8000000000002,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.3,
+"per_day_safe": 8.5
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 28,
+"used": 245,
+"start": "2028-10-27",
+"last_3": 24,
+"last_units": 755,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 260.29700954296965,
+"low": 257.05898032924205,
+"high": 264.57721983206164,
+"bill": 9656.0,
+"bill_low": 9556.7,
+"bill_high": 9821.5,
+"limit": 300,
+"answer": "safe",
+"per_day_now": 8.75,
+"per_day_safe": 13.75
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 20,
+"used": 305,
+"start": "2027-11-20",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 456.4457483228072,
+"low": 421.49335911890034,
+"high": 498.452945742563,
+"bill": 20261.2,
+"bill_low": 18897.95,
+"bill_high": 21897.100000000002,
+"limit": 400,
+"answer": "will cross",
+"per_day_now": 15.25,
+"per_day_safe": 7.916666666666667
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 27,
+"used": 17,
+"start": "2028-04-09",
+"last_3": 3,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 19.466632004877148,
+"low": 18.944502076875732,
+"high": 20.156812896575097,
+"bill": 1200.26,
+"bill_low": 1200.26,
+"bill_high": 1210.8,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 0.6296296296296297,
+"per_day_safe": 36.6
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 18,
+"used": 585,
+"start": "2028-09-24",
+"last_3": 185,
+"last_units": 615,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 989.2273254154355,
+"low": 892.2611718997351,
+"high": 1105.9846038052988,
+"bill": 49380.8,
+"bill_low": 44802.4,
+"bill_high": 54903.200000000004,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 32.5,
+"per_day_safe": 8.214285714285714
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 20,
+"used": 383,
+"start": "2026-12-01",
+"last_3": 111,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 674.2553043191417,
+"low": 607.0360600220611,
+"high": 755.0421154616154,
+"bill": 31581.9,
+"bill_low": 28777.95,
+"bill_high": 39011.0,
+"limit": 600,
+"answer": "will cross",
+"per_day_now": 19.15,
+"per_day_safe": 18.083333333333332
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 17,
+"used": 110,
+"start": "2028-07-13",
+"last_3": 7,
+"last_units": null,
+"protected": false,
+"kw": 4
+},
+"python": {
+"units": 167.8658761062062,
+"low": 153.7220302627345,
+"high": 184.91164003853302,
+"bill": 6056.88,
+"bill_low": 5652.14,
+"bill_high": 6548.35,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.470588235294118,
+"per_day_safe": 6.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 23,
+"used": 77,
+"start": "2027-06-16",
+"last_3": 5,
+"last_units": 126,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 93.02227028268689,
+"low": 89.50821860372707,
+"high": 97.48982432515686,
+"bill": 2636.92,
+"bill_low": 2569.6000000000004,
+"bill_high": 2726.6800000000003,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.347826086956522,
+"per_day_safe": 13.666666666666666
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 20,
+"used": 136,
+"start": "2027-06-23",
+"last_3": 3,
+"last_units": 50,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 172.05598127068626,
+"low": 163.73456779781947,
+"high": 182.05699311931428,
+"bill": 5572.52,
+"bill_low": 5341.24,
+"bill_high": 5861.62,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.8,
+"per_day_safe": 5.333333333333333
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 6,
+"used": 64,
+"start": "2026-08-07",
+"last_3": 29,
+"last_units": 74,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 253.2164127358715,
+"low": 204.10724264124016,
+"high": 322.7904139943809,
+"bill": 10124.300000000001,
+"bill_low": 8502.400000000001,
+"bill_high": 13776.58,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 10.666666666666666,
+"per_day_safe": 5.230769230769231
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 10,
+"used": 299,
+"start": "2027-01-04",
+"last_3": 73,
+"last_units": 1095,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 842.3739136545847,
+"low": 710.7511353107861,
+"high": 1017.3964013383197,
+"bill": 40417.4,
+"bill_low": 34234.200000000004,
+"bill_high": 48677.4,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 29.9,
+"per_day_safe": 18.227272727272727
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 24,
+"used": 176,
+"start": "2026-08-15",
+"last_3": 27,
+"last_units": 540,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 225.97924501871807,
+"low": 215.2087120804826,
+"high": 239.93947314421496,
+"bill": 9230.6,
+"bill_low": 8866.5,
+"bill_high": 9694.0,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 7.333333333333333,
+"per_day_safe": 3.0
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 15,
+"used": 318,
+"start": "2026-09-02",
+"last_3": 11,
+"last_units": 912,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 611.3296184759124,
+"low": 536.9666274865262,
+"high": 701.1001438406647,
+"bill": 28270.350000000002,
+"bill_low": 24298.14,
+"bill_high": 35787.200000000004,
+"limit": 600,
+"answer": "may cross",
+"per_day_now": 21.2,
+"per_day_safe": 16.58823529411765
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 76,
+"start": "2028-04-07",
+"last_3": 20,
+"last_units": 644,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 317.5733579602445,
+"low": 258.01121461370053,
+"high": 398.13837751804715,
+"bill": 12794.28,
+"bill_low": 9589.800000000001,
+"bill_high": 15711.08,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 8.444444444444445,
+"per_day_safe": 9.73913043478261
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 10,
+"used": 15,
+"start": "2027-10-22",
+"last_3": 0,
+"last_units": 50,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 42.206321361733615,
+"low": 35.616068285245305,
+"high": 50.96956509831224,
+"bill": 1217.48,
+"bill_low": 1082.8400000000001,
+"bill_high": 1419.44,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.5,
+"per_day_safe": 8.409090909090908
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 6,
+"used": 27,
+"start": "2027-05-12",
+"last_3": 11,
+"last_units": 120,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 168.7243035871933,
+"low": 131.94122102700277,
+"high": 220.8356756059666,
+"bill": 2251.69,
+"bill_low": 1770.32,
+"bill_high": 7665.1,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 4.5,
+"per_day_safe": 6.653846153846154
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 14,
+"used": 27,
+"start": "2027-07-06",
+"last_3": 2,
+"last_units": 125,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 55.87091743561807,
+"low": 48.616891276438004,
+"high": 64.79931939554821,
+"bill": 1390.24,
+"bill_low": 1316.46,
+"bill_high": 1485.1,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 1.9285714285714286,
+"per_day_safe": 9.61111111111111
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 14,
+"used": 180,
+"start": "2028-07-08",
+"last_3": 68,
+"last_units": 467,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 440.12018863398134,
+"low": 374.7631158256936,
+"high": 520.5629943465501,
+"bill": 19138.0,
+"bill_low": 15272.5,
+"bill_high": 23654.62,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 12.857142857142858,
+"per_day_safe": 1.1111111111111112
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 25,
+"used": 162,
+"start": "2027-04-01",
+"last_3": 1,
+"last_units": 450,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 179.0986952833518,
+"low": 175.47929015134903,
+"high": 183.8830298473246,
+"bill": 3581.79,
+"bill_low": 3529.75,
+"bill_high": 3646.84,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 6.48,
+"per_day_safe": 5.428571428571429
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 9,
+"used": 36,
+"start": "2028-12-14",
+"last_3": null,
+"last_units": null,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 122.00790941503101,
+"low": 100.80186470559039,
+"high": 150.69165568016354,
+"bill": 4427.02,
+"bill_low": 3819.91,
+"bill_high": 5265.41,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.0,
+"per_day_safe": 7.130434782608695
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 16,
+"used": 53,
+"start": "2027-10-23",
+"last_3": 5,
+"last_units": 154,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 90.79511004025179,
+"low": 81.38529842823368,
+"high": 102.14523547972745,
+"bill": 2867.04,
+"bill_low": 2642.6400000000003,
+"bill_high": 3848.82,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.3125,
+"per_day_safe": 9.1875
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 27,
+"used": 106,
+"start": "2027-01-24",
+"last_3": 10,
+"last_units": null,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 116.67849369858251,
+"low": 114.41809930858831,
+"high": 119.66641094294896,
+"bill": 1575.17,
+"bill_low": 1536.1399999999999,
+"bill_high": 1614.2,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 3.925925925925926,
+"per_day_safe": 18.8
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 24,
+"used": 56,
+"start": "2026-03-17",
+"last_3": 11,
+"last_units": 126,
+"protected": false,
+"kw": 5
+},
+"python": {
+"units": 76.03780145610871,
+"low": 71.71965298243701,
+"high": 81.63477034501304,
+"bill": 3080.44,
+"bill_low": 2990.6800000000003,
+"bill_high": 3215.08,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.3333333333333335,
+"per_day_safe": 18.0
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 6,
+"used": 129,
+"start": "2026-03-28",
+"last_3": 6,
+"last_units": 1831,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 690.1713491301276,
+"low": 544.5251082031605,
+"high": 896.5114630034375,
+"bill": 31576.5,
+"bill_low": 24619.899999999998,
+"bill_high": 45038.4,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 21.5,
+"per_day_safe": 2.730769230769231
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 20,
+"used": 352,
+"start": "2026-05-16",
+"last_3": null,
+"last_units": 539,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 546.9927047969942,
+"low": 501.9900488263566,
+"high": 601.0787199973689,
+"bill": 25375.34,
+"bill_low": 23565.44,
+"bill_high": 28526.850000000002,
+"limit": 500,
+"answer": "will cross",
+"per_day_now": 17.6,
+"per_day_safe": 12.333333333333334
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 11,
+"used": 22,
+"start": "2028-02-14",
+"last_3": 11,
+"last_units": null,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 75.49616142365394,
+"low": 62.41695885807061,
+"high": 92.5555805954062,
+"bill": 2233.0,
+"bill_low": 1941.28,
+"bill_high": 2636.92,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.0,
+"per_day_safe": 8.476190476190476
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 13,
+"used": 88,
+"start": "2027-06-05",
+"last_3": null,
+"last_units": 476,
+"protected": false,
+"kw": 2
+},
+"python": {
+"units": 237.80724511069303,
+"low": 200.50508940208607,
+"high": 284.6167873673568,
+"bill": 8577.8,
+"bill_low": 7353.1,
+"bill_high": 10133.5,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 6.769230769230769,
+"per_day_safe": 5.894736842105263
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 22,
+"used": 60,
+"start": "2026-11-20",
+"last_3": 7,
+"last_units": 90,
+"protected": false,
+"kw": 3
+},
+"python": {
+"units": 80.89475976554131,
+"low": 76.23218190147995,
+"high": 86.71076459687232,
+"bill": 2642.6400000000003,
+"bill_low": 2530.44,
+"bill_high": 2777.28,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.727272727272727,
+"per_day_safe": 14.0
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 9,
+"used": 56,
+"start": "2026-04-02",
+"last_3": 14,
+"last_units": null,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 197.4725300885051,
+"low": 162.59117070401317,
+"high": 244.6537973015392,
+"bill": 3215.9700000000003,
+"bill_low": 2773.63,
+"bill_high": 9159.5,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.222222222222222,
+"per_day_safe": 6.260869565217392
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 18,
+"used": 194,
+"start": "2027-05-15",
+"last_3": 36,
+"last_units": 197,
+"protected": false,
+"kw": 1
+},
+"python": {
+"units": 318.48318582636784,
+"low": 288.6221275850486,
+"high": 354.43898858524614,
+"bill": 11994.28,
+"bill_low": 9915.9,
+"bill_high": 13306.84,
+"limit": 300,
+"answer": "may cross",
+"per_day_now": 10.777777777777779,
+"per_day_safe": 7.571428571428571
+}
+},
+{
+"family": {
+"city": "Peshawar",
+"days": 20,
+"used": 161,
+"start": "2027-01-10",
+"last_3": 19,
+"last_units": 582,
+"protected": true,
+"kw": 2
+},
+"python": {
+"units": 235.34631912380956,
+"low": 218.18782170363525,
+"high": 255.9680964893198,
+"bill": 8478.5,
+"bill_low": 7915.8,
+"bill_high": 9173.6,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.05,
+"per_day_safe": 3.25
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 26,
+"used": 157,
+"start": "2026-12-23",
+"last_3": 29,
+"last_units": 161,
+"protected": true,
+"kw": 1
+},
+"python": {
+"units": 190.84736911827432,
+"low": 183.68265043878807,
+"high": 200.3180997961744,
+"bill": 2537.91,
+"bill_low": 2446.84,
+"bill_high": 2655.0,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 6.038461538461538,
+"per_day_safe": 7.166666666666667
+}
+},
+{
+"family": {
+"city": "Multan",
+"days": 5,
+"used": 20,
+"start": "2028-11-04",
+"last_3": null,
+"last_units": null,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 123.59592926171479,
+"low": 96.26043255158397,
+"high": 162.86846468836706,
+"bill": 2866.24,
+"bill_low": 2011.84,
+"bill_high": 3373.63,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 4.0,
+"per_day_safe": 6.666666666666667
+}
+},
+{
+"family": {
+"city": "Islamabad",
+"days": 19,
+"used": 166,
+"start": "2028-03-08",
+"last_3": 17,
+"last_units": 741,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 249.5375599643695,
+"low": 229.87817563782727,
+"high": 273.18767786735873,
+"bill": 9675.0,
+"bill_low": 9013.0,
+"bill_high": 10436.300000000001,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 8.736842105263158,
+"per_day_safe": 2.6153846153846154
+}
+},
+{
+"family": {
+"city": "Lahore",
+"days": 19,
+"used": 44,
+"start": "2028-01-28",
+"last_3": null,
+"last_units": 180,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 73.24774887314274,
+"low": 66.36470445541553,
+"high": 81.52800878906412,
+"bill": 1369.42,
+"bill_low": 1295.6399999999999,
+"bill_high": 1464.28,
+"limit": 200,
+"answer": "safe",
+"per_day_now": 2.3157894736842106,
+"per_day_safe": 12.0
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 6,
+"used": 54,
+"start": "2028-06-13",
+"last_3": null,
+"last_units": 79,
+"protected": true,
+"kw": 5
+},
+"python": {
+"units": 227.9887582828369,
+"low": 182.83176898406617,
+"high": 291.9636213124736,
+"bill": 9296.8,
+"bill_low": 3633.83,
+"bill_high": 11415.2,
+"limit": 200,
+"answer": "may cross",
+"per_day_now": 9.0,
+"per_day_safe": 5.615384615384615
+}
+},
+{
+"family": {
+"city": "Skardu",
+"days": 20,
+"used": 641,
+"start": "2027-04-13",
+"last_3": 73,
+"last_units": 2596,
+"protected": true,
+"kw": 4
+},
+"python": {
+"units": 911.0083929766445,
+"low": 848.6927549071943,
+"high": 985.9018514881686,
+"bill": 45699.200000000004,
+"bill_low": 42772.8,
+"bill_high": 49239.200000000004,
+"limit": 700,
+"answer": "will cross",
+"per_day_now": 32.05,
+"per_day_safe": 4.916666666666667
+}
+},
+{
+"family": {
+"city": "Karachi",
+"days": 6,
+"used": 61,
+"start": "2027-12-19",
+"last_3": null,
+"last_units": 799,
+"protected": true,
+"kw": 3
+},
+"python": {
+"units": 393.34193284989,
+"low": 307.08600888473984,
+"high": 515.5425269739861,
+"bill": 15528.78,
+"bill_low": 12393.220000000001,
+"bill_high": 22778.52,
+"limit": 200,
+"answer": "will cross",
+"per_day_now": 10.166666666666666,
+"per_day_safe": 5.346153846153846
+}
+}
+]
