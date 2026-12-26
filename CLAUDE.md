@@ -17,12 +17,13 @@ These are the working notes for Claude Code, README.md is the short introduction
 
 ## What is in the folder
 
-Files marked **private** are not in this public repository, `.gitignore` leaves them out:
+Files marked **private** are not in the public repository, https://github.com/mrfurqan295/month-end-electricity-forecast. `.gitignore` names them:
 
 - The LUMS data and the tables made from it. The LUMS page says "open-source", but it names no licence and its footer reserves all rights (checked on 26 December 2026).
-- Readings of trial homes, the report, the slides and personal notes.
+- The report, the slides and personal notes.
+- Readings of trial homes. They never leave the laptop.
 
-Everything that is pushed can be read by anyone, also after it is deleted. Never use `git add -f` for a private file.
+The author's folder pushes to a private repository. To update the public one, clone it into a temporary folder, copy only files that are not private (`git check-ignore --no-index` names the private ones), then commit and push there. What is public can be read by anyone, also after it is deleted.
 
 | Path | What it is |
 |---|---|
