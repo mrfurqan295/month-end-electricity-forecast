@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<!-- The pictures of both videos. make_video.js opens this page, calls start(story, silent) once and seek(second) for every frame.
+     All numbers come from the results: model/results.txt, tool/results.txt and tool/bill.py. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Meter; src: local("Bahnschrift"); font-weight: 300 700; font-stretch: 75% 100%; }
+  /* Colours from the subject: grey meter case, white face plate, black number drums, night blue, and the yellow of a lit window. */
+  :root { --case: #c9d3d8; --plate: #fdfefe; --ink: #14252d; --quiet: #4a5f69; --blue: #0a5c8c; --deep: #084a72; --night: #0c2a3e; --lamp: #ffc94a; --red: #c8281c; --svm: #257de0; --rule: #f47230; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: clip; background: var(--ink); color: var(--ink); font: 700 40px/1 Meter, Bahnschrift, sans-serif; }
+  #stage { position: absolute; inset: 0; overflow: clip; filter: url(#tv); }
+  section { position: absolute; inset: 0; overflow: clip; visibility: hidden; }
+  .cam { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+  .a { position: absolute; white-space: nowrap; }
+  .c { font-stretch: 75%; letter-spacing: -.015em; }              /* the narrow cut, for big words */
+  .drums { position: absolute; display: flex; gap: .05em; color: #fff; }
+  .drums div { width: .78em; height: 1.16em; overflow: clip; border-radius: .05em; background: #232d33; position: relative; }
+  .drums div::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#070a0cf0, #0a0e1000 34%, #0a0e1000 66%, #070a0cf0); }
+  .drums span { position: absolute; left: 0; right: 0; top: 0; }
+  .drums b { display: block; height: 1.16em; line-height: 1.2em; text-align: center; }
+  #cap { position: absolute; left: 100px; right: 100px; top: 930px; height: 110px; display: flex; align-items: center; justify-content: center; font: 600 50px/1.2 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+  #cap span { display: flex; padding: 14px 34px 17px; border-radius: 16px; background: var(--ink); color: #fff; }
+  #cap.silent { font: 700 92px/1.08 Meter; font-stretch: 75%; letter-spacing: -.01em; } #cap.silent span { gap: .24em; padding: 14px 40px; border-radius: 10px; background: var(--lamp); color: var(--ink); transform-origin: 0 50%; }
+  #cap i { font-style: normal; display: inline-block; overflow: clip; padding: 0 .02em; }
+  #cap i b { display: inline-block; font-weight: inherit; }
+
+  #meter { background: var(--case); } #boom { background: var(--red); color: #fff; } #triple, #trust { background: var(--plate); } #month { background: var(--case); }
+  #phone, #next { background: var(--deep); color: #fff; } #homes { background: var(--night); color: #fff; } #perfect { background: var(--lamp); } #chart { background: #e8edf0; } #end { background: var(--case); }
+  #case { position: absolute; left: 196px; top: 50px; width: 1527px; height: 850px; border-radius: 70px; background: var(--plate); box-shadow: 0 30px 0 #aebcc4; }
+  #disc { position: absolute; left: 276px; top: 812px; width: 1367px; height: 30px; border-radius: 15px; background: #aab6bc; overflow: clip; } #disc i { position: absolute; top: 0; width: 120px; height: 30px; background: var(--red); }
+  .page { position: absolute; left: 310px; top: 90px; width: 660px; height: 700px; border-radius: 34px; background: var(--plate); box-shadow: 0 14px 0 #aebcc4; text-align: center; }
+  .page p { font-size: 74px; padding-top: 58px; color: var(--quiet); } .page b { display: block; font-size: 500px; line-height: .98; font-stretch: 75%; }
+  #paper { position: absolute; left: 960px; top: 60px; width: 700px; height: 800px; background: #fff; padding: 56px 60px; box-shadow: 0 40px 90px #14252d59; }
+  #paper div { display: flex; justify-content: space-between; font-size: 50px; padding: 24px 0; border-bottom: 4px dashed #c4ced3; }
+  #vhs i { position: absolute; left: -50px; width: 2020px; background: #fff; }
+
+  #ph { position: absolute; left: 300px; top: 20px; width: 600px; height: 1240px; transform-style: preserve-3d; }
+  #front, #rear { position: absolute; inset: 0; border-radius: 76px; background: #11191e; overflow: clip; backface-visibility: hidden; } #rear { transform: rotateY(180deg); background: #1f2c34; } #rear i { position: absolute; left: 60px; top: 60px; width: 150px; height: 150px; border-radius: 40px; background: #11191e; }
+  #glass { position: absolute; inset: 16px; border-radius: 60px; overflow: clip; background: var(--case); }
+  #glass iframe { position: absolute; left: 0; top: 0; width: 390px; height: 2600px; border: 0; transform-origin: 0 0; }
+  #ring { position: absolute; border: 7px solid var(--red); border-radius: 18px; } #tap { position: absolute; width: 96px; height: 96px; margin: -48px; border-radius: 50%; background: #c8281c55; border: 5px solid var(--red); }
+  #phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(#084a7200, var(--deep) 45%); }
+  .strip { position: absolute; display: grid; grid-template-columns: repeat(10, 62px); gap: 12px; } .strip i { height: 40px; border-radius: 8px; background: #ffffff33; }
+
+  .home { position: absolute; left: 0; top: 0; width: 120px; height: 110px; transform-origin: 0 0; } .home text { font: 700 62px Meter; text-anchor: middle; fill: #fff; }
+  .bill { position: absolute; width: 62px; height: 62px; border-radius: 10px; }
+  #lines text { font-family: Meter; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- Windows reads the pictures with the colour rules of old TV and plays them with those of HD. This takes the difference out beforehand. -->
+  <filter id="tv" color-interpolation-filters="sRGB" x="0" y="0" width="1" height="1"><feColorMatrix values=".9136 .07848 .00792 0 0  -.10504 1.17217 -.06713 0 0  .00958 .03222 .9582 0 0  0 0 0 1 0"/></filter>
+  <filter id="blur" color-interpolation-filters="sRGB" x="-.1" y="-.1" width="1.2" height="1.2"><feGaussianBlur id="amount" stdDeviation="0"/></filter>
+</svg>
+<div id="stage">
+  <section id="meter"><div class="cam">
+    <div id="case"></div><div class="drums" id="mDrums" style="left:276px;top:120px;font-size:560px"></div><div id="disc"><i></i><i></i></div>
+    <p class="a side" style="left:1860px;top:170px;font-size:150px;color:var(--quiet)">200 units</p><div class="side"><p class="a c" id="mPrice" style="left:1845px;top:330px;font-size:480px;color:var(--blue)"></p></div>
+    <p class="a side" style="left:1865px;top:850px;font-size:58px;color:var(--quiet)">Before taxes and fixed charges, February 2026</p>
+  </div></section>
+
+  <section id="boom"><div class="a" id="wave" style="left:960px;top:470px;width:0;height:0"></div><div class="cam">
+    <p class="a" id="bSmall" style="left:0;width:1920px;text-align:center;top:120px;font-size:120px"></p>
+    <p class="a c" id="bBig" style="left:0;width:1920px;text-align:center;top:240px;font-size:600px">Rs 6,653</p></div></section>
+
+  <section id="triple"><div class="cam">
+    <p class="a c" id="tTimes" style="left:120px;top:150px;font-size:560px;color:var(--red)">2.8×</p><p class="a" id="tNote" style="left:150px;top:700px;font-size:74px">for one unit more</p>
+    <div class="a" style="left:-2000px;top:800px;width:6000px;height:2000px;background:#dfe6e9"></div>
+    <div class="a" id="t200" style="left:1150px;width:270px;background:var(--blue)"></div><div class="a" id="t201" style="left:1490px;width:270px;background:var(--red)"></div>
+    <p class="a" style="left:1150px;width:270px;text-align:center;top:822px;font-size:56px">200 units</p><p class="a" style="left:1490px;width:270px;text-align:center;top:822px;font-size:56px">201 units</p>
+    <p class="a" id="tA" style="left:1150px;width:270px;text-align:center;font-size:62px">Rs 2,355</p><p class="a" id="tB" style="left:1490px;width:270px;text-align:center;font-size:62px"></p>
+  </div></section>
+
+  <section id="month"><div class="cam">
+    <div class="page" style="transform:translate(0,26px) scale(.96)"></div><div class="page" id="pNext"><p>Day</p><b></b></div><div class="page" id="pTop"><p>Day</p><b></b></div>
+    <div class="drums" id="dDrums" style="left:1070px;top:250px;font-size:260px"></div><p class="a" style="left:1070px;width:634px;text-align:center;top:590px;font-size:60px">units so far</p>
+    <div id="paper"><p style="font-size:66px;margin-bottom:26px">Electricity bill</p><div><span>Units used</span><span>216</span></div><div><span>Limit</span><span>200</span></div><p class="c" style="font-size:230px;color:var(--red);margin:44px 0 20px">Rs 7,150</p><p style="font:600 30px 'Segoe UI';color:var(--quiet)">Example, before taxes and fixed charge</p></div>
+  </div><div id="vhs"></div><p class="a" id="rew" style="left:90px;top:60px;font-size:90px;color:#fff;text-shadow:0 0 30px #14252d99">◀◀</p></section>
+
+  <section id="phone"><div class="cam">
+    <div id="ph"><div id="rear"><i></i></div><div id="front"><div id="glass"><iframe id="app" src="/electricity/page/index.html"></iframe><div id="ring"></div><div id="tap"></div></div></div></div>
+    <div class="a" id="c0" style="left:1040px;top:230px"><p class="c" style="font-size:330px;color:var(--lamp)">Day 12</p><div class="strip" style="left:6px;top:360px"></div><p class="a" style="left:6px;top:530px;font-size:56px">18 days left to save</p></div>
+    <div class="a" id="c1" style="left:1030px;top:200px"><p class="c" style="font-size:300px" id="c1n"></p><p style="font-size:60px;margin-top:6px">units by the end of the month</p>
+      <div class="a" style="left:4px;top:510px;width:780px;height:44px;border-radius:10px;background:#ffffff33"></div><div class="a" id="c1used" style="left:4px;top:510px;height:44px;border-radius:10px 0 0 10px;background:#fff"></div><div class="a" id="c1band" style="top:510px;height:44px;background:var(--lamp)"></div>
+      <div class="a" style="left:604px;top:484px;width:0;height:96px;border-left:6px dashed #fff"></div><p class="a" style="left:604px;top:592px;font-size:44px;transform:translateX(-50%)">limit 200</p><p class="a" style="left:4px;top:592px;font-size:44px">78 so far</p></div>
+    <div class="a" id="c2" style="left:1030px;top:110px"><p class="c" style="font-size:500px;color:var(--lamp)" id="c2n"></p><p style="font-size:70px;margin-top:-6px">units a day, or less</p><p style="font-size:46px;margin-top:22px;opacity:.85">now it is 6.5</p></div>
+    <p class="a c" id="c3" style="left:0;width:590px;text-align:right;top:360px;font-size:170px">No<br>internet</p><p class="a c" id="c4" style="left:1330px;top:360px;font-size:170px">No<br>sign-up</p>
+  </div></section>
+
+  <section id="homes"><div class="cam" id="street"></div><p class="a c" id="hTitle" style="left:110px;top:60px;font-size:230px"></p></section>
+
+  <section id="trust"><div class="cam">
+    <div class="a" id="q0" style="left:112px;top:92px;font-size:50px"><span style="color:#0b6b3a">✓</span> “You will probably stay under 200”</div><div class="a" id="q1" style="left:112px;top:92px;font-size:50px"><span style="color:var(--red)">!</span> “At this rate you will cross 200”</div>
+    <p class="a c" id="tNum" style="left:90px;top:170px;font-size:640px"></p><p class="a" style="left:112px;top:755px;font-size:66px">of 100 times it was right</p><div id="bills"></div>
+    <p class="a" style="left:112px;top:850px;font:600 28px 'Segoe UI';color:var(--quiet)">741 bills of homes it had never seen. 139 times it said “you may cross”, and 47% of those did.</p>
+  </div></section>
+
+  <section id="perfect"><p class="a c" id="ask" style="left:0;width:1920px;text-align:center;top:300px;font-size:340px">Is it perfect?</p><p class="a c" id="no" style="left:0;width:1920px;text-align:center;top:60px;font-size:860px">No.</p></section>
+
+  <section id="chart"><div class="cam"><p class="a" style="left:330px;top:40px;font-size:62px">Average error of the forecast, in %</p>
+    <svg id="lines" class="a" style="left:0;top:0;overflow:visible" width="1920" height="1080"></svg></div></section>
+
+  <section id="next"><p class="a c" id="n1" style="left:110px;top:120px;font-size:240px">Next: 10 to 20 families</p><p class="a c" id="n2" style="left:114px;top:390px;font-size:170px;color:var(--lamp)">one whole month</p><div id="row"></div></section>
+
+  <section id="end"><div class="cam">
+    <div class="drums" id="eDrums" style="left:120px;top:80px;font-size:230px"></div><p class="a" id="eNote" style="left:760px;top:175px;font-size:74px;color:var(--quiet)">Still under 200.</p>
+    <p class="a c" style="left:114px;top:405px;font-size:168px">Month-end electricity forecast</p><p class="a" style="left:120px;top:596px;font-size:66px">for homes in Pakistan</p>
+    <p class="a" id="url" style="left:120px;top:736px;font-size:60px;color:var(--blue)"></p>
+    <p class="a" style="left:120px;top:850px;font:600 29px 'Segoe UI';color:var(--quiet)">Electricity data: LUMS REWD-P. Weather: Open-Meteo. Rates: IESCO, February 2026.</p>
+  </div></section>
+  <div id="flash" style="position:absolute;inset:0;background:#fff"></div>
+  <p id="cap"></p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id), all = (q, from = document) => [...from.querySelectorAll(q)];
+const mix = (a, b, k) => a + (b - a) * k, clamp = x => Math.min(1, Math.max(0, x));
+// How a movement starts and stops
+const out = x => 1 - (1 - x) ** 4, soft = x => x * x * (3 - 2 * x), both = x => x < 0.5 ? 8 * x ** 4 : 1 - (2 - 2 * x) ** 4 / 2, back = x => 1 + 2.6 * (x - 1) ** 3 + 1.6 * (x - 1) ** 2, even = x => x, late = x => x ** 3;
+const p = (t, start, long, how = out) => how(clamp((t - start) / long));
+const css = (e, o) => { for (const k in o) e.style.setProperty(k, o[k]); };
+const money = n => Math.round(n).toLocaleString("en-US");
+const shake = (t, start, size) => t < start ? 0 : size * Math.exp(-(t - start) * 8) * Math.sin((t - start) * 62);
+const noise = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };       // always the same "random" number for n
+const pop = (e, t, start, long = 0.4, from = 0.5) => css(e, { opacity: t < start ? 0 : 1, transform: `scale(${mix(from, 1, p(t, start, long, back)).toFixed(4)})` });
+
+// The camera: [x, y, zoom, turn] is the point in the middle of the picture. moves = [[start, seconds, camera, how], ...]
+function camera(id, t, first, moves) {
+  const c = [...first];
+  for (const [start, long, to, how] of moves) { const k = p(t, start, long, how || both); to.forEach((v, i) => { c[i] = mix(c[i], v, k); }); }
+  const x = c[0] + 5 * Math.sin(t * 1.1), y = c[1] + 4 * Math.sin(t * 1.7 + 1);                       // a hand never holds a camera quite still
+  $(id).querySelector(".cam").style.transform = `translate(960px, 540px) scale(${c[2].toFixed(4)}) rotate(${(c[3] || 0).toFixed(3)}deg) translate(${(-x).toFixed(2)}px, ${(-y).toFixed(2)}px)`;
+}
+
+// Number drums. A drum turns only while the one to its right goes from 9 to 0, as in a real meter.
+function drums(id, count) { $(id).innerHTML = ("<div><span>" + [..."01234567890"].map(d => `<b>${d}</b>`).join("") + "</span></div>").repeat(count); }
+function turn(id, value) {
+  let carry = value - Math.floor(value), rest = Math.floor(value);
+  all("span", $(id)).reverse().forEach(d => { const place = rest % 10 + carry; d.style.transform = `translateY(${(-1.16 * place).toFixed(4)}em)`; carry = Math.max(0, place - 9); rest = Math.floor(rest / 10); });
+}
+const step = v => Math.floor(v) + late(late(v % 1));                                                 // a drum waits, then falls into place
+
+// ---- Things that are drawn once
+drums("mDrums", 3); drums("dDrums", 3); drums("eDrums", 3);
+const strip = document.querySelector("#c0 .strip"); strip.innerHTML = "<i></i>".repeat(30);
+const house = kind => `<svg width="120" height="110" viewBox="0 0 120 110" style="overflow:visible"><g class="wall" fill="#2d5b7b" stroke-width="4" stroke-linejoin="round">${[
+  '<path d="M10 108V30H6V22H72V6H98V22H114V30H110V108Z"/>', '<path d="M20 108V14H16V6H104V14H100V108Z"/>', '<path d="M10 108V46L60 8L110 46V108Z"/>'][kind]}</g>
+  <g class="win">${[[[24, 44], [70, 44]], [[32, 26], [66, 26], [32, 60], [66, 60]], [[26, 56], [70, 56]]][kind].map(([x, y]) => `<rect x="${x}" y="${y}" width="${kind === 1 ? 20 : 26}" height="22"/>`).join("")}<rect x="50" y="${kind === 1 ? 88 : 82}" width="20" height="${kind === 1 ? 20 : 26}"/></g><text x="60" y="84"></text></svg>`;
+const CITIES = [["Islamabad", 10], ["Karachi", 10], ["Lahore", 10], ["Multan", 10], ["Peshawar", 9], ["Skardu", 6]], homes = [];
+let ground = '<svg class="a street" style="left:0;top:0;overflow:visible" width="10" height="10"><path d="M3500 700L3790 300L3900 430L4080 210L4330 560L4420 480L4700 700Z" fill="#17405b"/><path d="M4022 285L4080 210L4138 292L4100 270L4070 300Z" fill="#dfe9ee"/><rect x="-3000" y="700" width="11000" height="3000" fill="#081d2b"/>';
+for (let i = 0; i < 7; i++) ground += `<path d="M${i * 720 - 48} 700V330M${i * 720 - 88} 352H${i * 720 - 8}" stroke="#0a1f2d" stroke-width="12"/><path d="M${i * 720 - 48} 352Q${i * 720 + 312} 450 ${i * 720 + 672} 352" stroke="#0a1f2d" stroke-width="5" fill="none"/>`;
+$("street").innerHTML = ground + "</svg>" + CITIES.map(([c], i) => `<p class="a street" style="left:${i * 720}px;width:640px;text-align:center;top:738px;font-size:72px">${c}</p>`).join("");
+CITIES.forEach(([, n], c) => { for (let i = 0; i < n; i++) { const front = Math.ceil(n / 2), rear = i >= front, slot = rear ? i - front : i; homes.push({ x: c * 720 + slot * 128 + (rear ? 66 : 0) + (5 - front) * 64, y: rear ? 540 : 592, size: rear ? 0.9 : 1, kind: c === 5 ? 2 : (i * 7 + c * 3) % 5 < 3 ? 0 : 1, rear }); } });
+homes.sort((a, b) => a.x - b.x || b.rear - a.rear).forEach((h, i) => { h.i = i; h.group = i * 37 % 55 % 10; });
+[...homes].sort((a, b) => b.rear - a.rear).forEach(h => { const e = document.createElement("div"); e.className = "home"; e.innerHTML = house(h.kind); $("street").append(e); h.e = e; h.wall = e.querySelector(".wall"); h.win = e.querySelector(".win"); h.text = e.querySelector("text"); });
+$("bills").innerHTML = Array.from({ length: 100 }, (_, i) => `<div class="bill" style="left:${1100 + i % 10 * 73}px;top:${76 + Math.floor(i / 10) * 73}px"></div>`).join("");
+const bills = all(".bill"), WRONG = [[27, 45, 68, 83], [56]];
+$("row").innerHTML = Array.from({ length: 20 }, (_, i) => `<div class="home" style="left:${112 + i % 10 * 172}px;top:${i < 10 ? 615 : 765}px">${house(i % 3 % 2)}</div>`).join("");
+const RULE = [18.0, 13.6, 10.2, 6.9, 3.5], SVM = [16.7, 12.2, 9.1, 5.7, 2.7], X = i => 360 + i * 300, Y = e => 790 - e * 33;
+$("lines").innerHTML = [0, 5, 10, 15, 20].map(e => `<path d="M290 ${Y(e)}H1640" stroke="#cbd5da" stroke-width="3"/><text x="270" y="${Y(e) + 12}" text-anchor="end" font-size="34" fill="#4a5f69">${e}</text>`).join("") + [5, 10, 15, 20, 25].map((d, i) => `<text x="${X(i)}" y="845" text-anchor="middle" font-size="40" fill="#4a5f69">Day ${d}</text>`).join("")
+  + [[RULE, "#f47230", -34], [SVM, "#257de0", 74]].map(([v, color, dy]) => `<polyline class="draw" pathLength="1" stroke-dasharray="1" points="${v.map((e, i) => X(i) + "," + Y(e)).join(" ")}" fill="none" stroke="${color}" stroke-width="10" stroke-linejoin="round"/>` + v.map((e, i) => `<g class="dot" data-day="${i}" style="transform-box:fill-box;transform-origin:center"><circle cx="${X(i)}" cy="${Y(e)}" r="15" fill="${color}" stroke="#e8edf0" stroke-width="6"/><text x="${X(i)}" y="${Y(e) + dy}" text-anchor="middle" font-size="52" fill="#14252d">${e.toFixed(1)}</text></g>`).join("")).join("")
+  + `<g id="names" font-size="44" fill="#14252d"><text x="${X(1) + 72}" y="${Y(13.6) - 36}">plain math</text><text x="${X(1) + 72}" y="${Y(12.2) + 76}">the model</text></g>`
+  + '<g id="legend" font-size="44" fill="#14252d"><circle cx="1010" cy="176" r="15" fill="#f47230"/><text x="1040" y="191">Plain math: units so far ÷ days × 30</text><circle cx="1010" cy="246" r="15" fill="#257de0"/><text x="1040" y="261">The model: support vector machine</text></g>';
+
+// ---- The real page inside the phone
+const SCALE = 568 / 390, inPage = id => $("app").contentDocument.getElementById(id);
+const type = (id, text) => { const f = inPage(id); if (f.value !== text) { f.value = text; f.dispatchEvent(new Event("input")); } };
+const spot = e => { let x = 0, y = 0; const w = e.offsetWidth, h = e.offsetHeight; for (let n = e; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x: x * SCALE, y: y * SCALE, w: w * SCALE, h: h * SCALE }; };
+let press, change, keysAt;
+function screen(t) {
+  const doc = $("app").contentDocument, main = doc.querySelector(".main");
+  if ((t > change) !== (doc.documentElement.lang === "en")) inPage("language").click();
+  inPage("city").value = "Lahore"; inPage("firstDate").value = "2026-12-14"; inPage("todayDate").value = "2026-12-26";
+  type("first", "004512".slice(0, keysAt.slice(0, 6).filter(k => t >= k).length)); type("today", "004590".slice(0, keysAt.slice(6).filter(k => t >= k).length));
+  if (t > press && inPage("answer").hidden) inPage("form").requestSubmit();
+  const y = id => spot(inPage(id)).y, stops = [[at.type.start - 0.1, y("first") - 420], [keysAt[6] - 0.65, y("today") - 420], [press - 0.55, spot(main).y - 560]];
+  if (t > press) stops.push([press + 0.1, y("result") - 40], [at.six.start - 0.1, y("safe") - 420], [at.phone.start, y("bill") - 420]);
+  let scroll = 0; for (const [start, to] of stops) scroll = mix(scroll, to, p(t, start, 0.5, both));
+  css($("app"), { transform: `translateY(${-scroll.toFixed(1)}px) scale(${SCALE})` });
+  const ring = [["first", keysAt[0] - 0.25, keysAt[6] - 0.65], ["today", keysAt[6] - 0.2, press - 0.55], ["range", press + 0.7, at.six.start - 0.1], ["safe", at.six.start + 0.45, at.phone.start - 0.1]].find(([, a, b]) => t >= a && t < b);
+  css($("ring"), { opacity: ring ? p(t, ring[1], 0.15) : 0 });
+  if (ring) { const b = spot(inPage(ring[0])), gap = { first: 10, today: 10, range: -5 }[ring[0]] ?? 3, wide = ring[0] === "safe" ? 330 : b.w; css($("ring"), { left: b.x - 14 + "px", top: b.y - scroll - gap + "px", width: wide + 28 + "px", height: b.h + 2 * gap + "px" }); }
+  const tap = [[change, inPage("language")], [press, main]].find(([when]) => Math.abs(t - when) < 0.4);
+  css($("tap"), { opacity: tap ? 1 - p(Math.abs(t - tap[0]), 0.12, 0.28, soft) : 0 });
+  if (tap) { const b = spot(tap[1]); css($("tap"), { left: b.x + b.w / 2 + "px", top: b.y + b.h / 2 - scroll + "px", transform: `scale(${mix(1.7, 0.85, p(t, tap[0] - 0.4, 0.4)).toFixed(3)})` }); }
+}
+
+// ---- The scenes
+let at, lines, scenes, silent, total, noAt, dayAt, billAt, flips, dots;
+const w = (id, part) => mix(at[id].start, at[id].end, part);                                          // a moment inside a spoken line
+const DRAW = {
+  meter(t) {
+    const roll = 187 + 13 * p(t, -0.3, 2.2, x => 1 - (1 - x) ** 2), more = p(t, at.one.start + 0.25, at.boom.start - at.one.start - 0.2, x => x ** 2.2);
+    turn("mDrums", (roll < 199.98 ? step(roll) : 200) + more);
+    all("i", $("disc")).forEach((d, i) => css(d, { left: ((t * 520 + i * 760) % 1520) - 130 + "px" }));
+    const c = p(t, w("hook", 0.52), 1.1); $("mPrice").textContent = "Rs " + money(2355 * c); css($("mPrice"), { opacity: t < w("hook", 0.4) ? 0 : 1 });
+    all("#meter .side").forEach(e => css(e, { opacity: p(t, w("hook", 0.38), 0.25) * (1 - p(t, at.one.start, 0.3)) }));
+    camera("meter", t, [1240, 430, 1.75, -3], [[0.1, 1.5, [960, 500, 1.02, 0], out], [w("hook", 0.4), 0.8, [1625, 500, 0.575, 0]], [at.one.start - 0.1, 0.55, [1425, 490, 1.3, 0]], [at.one.start + 0.4, at.boom.start - at.one.start - 0.4, [1425, 490, 1.42, 1.5], even]]);
+  },
+  boom(t) {
+    const s = at.boom.start; css($("bBig"), { transform: `scale(${mix(2.1, 1, p(t, s, 0.22)) * (1 + 0.035 * (t - s))}) translate(${shake(t, s + 0.08, 34)}px, ${shake(t, s + 0.1, 22)}px)` });
+    $("bSmall").textContent = "201 units"; css($("bSmall"), { opacity: p(t, s + 0.25, 0.2) });
+    $("wave").innerHTML = [0, 0.14, 0.3].map(d => { const k = p(t, s + d, 1.1); return `<div class="a" style="left:${-1500 * k}px;top:${-1500 * k}px;width:${3000 * k}px;height:${3000 * k}px;border-radius:50%;border:${mix(110, 0, k)}px solid #9d1c12"></div>`; }).join("");
+    camera("boom", t, [960, 540, 1, 0], []);
+  },
+  triple(t) {
+    const s = at.triple.start, grow = p(t, s + 0.35, 0.95, back), high = mix(230, 650, grow);
+    css($("t200"), { height: "230px", top: "570px" }); css($("t201"), { height: high + "px", top: 800 - high + "px" }); css($("tA"), { top: "492px" }); css($("tB"), { top: 800 - high - 78 + "px" });
+    $("tB").textContent = "Rs " + money(mix(2355, 6653, clamp(grow)));
+    pop($("tTimes"), t, w("triple", 0.62), 0.35, 1.8); css($("tNote"), { opacity: p(t, w("triple", 0.72), 0.25) });
+    css($("tB"), { opacity: p(t, s + 0.4, 0.15) });
+    camera("triple", t, [1455, 715, 1.9, 0], [[s + 0.3, 0.8, [1500, 330, 1.7, 1.5], out], [w("triple", 0.45), 0.7, [960, 500, 1, 0]], [w("triple", 0.6), 3, [960, 495, 1.04, 0], even]]);
+  },
+  month(t) {
+    const f = at.fix.start, d = mix(mix(1, 30, p(t, dayAt[0], dayAt[1], x => mix(x, soft(x), 0.6))), 12, p(t, f + 0.05, 0.95, soft)), n = Math.min(29, Math.floor(d + 1e-6)), part = d - n, color = k => 7.2 * k > 200 ? "var(--red)" : t > f + 0.9 ? "var(--blue)" : "var(--ink)";
+    for (const [id, k] of [["pTop", n], ["pNext", n + 1]]) { const b = $(id).querySelector("b"); b.textContent = k; css(b, { color: color(k) }); }
+    css($("pTop"), { transform: `translate(${-240 * part}px, ${-980 * part * part}px) rotate(${-16 * part}deg)`, opacity: part > 0.97 ? 0 : 1 });
+    if (d > 29.99) { $("pNext").querySelector("b").textContent = 30; css($("pTop"), { opacity: 0 }); }
+    turn("dDrums", 7.2 * d);
+    const fall = p(t, billAt, 0.3, late) * (1 - p(t, f, 0.3, late));
+    css($("paper"), { transform: `translate(${mix(260, 0, fall)}px, ${mix(-1150, 0, fall) + shake(t, billAt + 0.3, 16)}px) rotate(${mix(20, -5, fall)}deg)` });
+    const tape = t > f && t < f + 1; css($("rew"), { opacity: tape && Math.floor(t * 6) % 2 === 0 ? 1 : 0 });
+    $("vhs").innerHTML = tape ? Array.from({ length: 9 }, (_, i) => { const r = noise(Math.floor(t * 30) * 9 + i); return `<i style="top:${(r * 1300 + t * 900) % 1080}px;height:${3 + r * 34}px;opacity:${0.12 + 0.35 * noise(i + t * 7)}"></i>`; }).join("") : "";
+    camera("month", t, [900, 470, 1.06, 0], [[at.late.start, 2.5, [980, 480, 1.0, 0], even], [billAt + 0.3, 0.5, [1080, 480, 1.08, 1], out], [f, 0.4, [960, 480, 1, 0]], [f + 1.05, 0.55, [640, 470, 2.6, 0], late]]);
+    if (tape) $("month").querySelector(".cam").style.transform += ` skewX(${(noise(Math.floor(t * 30)) - 0.5) * 7}deg)`;
+  },
+  phone(t) {
+    screen(t);
+    const s = scenes.find(x => x.id === "phone").from, mid = p(t, at.phone.start - 0.1, 0.8, both), spin = 360 * p(t, at.phone.start + 0.05, 1.1, both), near = p(t, at.type.start - 0.2, 0.6, both) * (1 - p(t, press + 0.05, 0.55, both));
+    css($("ph"), { transform: `translate(${360 * mid}px, ${mix(700, 0, p(t, s - 0.1, 0.8)) - 40 * mid}px) perspective(2600px) rotateY(${mix(mix(-60, 17, p(t, s - 0.1, 0.95)), 0, Math.max(near * 0.7, mid)) + spin + 2.5 * Math.sin(t * 1.3)}deg) rotateX(${mix(7, 1, Math.max(near, mid))}deg) scale(${mix(1, 0.86, mid)})` });
+    const block = (id, a, b, from = 90) => css($(id), { opacity: t < a ? 0 : 1 - p(t, b - 0.18, 0.18, even), transform: `translateX(${mix(from, 0, p(t, a, 0.45)) - 70 * p(t, b - 0.18, 0.18, late)}px)` });
+    block("c0", s + 0.3, at.type.start); all("i", strip).forEach((d, i) => css(d, { background: i < 12 * p(t, s + 0.4, 0.6, even) ? "var(--lamp)" : "#ffffff33" }));
+    block("c1", press + 0.45, at.six.start); block("c2", at.six.start + 0.1, at.phone.start);
+    const r = inPage("answer").hidden ? ["", ""] : [inPage("range").textContent.replace(" to ", "–"), inPage("safe").textContent.split(" ")[0]]; $("c1n").textContent = r[0]; $("c2n").textContent = r[1];
+    css($("c1used"), { width: 234 * p(t, press + 0.6, 0.4) + "px" }); css($("c1band"), { left: 4 + 167 * 3 + "px", width: 66 * 3 * p(t, press + 0.9, 0.5) + "px" });
+    pop($("c3"), t, w("phone", 0.28), 0.35, 1.5); pop($("c4"), t, w("phone", 0.68), 0.35, 1.5);
+    camera("phone", t, [960, 540, 1, 0], [[at.type.start - 0.2, 0.6, [610, 560, 1.75, -1.5]], [keysAt[6] - 0.6, 0.5, [590, 560, 1.85, 1.5]], [press - 0.1, 0.6, [960, 540, 1, 0]], [at.six.start, 0.6, [980, 520, 1.05, 0]], [at.phone.start - 0.1, 0.7, [960, 540, 1, 0]]]);
+  },
+  homes(t) {
+    const s = at.homes.start, gather = w("homes", 0.74), lit = 60 * p(t, s + 0.1, gather - s - 0.2, even), k0 = p(t, gather, 0.9, both), hop = Math.floor((t - at.hidden.start - 0.2) / 0.3);
+    homes.forEach(h => {
+      const k = p(t, gather + h.i * 0.008, 0.6, both), x = 2160 + (h.i % 11 - 5) * 366 - 119, y = 520 + (330 + Math.floor(h.i / 11) * 117 - 540) / 0.42 - 60, z = mix(h.size, 1.95, k), off = hop >= 0 && h.group === hop % 10, on = lit > h.i && !(lit - h.i < 1.6 && Math.floor(t * 30) % 2);
+      css(h.e, { transform: `translate(${mix(h.x, x, k)}px, ${mix(h.y, y, k) - 260 * Math.sin(Math.PI * k) * (h.i % 3)}px) scale(${z})` });
+      css(h.wall, { fill: off ? "none" : h.rear && k < 0.5 ? "#24496a" : "#2d5b7b", stroke: off ? "#fff" : "none", "stroke-dasharray": "9 7" }); css(h.win, { fill: off ? "none" : on ? "var(--lamp)" : "#17384f" }); h.text.textContent = off ? "?" : "";
+    });
+    all(".street").forEach(e => css(e, { opacity: 1 - k0 }));
+    $("hTitle").textContent = t < at.hidden.start ? Math.min(55, Math.floor(lit)) + " real homes" : "Some stay hidden"; css($("hTitle"), { transform: `translateY(${30 * (1 - p(t, at.hidden.start, 0.3)) * (t > at.hidden.start)}px)`, opacity: p(t, s + 0.15, 0.2) });
+    camera("homes", t, [340, 560, 1.55, 0], [[s, gather - s + 0.2, [3900, 560, 1.55, 0], x => mix(x, soft(x), 0.5)], [gather, 0.9, [2160, 520, 0.42, 0]]]);
+  },
+  trust(t) {
+    const second = t > at.cross.start, s = second ? at.cross.start : at.safe.start, goal = second ? 99 : 96, start = second ? w("cross", 0.55) : s + 0.3, long = second ? 0.6 : (at.safe.end - s) * 0.5, count = p(t, start, long, soft) * 100;
+    bills.forEach((b, i) => {
+      const order = Math.floor(i / 10) + i % 10, order2 = order * 100 / 18.01, on = count > order2 && count > 0.01, wrong = WRONG[+second].includes(i), k = p(t, start + long * order / 19, 0.25, back);
+      css(b, { background: !on ? "#dde5e9" : wrong ? "var(--red)" : "var(--blue)", transform: `scale(${on ? mix(0.3, 1, k) : 1}) rotate(${on ? mix(-40, 0, k) : 0}deg)` });
+    });
+    $("tNum").textContent = second && t < start ? "" : Math.round(goal * p(t, start, long, soft)); css($("tNum"), { transform: `scale(${1 + 0.05 * Math.sin(Math.PI * p(t, start + long - 0.05, 0.3, even))})`, color: "var(--ink)" });
+    css($("q0"), { opacity: second ? 0 : 1, transform: `translateX(${mix(-60, 0, p(t, s, 0.4))}px)` }); css($("q1"), { opacity: second ? 1 : 0, transform: `translateX(${mix(-160, 0, p(t, s, 0.4))}px)` });
+    camera("trust", t, [960, 520, 1.12, 1], [[at.safe.start, 0.8, [960, 540, 1, 0], out], [at.cross.start - 0.05, 0.15, [960, 540, 1.07, -0.8]], [at.cross.start + 0.1, 0.5, [960, 540, 1, 0]], [start + long, 2, [960, 536, 1.025, 0], even]]);
+  },
+  perfect(t) { const s = at.perfect.start; css($("ask"), { opacity: t < noAt ? 1 : 0, transform: `scale(${mix(0.8, 1, p(t, s, 0.3, back)) + 0.05 * (t - s)})` }); css($("no"), { opacity: t < noAt ? 0 : 1, transform: `scale(${mix(1.9, 1, p(t, noAt, 0.18)) + 0.04 * Math.max(0, t - noAt)}) rotate(${mix(-8, -3, p(t, noAt, 0.2))}deg) translate(${shake(t, noAt + 0.08, 24)}px, 0)` }); },
+  chart(t) {
+    all(".draw").forEach(e => { e.style.strokeDashoffset = (1 - p(t, at.ten.start, 0.35, even) * 0.3 - 0.7 * p(t, at.better.start - 0.1, 0.9, soft)).toFixed(4); });
+    all(".dot").forEach(d => { const when = dots[d.dataset.day]; css(d, { opacity: t < when ? 0 : 1, transform: `scale(${mix(0.2, 1, p(t, when, 0.35, back)) + (d.dataset.day === "1" ? 0.16 * Math.sin(Math.PI * p(t, dots[5], 0.35, even)) : 0)})` }); });
+    css($("names"), { opacity: p(t, dots[1] + 0.15, 0.2) * (1 - p(t, at.better.start - 0.1, 0.25)) }); css($("legend"), { opacity: p(t, at.better.start + 0.4, 0.3) });
+    camera("chart", t, [560, 500, 2.3, 0], [[at.ten.start, at.better.start - at.ten.start, [660, 430, 2.1, 0], out], [at.better.start - 0.15, 0.9, [960, 520, 1, 0]], [at.better.start + 0.8, 4, [960, 515, 1.03, 0], even]]);
+  },
+  next(t) {
+    const s = at.next.start; css($("n1"), { transform: `translateX(${mix(-200, 0, p(t, s, 0.45))}px)` }); css($("n2"), { opacity: t < w("next", 0.55) ? 0 : 1, transform: `translateX(${mix(120, 0, p(t, w("next", 0.55), 0.4))}px)` });
+    all("#row .home").forEach((h, i) => { const when = s + 0.25 + i * 0.075; css(h, { opacity: t < when ? 0 : 1, transform: `translateY(${mix(70, 0, p(t, when, 0.3, back))}px) scale(1.2)` }); css(h.querySelector(".win"), { fill: t > when + 0.2 ? "var(--lamp)" : "#17384f" }); });
+  },
+  end(t) {
+    const s = at.git.start; turn("eDrums", t < s + 2 ? step(188 + 11 * p(t, s - 0.2, 2.2, x => 1 - (1 - x) ** 2)) : 199); css($("eNote"), { opacity: p(t, s + 2.1, 0.3) });
+    const url = "github.com/mrfurqan295/month-end-electricity-forecast"; $("url").textContent = url.slice(0, Math.round(url.length * p(t, s + 0.5, 1.3, even))) + (t < s + 1.9 && Math.floor(t * 5) % 2 ? "|" : "");
+    camera("end", t, [960, 520, 1.1, 0], [[s, 0.9, [960, 540, 1, 0], out], [s + 0.9, 6, [960, 536, 1.03, 0], even]]);
+  },
+};
+
+// ---- The cut: which scene follows which, when, and how
+async function start(story, quiet) {
+  lines = story; silent = quiet; at = Object.fromEntries(lines.map(l => [l.id, l])); total = lines.at(-1).to;
+  const f = at.fix.start + 1.5;
+  scenes = [["meter", 0, "cut"], ["boom", at.boom.start, "cut"], ["triple", at.triple.start, "up"], ["month", at.late.start, "left"], ["phone", f, "zoom"], ["homes", at.homes.start, "down"], ["trust", at.safe.start, "left"], ["perfect", at.perfect.start, "cut"], ["chart", at.ten.start, "up"], ["next", at.next.start, "left"], ["end", at.git.start, "zoom"]]
+    .map(([id, from, how], i, a) => ({ id, from, how, to: a[i + 1]?.[1] ?? total + 1, leave: a[i + 1]?.[2] ?? "cut" }));
+  dayAt = [at.late.start + 0.15, w("late", 0.62) - at.late.start]; billAt = w("late", 0.84) - 0.3; noAt = w("perfect", 0.68); if (silent) noAt = at.perfect.start + 0.9;
+  change = at.type.start - 0.6; press = at.range.start - 0.1;
+  const k = silent ? 0.09 : 0.11; keysAt = [...Array.from({ length: 6 }, (_, i) => (silent ? at.type.start + 0.5 : w("type", 0.22)) + i * k), ...Array.from({ length: 6 }, (_, i) => (silent ? at.type.start + 1.9 : w("type", 0.68)) + i * k)];
+  dots = (silent ? [1.2, 0, 1.8, 2.1, 2.4, 1.5] : [0.46, 0, 0.7, 0.78, 0.9, 0.6].map(x => x * (at.better.end - at.better.start))).map(x => at.better.start + x); dots[1] = at.ten.start + 0.5;
+  $("cap").className = silent ? "silent" : "";
+  $("app").contentWindow.Element.prototype.scrollIntoView = () => {};                                 // screen() scrolls, otherwise the whole picture jumps
+  await document.fonts.ready;
+  return sounds();
+}
+
+function caption(t) {
+  const l = lines.findLast(x => t >= x.start - 0.05), e = $("cap");
+  if (silent) {
+    const words = l.silent ? l.silent.split(" ") : [], key = l.id; if (e.dataset.key !== key) { e.dataset.key = key; e.innerHTML = words.length ? "<span>" + words.map(x => `<i><b>${x}</b></i>`).join("") + "</span>" : ""; }
+    if (words.length) css(e.firstChild, { transform: `scaleX(${p(t, l.start + 0.02, 0.3) - p(t, l.to - 0.16, 0.16, late)})` });
+    all("b", e).forEach((b, i) => css(b, { transform: `translateY(${mix(115, 0, p(t, l.start + 0.14 + i * 0.07, 0.35)) - 115 * p(t, l.to - 0.24, 0.14, late)}%)` })); return;
+  }
+  const parts = l.show.split(" | "), i = Math.max(0, l.pieces.findLastIndex(x => t >= l.start + x - 0.05)), from = l.start + l.pieces[i];
+  if (!e.firstChild) e.innerHTML = "<span></span>"; e.firstChild.textContent = parts[i]; css(e, { opacity: t > l.to - 0.08 && l === lines.at(-1) ? 0 : p(t, from - 0.08, 0.12, even), transform: `translateY(${mix(16, 0, p(t, from - 0.08, 0.2))}px)` });
+}
+
+function seek(t) {
+  const BEFORE = 0.2, LONG = 0.48;
+  for (const s of scenes) {
+    const e = $(s.id); let x = 0, y = 0, z = 1, blurX = 0, blurY = 0, seen = t >= s.from && t < s.to;
+    for (const [T, how, side] of [[s.from, s.how, 1], [s.to, s.leave, -1]]) {                         // side 1: this scene comes, -1: it goes
+      if (how === "cut" || t < T - BEFORE || t > T - BEFORE + LONG) continue;
+      const q = both((t - T + BEFORE) / LONG), k = side > 0 ? 1 - q : -q, fast = 4 * q * (1 - q);
+      if (how === "zoom") { z = side > 0 ? mix(0.6, 1, q) : mix(1, 2.6, q); if (side > 0) css($("stage"), { background: getComputedStyle(e).backgroundColor }); seen = side > 0 ? q >= 0.5 : q < 0.5; blurX = blurY = 16 * fast; }
+      else { seen = true; if (how === "left") { x = 1920 * k; blurX = 60 * fast; } else { y = 1080 * k * (how === "up" ? 1 : -1); blurY = 45 * fast; } }
+    }
+    css(e, { visibility: seen ? "visible" : "hidden", transform: x || y || z !== 1 ? `translate(${x}px, ${y}px) scale(${z})` : "none", filter: blurX + blurY > 0.6 ? "url(#blur)" : "none" });
+    if (seen && blurX + blurY > 0.6) $("amount").setAttribute("stdDeviation", `${blurX.toFixed(1)} ${blurY.toFixed(1)}`);
+    if (seen) DRAW[s.id](t);
+  }
+  const hit = [at.boom.start, noAt].find(h => t >= h && t < h + 0.14); css($("flash"), { opacity: hit === undefined ? 0 : 0.85 * (1 - (t - hit) / 0.14) });
+  caption(t);
+}
+
+// ---- What can be heard: [second, sound, loudness, length]. sound.py plays them
+function sounds() {
+  const s = [], add = (t, name, loud = 1, long = 0) => s.push([+t.toFixed(3), name, loud, +long.toFixed(3)]);
+  for (let u = 0; u < 13; u++) { const x = 1 - Math.sqrt(1 - (u + 1) / 13.0001); add(Math.max(0.03, x * 2.2 - 0.3), "tick", 0.5 + u * 0.03); }
+  add(w("hook", 0.4), "whoosh", 0.5, 0.6); add(w("hook", 0.52), "count", 0.5, 0.9); add(at.one.start - 0.1, "whoosh", 0.6, 0.5); add(at.one.start + 0.2, "riser", 0.9, at.boom.start - at.one.start - 0.42); add(at.boom.start - 0.06, "tick", 1.3);
+  add(at.boom.start, "boom", 1.2); add(at.triple.start + 0.35, "riser", 0.4, 0.8); add(w("triple", 0.62), "hit", 0.8);
+  for (let d = 1; d < 30; d += 2) add(dayAt[0] + dayAt[1] * (d / 30), "paper", 0.35); add(billAt + 0.27, "hit", 1.1); add(billAt, "whoosh", 0.6, 0.35);
+  add(at.fix.start, "rewind", 1, 1); add(at.fix.start + 1.05, "riser", 0.5, 0.42); add(change, "tap", 0.8); keysAt.forEach((k, i) => add(k, "key", 0.8 + 0.2 * noise(i))); add(press, "tap", 1.1); add(press + 0.5, "ding", 0.8); add(at.six.start + 0.1, "pop", 0.8);
+  add(at.phone.start + 0.05, "whoosh", 0.7, 0.8); add(w("phone", 0.28), "hit", 0.5); add(w("phone", 0.68), "hit", 0.5);
+  const gather = w("homes", 0.74); for (let i = 0; i < 55; i += 3) add(at.homes.start + 0.1 + (gather - at.homes.start - 0.2) * i / 60, "switch", 0.5 + 0.2 * noise(i)); add(gather, "whoosh", 0.7, 0.8);
+  for (let k = at.hidden.start + 0.2; k < at.safe.start - 0.2; k += 0.3) add(k, "blip", 0.5);
+  add(at.safe.start + 0.3, "count", 0.6, (at.safe.end - at.safe.start) * 0.5); add(at.safe.start + 0.3 + (at.safe.end - at.safe.start) * 0.5, "ding", 0.9); add(w("cross", 0.55), "count", 0.6, 0.6); add(w("cross", 0.55) + 0.6, "ding", 1.1);
+  add(at.perfect.start, "pop", 0.9); add(noAt, "boom", 0.8); dots.slice(0, 5).forEach((d, i) => add(d, "pop", 0.6 + i * 0.05)); for (let i = 0; i < 20; i += 2) add(at.next.start + 0.45 + i * 0.075, "switch", 0.5);
+  for (let i = 0; i < 12; i++) add(at.git.start + 0.5 + i * 0.108, "key", 0.45); add(at.git.start + 2, "tick", 1.2); add(at.git.start + 2.1, "ding", 0.8);
+  scenes.slice(1).forEach(x => { if (x.how !== "cut") add(x.from - 0.22, "whoosh", x.how === "zoom" ? 0.9 : 0.8, 0.5); });
+  return { sounds: s.filter(x => x[0] >= 0).sort((a, b) => a[0] - b[0]), scenes: scenes.map(x => [x.id, x.from]), stop: [at.boom.start, noAt] };
+}
+</script>
+</body>
+</html>

@@ -8,6 +8,13 @@ A project for an introductory machine learning course.
 
 <img src="electricity/page/page_form.jpg" width="260" alt="The page with the meter readings"> <img src="electricity/page/page_result.jpg" width="260" alt="The page with the range, the safe units per day and the bill">
 
+## Watch the video
+
+[<img src="electricity/video/preview.jpg" width="640" alt="A moment of the video: the page on a phone and the range 167 to 233 units">](electricity/video/video_with_voice.mp4)
+
+- [With voice](electricity/video/video_with_voice.mp4), 72 seconds, English
+- [Without voice](electricity/video/video_without_voice.mp4), 56 seconds, music and captions
+
 ## Try it
 
 Download [`electricity/page/index.html`](electricity/page/index.html) and open it in a browser. It is one file in Roman Urdu and English. It works without internet, and the readings stay on the device.
@@ -66,6 +73,7 @@ For Google Colab, `electricity/notebook/make_notebook.py` then writes `colab_fil
 | `page/` | The page for families |
 | `charts/`, `notebook/` | Six charts and one notebook with all steps |
 | `trial/` | Permission text and check for a trial with families |
+| `video/` | Both videos and the scripts that make them |
 
 ## Limits
 
@@ -79,4 +87,5 @@ For Google Colab, `electricity/notebook/make_notebook.py` then writes `colab_fil
 - Electricity data: [LUMS REWD-P](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html) by the LUMS Energy Institute. This repository has the trained model and the results, but not the data itself.
 - Temperatures: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rates: [IESCO tariff guide](https://iesco.com.pk/tariff-guide).
 - Similar work: [slabwatch](https://github.com/ArqamWaheed/slabwatch) and [BijliCast](https://github.com/muhammad-umar-218980/BijliCast).
+- Voice in the video: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an AI voice model (Apache 2.0). The music and the sounds are calculated by `sound.py`.
 - The code was written with the help of an AI assistant (Claude).
