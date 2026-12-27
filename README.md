@@ -12,8 +12,7 @@ A project for an introductory machine learning course.
 
 [<img src="electricity/video/preview.jpg" width="640" alt="A moment of the video: the page on a phone and the range 167 to 233 units">](electricity/video/video_with_voice.mp4)
 
-- [With voice](electricity/video/video_with_voice.mp4), 72 seconds, English
-- [Without voice](electricity/video/video_without_voice.mp4), 56 seconds, music and captions
+[Download the video](electricity/video/video_with_voice.mp4): 72 seconds, English, with voice and captions.
 
 ## Try it
 
@@ -73,7 +72,7 @@ For Google Colab, `electricity/notebook/make_notebook.py` then writes `colab_fil
 | `page/` | The page for families |
 | `charts/`, `notebook/` | Six charts and one notebook with all steps |
 | `trial/` | Permission text and check for a trial with families |
-| `video/` | Both videos and the scripts that make them |
+| `video/` | The video and the scripts that make it |
 
 ## Limits
 
