@@ -2,11 +2,17 @@
 
 Part-way through the month, this tool tells a family how many units their home will probably reach by month end, what the bill may be, and how many units a day keep it under 200 units.
 
-One extra unit can matter a lot: a protected home pays about Rs 2,355 for 200 units, but Rs 6,653 for 201 units (before taxes).
+One extra unit can matter a lot: a protected home pays about Rs 2,355 for 200 units, but Rs 6,653 for 201 units. With the adjustments and taxes of this winter it is about Rs 4,190 and Rs 9,990 (1 kW load).
 
 A project for an introductory machine learning course.
 
-<img src="electricity/page/page_form.jpg" width="260" alt="The page with the meter readings"> <img src="electricity/page/page_result.jpg" width="260" alt="The page with the range, the safe units per day and the bill">
+The page looks like a printed electricity bill. The family fills in the yellow cells, and the rest fills itself (made-up example):
+
+<img src="electricity/page/page_bill.jpg" width="640" alt="The page on a computer: readings, past months, range of units, charges, tax, total and safe units per day">
+
+On a phone:
+
+<img src="electricity/page/page_form.jpg" width="260" alt="The top of the page with the meter readings"> <img src="electricity/page/page_result.jpg" width="260" alt="The range of units and the total bill">
 
 ## Watch the video
 
@@ -16,7 +22,7 @@ A project for an introductory machine learning course.
 
 ## Try it
 
-Download [`electricity/page/index.html`](electricity/page/index.html) and open it in a browser. It is one file in Roman Urdu and English. It works without internet, and the readings stay on the device.
+Download [`electricity/page/index.html`](electricity/page/index.html) and open it in a browser. It is one file in English. It works without internet, and the readings stay on the device. The button "Example" fills in a made-up home, and the bill can be printed on one A4 page.
 
 ## Results
 
@@ -78,13 +84,14 @@ For Google Colab, `electricity/notebook/make_notebook.py` then writes `colab_fil
 
 - The data has only 55 usable homes. Only two of them stayed at or under 200 units for six months in a row.
 - A sudden change, for example a new AC, cannot be predicted.
-- Taxes, surcharges and monthly adjustments are not in the bill. The rates are those of February 2026.
+- The bill is an estimate, not a real bill. It has the rates of February 2026, the FC surcharge, 18% GST, and the fuel and quarterly adjustments that are set for December 2026 to February 2027. Electricity duty, income tax and meter rent are left out.
+- The 200-unit rule may change in 2027.
 - The trial with real families has not been done yet.
 
 ## Credits
 
 - Electricity data: [LUMS REWD-P](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html) by the LUMS Energy Institute. This repository has the trained model and the results, but not the data itself.
-- Temperatures: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rates: [IESCO tariff guide](https://iesco.com.pk/tariff-guide).
+- Temperatures: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rates: [IESCO tariff guide](https://iesco.com.pk/tariff-guide), [quarterly adjustment](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf) and [fuel adjustment](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO2353I2026-FFCA-XWDISCOs-Oct-2026-to-Dec-2026-Dated-08-12-2026.pdf).
 - Similar work: [slabwatch](https://github.com/ArqamWaheed/slabwatch) and [BijliCast](https://github.com/muhammad-umar-218980/BijliCast).
 - Voice in the video: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an AI voice model (Apache 2.0). The music and the sounds are calculated by `sound.py`.
 - The code was written with the help of an AI assistant (Claude).

@@ -5,7 +5,7 @@ const page = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const engine = page.match(/<script id="engine">([\s\S]*?)<\/script>/)[1];
 const estimate = new Function(engine + "; return estimate;")();
 const names = { units: "units", low: "low", high: "high", limit: "limit", answer: "answer", bill: "bill", bill_low: "billLow",
-                bill_high: "billHigh", per_day_now: "perDayNow", per_day_safe: "perDaySafe" };
+                bill_high: "billHigh", pay: "pay", pay_low: "payLow", pay_high: "payHigh", per_day_now: "perDayNow", per_day_safe: "perDaySafe" };
 let worst = 0, wrong = 0, nearEdge = 0;
 const cases = JSON.parse(fs.readFileSync(path.join(__dirname, "cases.json"), "utf8"));
 for (const { family: f, python } of cases) {

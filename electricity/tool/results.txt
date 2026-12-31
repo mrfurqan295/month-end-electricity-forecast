@@ -1,5 +1,6 @@
 All 12 known bills are right.
 One unit more, from 200 to 201: Rs 2,355 becomes Rs 6,653
+  with adjustments and tax, 1 kW: Rs 4,191 becomes Rs 9,991
 The same units with and without the protected rate, before taxes and fixed charge:
   100 units: Rs 1,054 protected, Rs 2,244 not protected
   150 units: Rs 1,704 protected, Rs 4,336 not protected

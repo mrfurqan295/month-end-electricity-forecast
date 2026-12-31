@@ -62,6 +62,16 @@ function bill(units, isProtected, kw) {
   return units * slab[1] + slab[2] * kw;
 }
 
+// All lines of the printed bill in rupees. The total is what the family pays.
+function billLines(units, isProtected, kw) {
+  units = Math.round(units);
+  const energy = bill(units, isProtected, 0), surcharge = MODEL.surcharge[isProtected && units <= MODEL.limit ? "protected" : "other"];
+  const out = { energy, fixed: bill(units, isProtected, kw) - energy, surcharge: units * surcharge, quarter: units * MODEL.quarter, fuel: units * MODEL.fuel };
+  out.charges = out.energy + out.fixed + out.surcharge + out.quarter + out.fuel;
+  out.gst = out.charges * MODEL.gst;
+  return { ...out, total: out.charges + out.gst };
+}
+
 function goal(used, expected, isProtected) {
   if (isProtected && used <= MODEL.limit) return MODEL.limit;
   const limits = MODEL.unprotected.map(s => s[0]).filter(end => end !== null && end >= MODEL.limit && end >= used);
@@ -79,6 +89,8 @@ function estimate(f) {
     units, low, high, limit,
     bill: bill(units, f.isProtected, f.kw),
     billLow: bill(low, f.isProtected, f.kw), billHigh: bill(high, f.isProtected, f.kw),
+    pay: billLines(units, f.isProtected, f.kw).total,
+    payLow: billLines(low, f.isProtected, f.kw).total, payHigh: billLines(high, f.isProtected, f.kw).total,
     answer: limit === null ? null : high <= limit ? "safe" : low > limit ? "will cross" : "may cross",
     perDayNow: f.used / f.days,
     perDaySafe: limit === null ? null : Math.max(0, limit - f.used) / (left + MODEL.lateDays),

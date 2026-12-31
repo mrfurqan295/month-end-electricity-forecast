@@ -7,13 +7,13 @@ These are the working notes for Claude Code, README.md is the short introduction
 ## Plan (the user can change it)
 
 - [x] 0. Data, weather, rates, tools and a first honest test
-- [x] 1. **Compare models.** SVM is chosen, see "Results so far". Open question for the user: does a real bill print about 12 past months?
+- [x] 1. **Compare models.** SVM is chosen, see "Results so far". A real bill does print the units of the last 12 months (seen on a bill of August 2022).
 - [x] 2. **Add a range** to every estimate. 79.7% of the unseen bills fall inside the 80% range.
 - [x] 3. **Work out the bill** from the units, and the units per day that keep the home under the limit.
 - [x] 4. **Charts and one notebook.** All cells run on the laptop, also in an empty folder with only the zip. Not tried in Google Colab itself.
-- [x] 5. **A small web page for families.** One HTML file, no server, Roman Urdu and English. Not tried on a real phone yet.
+- [x] 5. **A small web page for families.** One HTML file, no server. Since 31 December 2026 it looks like a printed bill and is in English only, both as the user wanted. Not tried on a real phone yet.
 - [ ] 6. **Trial with 10 to 20 families** for one month. Ask their permission. Collect readings only, no names, addresses or meter numbers. The sheet, the permission text and `check_trial.py` are ready. The trial has not started, never invent results for it.
-- [ ] 7. **Report and slides.** First versions are written.
+- [ ] 7. **Report and slides.** First versions are written. The user wants no new slides for now (31 December 2026), `make_slides.py` has a few shorter texts that are not in `slides.pptx` yet.
 
 ## What is in the folder
 
@@ -32,8 +32,8 @@ The author's folder pushes to a private repository. To update the public one, cl
 | `electricity/data/daily/weather_daily.csv` | Daily temperature of the six cities, 2013-2022 and June 2023 to December 2024 |
 | `electricity/first_check/` | The scripts that made both tables, the first test and its output `results.txt` |
 | `electricity/model/` | Step 1 and 2: `compare_models.py` (`svm()` is the chosen model), `cross_limit.py`, `new_days.py`, `past_months.py`, `ranges.py` and their results. `range_guesses.csv` is **private**, `ranges.py` makes it |
-| `electricity/tool/` | Step 3: `settings.py` (limit and rates), `bill.py`, `estimate.py`, `test_tool.py`, `build_page.py` |
-| `electricity/page/` | Step 5: `index.html` is the finished page. Change `template.html` or `engine.js`, then run `build_page.py` |
+| `electricity/tool/` | Step 3: `settings.py` (limit, rates, adjustments and tax), `bill.py` (`bill()` before tax, `lines()` every line of the bill), `estimate.py`, `test_tool.py`, `build_page.py` |
+| `electricity/page/` | Step 5: `index.html` is the finished page. Change `template.html` or `engine.js`, then run `build_page.py`. It must not look like the bill of a real company: own emblem, no company name, and the line "An estimate, not a real bill". `page_bill.jpg`, `page_form.jpg` and `page_result.jpg` show the made-up example, take new ones after a change of the look. The video films this page too, but it was not filmed again after the page became English only: ask the user first |
 | `electricity/video/` | `video_with_voice.mp4` (72 seconds, English). `video_without_voice.mp4` (56 seconds, music and big captions) is only on the laptop, the user does not want it on GitHub. `story.json` has the words, `scenes.html` the pictures, `sound.py` the music and effects, `voice/` the spoken lines. After a change run `node electricity/video/make_video.js` (about 7 minutes, only on Windows with Edge). New words also need `voice.py` and its voice model, which is not in the folder |
 | `electricity/charts/`, `electricity/notebook/` | Step 4: six charts and the notebook. `colab_files.zip` for Colab is **private**, `make_notebook.py` makes it |
 | `electricity/trial/` | Step 6: `ijazat.docx` (the permission text) and `check_trial.py`. `readings.xlsx` is **private** |
@@ -79,7 +79,7 @@ Average error in % (55 homes, 1,545 bills of 30 days). Settings were chosen insi
 - **Chosen: SVM** (`SVR`, C=0.3, gamma=0.01). Smallest average error in all three tests. The lead over the neural network is small (0.1 to 0.2 points), but its 95% range stays above zero.
 - **New homes and new days is closest to real use.** In the other two tests, homes in the training part have bills from the same days, which gives away the real weather. This test removes them, but also the same season, so the real error on day 10 is probably between 11.3% and 12.2%. Use `guess_new_days` for it.
 - **Will it cross 200 units?** Yes or no models are not better than the simple rule. Day 10, equal false alarms, homes never seen: simple rule 92% of the crossings, logistic regression 91%, yes or no SVM 90%, units SVM 94% (over all days only about 1 point more than the simple rule).
-- **More past months: not kept.** 2 or 3 months changed the error by less than 0.1 points. 6 months (540 bills) lowered it by 0.3 points on new homes, but not on new days (+0.07). 12 months can not be tested, only 1 home has them. The user has not yet confirmed on a real bill that 12 past months are printed.
+- **More past months: not kept.** 2 or 3 months changed the error by less than 0.1 points. 6 months (540 bills) lowered it by 0.3 points on new homes, but not on new days (+0.07). 12 months can not be tested, only 1 home has them. The page asks for the last 6 months only to find out the protected rate and to show them, the model uses the latest one.
 - **Range (step 2):** 79.7% of the unseen bills (new homes, new days, normal weather) are inside the 80% range. Lower in Multan and Skardu (72%) and for bills that start in April (69%). On day 10 it is 37.9% of the guess wide, the simple rule needs 46.5%.
 - **Finished tool, tested like a family** (random day, whole units, unseen home): average error 8.0%, simple rule 9.7%. Homes still under 200 units: after "safe" 4% crossed, after "may cross" 47%, after "will cross" 99%.
 - These did not help, so do not repeat them: the number of ACs, how much daily use goes up and down, more homes (11.6% error on day 10 with 12 training homes, 11.2% with 50) and a perfect weather forecast (11.0%).
@@ -119,12 +119,25 @@ Official list for homes up to 5 kW, S.R.O. 279(I)/2026, February 2026: https://i
 - Protected means 200 units or less for six months in a row. The first 100 units are always charged at 10.54.
 - Unprotected homes pay the rate of their slab on **all** units, not only on the extra ones.
 - The same page has lifeline rates for very small homes (3.95 up to 50 units, 7.74 up to 100). The tool does not cover them.
-- To test the bill code: 200 protected units cost Rs 2,355 and 201 units cost Rs 6,653.
+- To test the bill code: 200 protected units cost Rs 2,355 and 201 units cost Rs 6,653. With everything below and 1 kW it is Rs 4,191 and Rs 9,991.
+
+What a printed bill adds (looked up on 31 December 2026, all in `settings.py`):
+
+| Line | Rupees per unit | Source |
+|---|---|---|
+| Quarterly adjustment | 1.1948, bills of December 2026 to February 2027 | [S.R.O. 2356(I)/2026](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf) |
+| Fuel adjustment (FPA) | 2.86, the same months | [S.R.O. 2353(I)/2026](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO2353I2026-FFCA-XWDISCOs-Oct-2026-to-Dec-2026-Dated-08-12-2026.pdf) |
+| FC surcharge | 0.43 protected, 3.23 others | A bill calculator (qaaf.com.pk) and a real bill, no official order found |
+| GST | 18% of everything above | [ProPakistani, 18 June 2026](https://propakistani.pk/2026/06/18/consumers-pay-rs-620-billion-a-year-in-taxes-on-electricity-bills/) |
+
+- **From the bill of March 2027 on** both adjustments are out of date. The page then shows a warning. Put the new values and months into `QUARTER`, `FUEL` and `ADJUSTED`.
+- Left out, with a note on the page: electricity duty (1.5%, officially ended in July 2025 but still on some bills), income tax on big bills (sources disagree) and meter rent.
+- Check with a real bill: LESCO, April 2026, 228 units, 2 kW, Rs 9,222.57 before tax. `bill.py` gives the same.
 
 ## Sources for the report
 
 - **Why it matters:** more than 8.8 million customers lost the protected rate ([Bloom Pakistan, 15 December 2026](https://bloompakistan.com/over-8-8-million-electricity-consumers-lose-protected-tariff-in-pakistan/)).
-- **The rule may end:** the government told the IMF that from January 2027 this subsidy moves to BISP ([Geo, 7 May 2026](https://www.geo.tv/latest/663275-pakistan-assures-imf-of-ending-subsidy-for-200-unit-power-consumers)). In December 2026 the new system was reported as not ready ([Business Recorder](https://www.brecorder.com/news/40453827/bisp-beneficiaries-govt-struggles-to-finalise-power-subsidy-mechanism), seen only in search results). ARY News, 7 November 2026, one report with unnamed sources: the subsidy [may stay until 30 June 2027](https://arynews.tv/pakistan-imf-agree-to-extend-200-unit-electricity-subsidy-for-protected-consumers). Check the news again before the presentation.
+- **The rule may end:** the government told the IMF that from January 2027 this subsidy moves to BISP ([Geo, 7 May 2026](https://www.geo.tv/latest/663275-pakistan-assures-imf-of-ending-subsidy-for-200-unit-power-consumers)). In December 2026 the new system was reported as not ready ([Business Recorder](https://www.brecorder.com/news/40453827/bisp-beneficiaries-govt-struggles-to-finalise-power-subsidy-mechanism), seen only in search results). ARY News, 7 November 2026, one report with unnamed sources: the subsidy [may stay until 30 June 2027](https://arynews.tv/pakistan-imf-agree-to-extend-200-unit-electricity-subsidy-for-protected-consumers). [ProPakistani, 11 December 2026](https://propakistani.pk/2026/12/11/govt-to-implement-income-based-electricity-subsidies): the new system is still expected on 1 January 2027. No final decision was found on 31 December 2026. Check the news again before the presentation.
 - **Government apps:** [Power Smart](https://play.google.com/store/apps/details?id=com.powersmart) and the IESCO, LESCO, MEPCO, GEPCO and FESCO apps take meter photos, show bills and give an alert at a chosen limit. No month-end forecast was found on the store pages. The apps were not tried.
 - **Similar work, cite it and do not claim to be first:** [slabwatch](https://github.com/ArqamWaheed/slabwatch) (8.1% error against 11.0% for the simple rule, other homes), [BijliCast](https://github.com/muhammad-umar-218980/BijliCast) (the same LUMS data) and a [Stanford student report on the electricity use of one home](https://cs229.stanford.edu/proj2014/Atinuke%20Ademola%20Idowu,%20Pawel%20Kupsc,%20Sonya%20Mollinger,%20Home%20Electricity%20Load%20Forecasting.pdf).
 - **Data credit:** [LUMS REWD-P](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html). No licence is named there, so ask [LUMS](https://lei.lums.edu.pk/contact.html) before the tables are made public.

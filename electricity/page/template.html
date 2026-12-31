@@ -1,396 +1,469 @@
 <!DOCTYPE html>
-<html lang="ur-Latn">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is mahine kitne units?</title>
+<title>Electricity bill estimate</title>
 <style>
-  /* The look comes from the electricity meter: grey case, white face plate, black number drums. */
+  /* The page is a bill: white paper, purple lines, sky blue and pink columns, as printed in Pakistan.
+     Yellow cells are filled in by the family, everything else fills itself. */
   :root {
     color-scheme: light;
-    --case: #c9d3d8; --plate: #fdfefe; --ink: #14252d; --quiet: #4a5f69; --line: #a9b8bf;
-    --drum: #1b2329; --blue: #0a5c8c; --band: #8fc0de;
-    --good: #0b6b3a; --warn: #8a5a00; --bad: #b3261e;
-    --cell: 34px;
+    --paper: #fff; --desk: #dde3ec; --ink: #1f1a33; --purple: #573a8a; --rule: #9a86c0; --quiet: #57506d;
+    --sky: #aee0f2; --pink: #f9c3c1; --yellow: #fff2a1; --blue: #1560b3; --red: #c0141b; --good: #0a6a38; --warn: #8a5200;
   }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--case); color: var(--ink); font: 17px/1.5 Roboto, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
-  header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-  h1 { font-size: 30px; line-height: 1.12; font-weight: 750; letter-spacing: -0.02em; max-width: 15ch; text-wrap: balance; }
-  h2 { font-size: 21px; line-height: 1.25; font-weight: 700; }
-  button { font: inherit; cursor: pointer; border-radius: 6px; }
-  .plain { background: none; border: 1.5px solid var(--ink); color: var(--ink); padding: 8px 12px; min-height: 44px; font-weight: 600; font-size: 15px; white-space: nowrap; }
-  .main { background: var(--ink); color: #fff; border: 0; width: 100%; min-height: 54px; font-weight: 700; font-size: 18px; }
-  .main:hover { background: var(--blue); }
-  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
-
-  .meter { background: var(--plate); border-radius: 18px 18px 6px 6px; padding: 22px 18px 20px; }
-  .field { border: 0; padding: 0; margin-bottom: 22px; min-width: 0; }
-  .field > label, .field > legend { display: block; font-weight: 650; margin-bottom: 2px; padding: 0; }
-  .hint { color: var(--quiet); font-size: 15px; line-height: 1.4; margin-bottom: 8px; }
-  .row { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
-  select, input[type=date], .units { font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 6px; min-height: 48px; padding: 8px 10px; }
-  select { width: 100%; max-width: 300px; }
-  .units { width: 130px; }
-
-  /* Every digit sits on its own black drum, as on a real meter. */
-  .drums {
-    font: 700 28px/1 Roboto, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
-    width: calc(var(--cell) * 6 + 2px); height: 50px; border: 0; border-radius: 5px; color: #fff; caret-color: #fff;
-    letter-spacing: calc(var(--cell) - 1ch); padding: 0 0 0 calc((var(--cell) - 1ch) / 2);
-    background: repeating-linear-gradient(90deg, transparent 0 calc(var(--cell) - 2px), var(--plate) calc(var(--cell) - 2px) var(--cell)),
-                linear-gradient(#0d1215, #2e3940 32%, #2e3940 68%, #0d1215);
-    background-size: calc(var(--cell) * 6 - 2px) 100%; background-repeat: no-repeat;
-  }
-  .drums::placeholder { color: #71828b; opacity: 1; }
-  .choice { display: flex; align-items: center; gap: 10px; min-height: 44px; }
-  .choice input { width: 22px; height: 22px; accent-color: var(--blue); flex: none; }
-  .error { color: var(--bad); font-weight: 650; font-size: 16px; margin-bottom: 14px; }
-  .error:empty { display: none; }
-  .under { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; }
-  .link { background: none; border: 0; color: var(--blue); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; padding: 0 2px; }
-
-  .result:focus { outline: none; }
-  .result { background: var(--plate); border-radius: 6px 6px 18px 18px; padding: 24px 18px; margin-top: 6px; }
-  .verdict { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 18px; }
-  .sign { flex: none; width: 34px; height: 34px; border-radius: 50%; color: #fff; font-weight: 800; font-size: 20px; line-height: 34px; text-align: center; }
-  .safe .sign { background: var(--good); } .may .sign { background: var(--warn); } .will .sign { background: var(--bad); }
-  .range { font-size: 46px; line-height: 1.05; font-weight: 750; letter-spacing: -0.03em; }
-  .range small { font-size: 19px; font-weight: 600; letter-spacing: 0; }
-
-  .ruler { position: relative; height: 92px; margin: 14px 0 6px; font-size: 14px; }
-  .track, .used, .band { position: absolute; top: 32px; height: 26px; }
-  .track { left: 0; right: 0; background: #e3eaed; border-radius: 4px; }
-  .used { left: 0; background: var(--blue); border-radius: 4px 0 0 4px; }
-  .band { background: var(--band); border-left: 2px solid var(--plate); }
-  .guess { position: absolute; top: 28px; height: 34px; width: 3px; margin-left: -1.5px; background: var(--ink); }
-  .limit { position: absolute; top: 22px; height: 44px; border-left: 2px dashed var(--bad); }
-  .limit b { position: absolute; bottom: 45px; left: -1px; transform: translateX(-50%); white-space: nowrap; }
-  .tick { position: absolute; top: 64px; transform: translateX(-50%); color: var(--quiet); font-variant-numeric: tabular-nums; }
-  .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; color: var(--quiet); margin-bottom: 20px; }
-  .key i { display: inline-block; width: 13px; height: 13px; border-radius: 3px; margin-right: 7px; vertical-align: -1px; }
-  .key .stick { width: 3px; border-radius: 0; margin-left: 5px; }
-
-  dl { border-top: 1.5px solid var(--line); }
-  dl div { padding: 14px 0; border-bottom: 1.5px solid var(--line); }
-  dt { font-weight: 650; }
-  dd { margin: 0; }
-  dd.big { font-size: 25px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
-  dd.more { color: var(--quiet); font-size: 15.5px; }
-  .notes { color: var(--quiet); font-size: 15px; margin-top: 16px; padding-left: 18px; }
-  .notes li { margin-bottom: 5px; }
+  body { background: var(--desk); color: var(--ink); font: 16px/1.45 Roboto, "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; padding: 12px 8px 40px; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 1px; position: relative; z-index: 1; }
   [hidden] { display: none !important; }
 
-  @media (min-width: 860px) {
-    .wrap { padding-top: 36px; }
-    h1 { font-size: 42px; max-width: 20ch; }
-    .both { display: grid; grid-template-columns: 1fr 1.12fr; gap: 8px; align-items: start; }
-    .meter { border-radius: 18px 6px 6px 18px; padding: 28px; }
-    .result { border-radius: 6px 18px 18px 6px; padding: 28px; margin-top: 0; }
+  /* The lines of the bill are the purple ground that shows between the white cells. */
+  .sheet { max-width: 1060px; margin: 0 auto; background: var(--paper); border: 2px solid var(--purple); box-shadow: 0 10px 30px #1f1a3329; }
+  .grid { display: grid; gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); }
+  .cell { background: var(--paper); padding: 8px 12px; min-width: 0; }
+  .fill { background: var(--yellow); }
+  .name { display: block; font-size: 14px; font-weight: 700; color: var(--purple); line-height: 1.3; }
+  .hint { display: block; font-size: 13.5px; line-height: 1.35; color: var(--quiet); font-weight: 400; }
+  .value { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fill input:not([type=radio]), .fill select { width: 100%; min-height: 44px; padding: 4px 2px; background: none; border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; font-size: 18px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fill input[type=date] { font-size: 16px; font-weight: 500; border-bottom: 1px solid var(--quiet); }
+  .fill .digits { font-size: 25px; letter-spacing: 0.07em; }
+  ::placeholder { color: #8c7f45; opacity: 1; font-weight: 400; }
+
+  header { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; padding: 12px; }
+  .seal { width: 76px; height: 76px; }
+  h1 { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.01em; color: var(--purple); text-wrap: balance; }
+  .under { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; color: var(--blue); font-weight: 600; font-size: 15px; }
+  .not { color: var(--red); font-weight: 700; }
+  .small { background: none; border: 1.5px solid var(--purple); color: var(--purple); border-radius: 4px; min-height: 44px; padding: 6px 12px; font-weight: 700; font-size: 15px; }
+
+  .facts { grid-template-columns: 1fr 1fr; }
+  .facts > :first-child { grid-column: 1 / -1; }
+  .body { display: grid; gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); }
+  .stack { display: grid; gap: 1px; align-content: stretch; background: var(--rule); }
+  .readings { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+  .readings > .wide { grid-column: 1 / -1; } .readings.two { grid-template-columns: 1fr 1fr; }
+
+  /* The meter: a grey display with seven bars per digit, always the same number as "today's reading". */
+  .meter { display: flex; justify-content: center; align-items: center; padding: 16px 12px; background: #c9ccd2; }
+  .display { width: 100%; max-width: 330px; background: #9fac9c; border: 9px solid #4c5058; border-radius: 6px; padding: 9px 12px 7px; box-shadow: inset 0 2px 6px #0005; }
+  .display svg { display: block; width: 100%; height: auto; }
+  .display p { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #232a22; }
+
+  fieldset { border: 0; } legend { float: left; width: 100%; padding: 0; } fieldset > :not(legend) { clear: both; }
+  .choice { display: flex; gap: 10px; align-items: center; min-height: 44px; font-weight: 600; line-height: 1.3; }
+  .choice input { flex: none; width: 22px; height: 22px; accent-color: var(--purple); }
+
+  .past { width: 100%; border-collapse: collapse; background: var(--paper); font-variant-numeric: tabular-nums; }
+  .past caption { display: table-caption; background: var(--paper); text-align: left; padding: 8px 12px 0; }
+  .past th { text-align: left; font-size: 14px; color: var(--purple); padding: 8px 12px 4px; }
+  .past td { padding: 0 12px; height: 45px; border-top: 1px solid #ddd5ec; }
+  .past td:first-child { width: 76px; font-weight: 600; white-space: nowrap; }
+  .past .fill { width: 92px; padding: 0 10px; } .past .fill input { min-height: 43px; border: 0; }
+  .past .now td { height: 54px; border-top: 2px solid var(--purple); font-weight: 700; }
+  .bar { position: relative; height: 18px; }
+  .bar i { position: absolute; top: 0; bottom: 0; left: 0; background: #b9a9d9; }
+  .bar .over { background: #e08b86; } .bar .guess { background: var(--sky); border: 1.5px solid var(--purple); }
+  .bar b { position: absolute; top: -13px; bottom: -14px; border-left: 2px dashed var(--red); }
+
+  .actions { display: grid; gap: 8px; padding: 14px 12px; border-top: 1px solid var(--rule); }
+  .main { background: var(--purple); color: #fff; border: 0; border-radius: 4px; min-height: 54px; font-size: 19px; font-weight: 700; }
+  .main:hover { background: #432a70; }
+  .pair { display: flex; gap: 8px; } .pair button { flex: 1; white-space: nowrap; }
+  .error { color: var(--red); font-weight: 700; } .error:empty { display: none; }
+
+  .notice { padding: 18px 12px 14px; border-top: 2px solid var(--purple); }
+  #result:focus { outline: none; }
+  #verdict { font-size: 25px; line-height: 1.2; font-weight: 800; text-wrap: balance; }
+  .safe #verdict { color: var(--good); } .may #verdict { color: var(--warn); } .will #verdict { color: var(--red); }
+  .empty #verdict { color: var(--quiet); font-size: 20px; font-weight: 650; }
+  .range { margin-top: 8px; } .range b { font-size: 34px; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .range .value { margin-left: 3px; }
+  .ruler { position: relative; height: 78px; margin-top: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .ruler > * { position: absolute; }
+  .track, .used, .band { top: 28px; height: 22px; }
+  .track { left: 0; right: 0; background: #ebe7f3; } .used { left: 0; background: var(--purple); }
+  .band { background: var(--sky); border: 1.5px solid var(--purple); }
+  .most { top: 24px; height: 30px; width: 3px; margin-left: -1.5px; background: var(--ink); }
+  .limit { top: 20px; height: 38px; border-left: 2px dashed var(--red); }
+  .limit b { position: absolute; bottom: 37px; left: 0; transform: translateX(-50%); white-space: nowrap; color: var(--red); }
+  .tick { top: 54px; transform: translateX(-50%); color: var(--quiet); }
+  .key { display: flex; flex-wrap: wrap; gap: 2px 18px; font-size: 14.5px; }
+  .key i { display: inline-block; width: 13px; height: 13px; margin-right: 7px; vertical-align: -1px; }
+
+  .block { background: var(--paper); display: flex; flex-direction: column; }
+  .block h2 { font-size: 17px; font-weight: 800; color: var(--purple); text-align: center; padding: 6px; }
+  .block dl { display: grid; gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+  .block dl div { display: grid; grid-template-columns: 1fr 104px; background: var(--paper); }
+  .block dt { padding: 6px 10px; font-size: 15px; font-weight: 600; line-height: 1.3; } .block dt small { display: block; font-size: 13px; font-weight: 400; color: #423b58; }
+  .block dd { margin: 0; padding: 6px 10px; text-align: right; align-self: center; font-variant-numeric: tabular-nums; }
+  .block .sum dd { font-weight: 800; }
+  .company h2, .company dt, .total h2, .total dt { background: var(--sky); } .govt h2, .govt dt { background: var(--pink); }
+  .block .off dd { font-size: 13.5px; color: var(--quiet); line-height: 1.25; }
+  .calc { padding: 10px; text-align: center; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .pay { padding: 12px 10px; text-align: center; } .pay .name { font-size: 15px; color: var(--red); }
+  .pay b { display: block; font-size: 25px; line-height: 1.2; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .jump { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border-top: 1px solid var(--rule); text-align: center; }
+  .jump p { background: var(--paper); padding: 8px 4px; font-variant-numeric: tabular-nums; } .jump b { display: block; font-size: 19px; }
+  .jump p:nth-child(2) b { color: var(--red); } .jump .wide { grid-column: 1 / -1; font-size: 14.5px; line-height: 1.4; padding: 8px 10px; }
+  .foot { padding: 12px 12px 4px 30px; border-top: 1px solid var(--rule); font-size: 14px; line-height: 1.45; color: var(--quiet); } .foot li { margin-bottom: 4px; }
+
+  /* The part to cut off, like the payment slip of a real bill, but this one goes on the fridge. */
+  .cut { display: flex; align-items: center; gap: 10px; color: var(--blue); font-size: 14px; font-weight: 600; padding: 12px 0; }
+  .cut::before, .cut::after { content: ""; flex: 1; border-top: 2px dashed var(--quiet); }
+  .slip { padding: 0 12px 16px; }
+  #print { margin-top: 12px; }
+  .slip h2 { font-size: 18px; color: var(--purple); font-weight: 800; }
+  #safe { font-size: 34px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; margin: 4px 0; }
+  .plan { width: 100%; border-collapse: collapse; margin: 12px 0; font-variant-numeric: tabular-nums; }
+  .plan caption { text-align: left; font-weight: 700; padding-bottom: 6px; line-height: 1.35; }
+  .plan th, .plan td { border: 1px solid var(--rule); padding: 7px 10px; text-align: left; } .plan th { background: var(--sky); font-size: 14px; }
+  .plan td:nth-child(2) { font-weight: 800; font-size: 19px; }
+  .empty .slip, .empty .cut, .empty .range, .empty .ruler, .empty .key, .empty .jump { display: none; }
+
+  @media screen and (max-width: 819px) { .total { order: -1; } }                         /* on a phone the total comes first */
+  @media (min-width: 820px), print {
+    body { padding: 28px 20px 60px; }
+    header { grid-template-columns: auto 1fr auto; padding: 14px 18px; } .seal { width: 92px; height: 92px; } h1 { font-size: 36px; }
+    .under { grid-column: auto; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .facts { grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr; } .facts > :first-child { grid-column: auto; }
+    .body { grid-template-columns: 1.45fr 1fr; }
+    .readings { grid-template-columns: 1fr 1fr 1fr; } .readings > .wide { grid-column: auto; }
+    .stack { grid-template-rows: auto auto 1fr; } .stack.old { grid-template-rows: 1fr auto; }
+    .actions { grid-template-columns: 1fr auto; align-items: center; } .error { grid-column: 1 / -1; order: -1; } .pair button { padding: 6px 18px; min-height: 54px; }
+    .notice { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0 32px; align-items: center; padding: 20px 18px; } .empty .notice { grid-template-columns: 1fr; text-align: center; }
+    .charges { grid-template-columns: 1.08fr 0.92fr 1fr; }
+    .slip { display: grid; grid-template-columns: 1fr 1.2fr; gap: 0 32px; padding: 0 18px 20px; align-items: start; } .plan { margin: 0; }
   }
-  @media (max-width: 350px) { :root { --cell: 30px; } }
+  @media print {                                                               /* the whole bill on one A4 page */
+    @page { size: A4; margin: 8mm; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: none; padding: 0; } .sheet { width: 1130px; max-width: none; zoom: 0.63; margin: 0; box-shadow: none; }
+    .actions, #print, .fill .hint, .past caption { display: none; } .past td { height: 36px; } .past .fill input { min-height: 34px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
+<main class="sheet">
   <header>
+    <svg class="seal" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#573a8a"/><circle cx="50" cy="50" r="31" fill="#fff"/><circle cx="50" cy="50" r="31" fill="#aee0f2" opacity=".55"/>
+      <path id="ring" d="M50 50m-36.5 0a36.5 36.5 0 1 1 73 0a36.5 36.5 0 1 1 -73 0" fill="none"/>
+      <text font-size="10.4" font-weight="700" fill="#fff" font-family="Roboto, Segoe UI, sans-serif"><textPath href="#ring" textLength="224">KNOW IT BEFORE THE BILL ★</textPath></text>
+      <path d="M31 59a20 20 0 1 1 38 0" fill="none" stroke="#573a8a" stroke-width="4"/><path d="M50 57L61 40" stroke="#c0141b" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="57" r="4.5" fill="#1f1a33"/>
+      <text x="50" y="73" font-size="10" font-weight="800" text-anchor="middle" fill="#1f1a33" font-family="Roboto, Segoe UI, sans-serif">kWh</text>
+    </svg>
     <h1 data-t="title"></h1>
-    <button class="plain" id="language" type="button"></button>
+    <div class="under"><span data-t="when"></span><span class="not" data-t="notReal"></span></div>
   </header>
 
-  <div class="both">
-    <form class="meter" id="form" novalidate>
-      <div class="field">
-        <label for="city" data-t="city"></label>
-        <p class="hint" data-t="cityHint"></p>
-        <select id="city"></select>
-      </div>
-      <div class="field">
-        <label for="first" data-t="first"></label>
-        <p class="hint" data-t="firstHint"></p>
-        <div class="row">
-          <input class="drums" id="first" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
-          <input type="date" id="firstDate">
-        </div>
-      </div>
-      <div class="field">
-        <label for="today" data-t="today"></label>
-        <p class="hint" data-t="todayHint"></p>
-        <div class="row">
-          <input class="drums" id="today" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
-          <input type="date" id="todayDate">
-        </div>
-      </div>
-      <div class="field">
-        <label for="three"><span data-t="three"></span></label>
-        <p class="hint" id="threeHint"></p>
-        <input class="drums" id="three" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
-      </div>
-      <div class="field">
-        <label for="lastUnits" data-t="last"></label>
-        <p class="hint" data-t="lastHint"></p>
-        <input class="units" id="lastUnits" inputmode="numeric" maxlength="4" autocomplete="off">
-      </div>
-      <fieldset class="field">
-        <legend data-t="protected"></legend>
-        <label class="choice"><input type="radio" name="protected" value="yes" checked><span data-t="yes"></span></label>
-        <label class="choice"><input type="radio" name="protected" value="no"><span data-t="no"></span></label>
-      </fieldset>
-      <div class="field">
-        <label for="kw" data-t="load"></label>
-        <p class="hint" data-t="loadHint"></p>
-        <select id="kw" style="max-width:130px"></select>
-      </div>
-      <p class="error" id="error" role="alert"></p>
-      <button class="main" type="submit" data-t="go"></button>
-      <div class="under">
-        <button class="link" type="button" id="example" data-t="example"></button>
-        <button class="link" type="button" id="clear" data-t="clear"></button>
-      </div>
-    </form>
+  <form id="form" novalidate>
+    <div class="grid facts">
+      <div class="cell fill"><label class="name" for="city" data-t="city"></label><select id="city"></select><span class="hint" data-t="cityHint"></span></div>
+      <div class="cell fill"><label class="name" for="kw" data-t="load"></label><select id="kw"></select><span class="hint" data-t="loadHint"></span></div>
+      <div class="cell"><span class="name" data-t="billMonth"></span><span class="value" id="billMonth"></span></div>
+      <div class="cell"><span class="name" data-t="day"></span><span class="value" id="day"></span></div>
+      <div class="cell"><span class="name" data-t="lastDay"></span><span class="value" id="lastDay"></span></div>
+    </div>
 
-    <section class="result" id="result" aria-live="polite" tabindex="-1">
-      <div id="empty">
-        <h2 data-t="emptyTitle"></h2>
-        <ul class="notes"><li data-t="empty1"></li><li data-t="empty2"></li><li data-t="empty3"></li></ul>
+    <div class="body">
+      <div class="stack">
+        <div class="readings">
+          <div class="cell fill"><label class="name" for="first" data-t="first"></label><input class="digits" id="first" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+            <input type="date" id="firstDate"><span class="hint" data-t="firstHint"></span></div>
+          <div class="cell fill"><label class="name" for="today" data-t="today"></label><input class="digits" id="today" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+            <input type="date" id="todayDate"><span class="hint" data-t="todayHint"></span></div>
+          <div class="cell fill wide"><label class="name" for="three" data-t="three"></label><input class="digits" id="three" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="off">
+            <span class="hint" id="threeHint"></span></div>
+        </div>
+        <div class="readings two">
+          <div class="cell"><span class="name" data-t="soFar"></span><span class="value" id="soFar"></span></div>
+          <div class="cell"><span class="name" data-t="perDay"></span><span class="value" id="perDay"></span></div>
+        </div>
+        <div class="meter" aria-hidden="true"><div class="display"><div id="lcd"></div><p><span data-t="meter"></span><span>kWh</span></p></div></div>
       </div>
-      <div id="answer" hidden>
-        <div class="verdict" id="verdict"><span class="sign" aria-hidden="true"></span><h2></h2></div>
-        <p data-t="atEnd"></p>
-        <p class="range"><span id="range"></span> <small>units</small></p>
-        <div class="ruler" id="ruler" aria-hidden="true"></div>
-        <p class="key" id="key"></p>
-        <dl>
-          <div><dt id="safeTitle"></dt><dd class="big" id="safe"></dd><dd class="more" id="safeMore"></dd></div>
-          <div><dt data-t="bill"></dt><dd class="big" id="bill"></dd><dd class="more" data-t="billMore"></dd></div>
-          <div id="jump"><dt data-t="jump"></dt><dd id="jumpText"></dd></div>
-        </dl>
-        <ul class="notes"><li data-t="note1"></li><li id="unusual"></li><li data-t="note2"></li><li data-t="note3"></li></ul>
+
+      <div class="stack old">
+        <table class="past">
+          <caption class="hint" data-t="pastHint"></caption>
+          <thead><tr><th data-t="month"></th><th>Units</th><th></th></tr></thead>
+          <tbody id="past"></tbody>
+          <tbody><tr class="now"><td id="nowMonth"></td><td id="nowUnits"></td><td><div class="bar" id="nowBar"></div></td></tr></tbody>
+        </table>
+        <fieldset class="cell fill">
+          <legend class="name" data-t="protected"></legend>
+          <label class="choice"><input type="radio" name="protected" value="yes" checked><span data-t="yes"></span></label>
+          <label class="choice"><input type="radio" name="protected" value="no"><span data-t="no"></span></label>
+          <span class="hint" id="chosen"></span>
+        </fieldset>
       </div>
-    </section>
-  </div>
-</div>
+    </div>
+
+    <div class="actions">
+      <button class="main" type="submit" data-t="go"></button>
+      <p class="error" id="error" role="alert"></p>
+      <div class="pair"><button class="small" type="button" id="example" data-t="example"></button><button class="small" type="button" id="clear" data-t="clear"></button></div>
+    </div>
+  </form>
+
+  <section id="result" class="empty" tabindex="-1">
+    <div class="notice">
+      <div><h2 id="verdict" aria-live="polite"></h2><p class="range"><span data-t="atEnd"></span><br><b id="range"></b> <span class="value">units</span></p></div>
+      <div><div class="ruler" id="ruler" aria-hidden="true"></div><p class="key" id="key"></p></div>
+    </div>
+
+    <div class="grid charges">
+      <div class="block company"><h2 data-t="company"></h2><dl id="company"></dl><p class="calc"><span class="name" data-t="calc"></span><span id="calc"></span></p></div>
+      <div class="block govt"><h2 data-t="govt"></h2><dl id="govt"></dl></div>
+      <div class="block total"><h2 data-t="total"></h2><dl id="total"></dl>
+        <div class="pay"><span class="name" data-t="pay"></span><b id="bill"></b></div>
+        <div class="jump" id="jump"><p id="jumpA"></p><p id="jumpB"></p><p class="wide" id="jumpText"></p></div></div>
+    </div>
+    <ul class="foot"><li id="unusual"></li><li data-t="note1"></li><li id="adjusted"></li><li data-t="note2"></li><li data-t="note3"></li><li data-t="note4"></li></ul>
+
+    <div class="cut"><span data-t="cut"></span></div>
+    <div class="slip">
+      <div><h2 id="safeTitle"></h2><p id="safe"></p><p id="safeMore"></p><button class="small" id="print" type="button" data-t="print"></button></div>
+      <table class="plan" id="plan"></table>
+    </div>
+  </section>
+</main>
 
 <script id="engine">/* ENGINE */</script>
 <script>
-// Both languages. {x} is filled in with a number.
+// All words of the page. {x} is filled in with a number.
 const TEXT = {
-  ur: {
-    other: "English", title: "Is mahine kitne units aur kitna bill?",
-    city: "Sheher", cityHint: "Aap ka sheher list mein nahi? Wo chunein jis ka mausam aap ke sheher jaisa ho.",
-    first: "Mahine ki pehli reading", firstHint: "Pichle bill par likhi hui aakhri (present) reading aur us ki tareekh.",
-    today: "Aaj ki reading", todayHint: "Meter par jo poore units likhe hain. Point ke baad wala hissa chhor dein.",
-    three: "3 din pehle ki reading (zaroori nahi)", threeHint: "{date} ko meter par kya tha? Is se andaza behtar hota hai.",
-    last: "Pichle mahine ke units (zaroori nahi)", lastHint: "Pichle bill par likhe hote hain. Is se andaza behtar hota hai.",
-    protected: "Kya pichle 6 mahinon mein har bill {limit} units ya us se kam tha?",
-    yes: "Haan, sab {limit} ya kam the", no: "Nahi, koi bill {limit} se upar tha",
-    load: "Sanctioned load (kW)", loadHint: "Bill par likha hota hai. Pata na ho to 1 rehne dein.",
-    go: "Hisaab dikhayen", example: "Misaal bhar ke dekhein", clear: "Sab mitayen",
-    emptyTitle: "Readings likhein, phir yahan nazar aayega:",
-    empty1: "mahine ke aakhir tak kitne units ho sakte hain", empty2: "kitna bill ban sakta hai",
-    empty3: "rozana kitne units tak rehna hai",
-    atEnd: "Mahine ke aakhir tak (30 din)", to: "se",
-    safe: "Umeed hai ke {limit} units se neeche rahenge", may: "{limit} units paar ho sakte hain",
-    will: "Isi tarah chala to {limit} units paar ho jayenge",
-    crossed: "{limit} units paar ho chuke hain. ", top: "Aap {last} units se upar hain, sab se mehnge rate par",
-    limit: "hadd {limit}", keyUsed: "ab tak {n}", keyBand: "andaza {a} se {b}", keyGuess: "sab se mumkin {n}",
-    safeTitle: "{limit} se neeche rehne ke liye rozana", topTitle: "Abhi rozana",
-    safeValue: "{n} units ya kam", reached: "Aap hadd par pohanch chuke hain",
-    less: "Abhi rozana {now} units lag rahe hain, yani {cut} units kam karne honge. Is mein 2 din ki gunjaish hai, agar meter reader der se aaye.",
-    fine: "Abhi rozana {now} units lag rahe hain. Mausam badalne par khayal rakhein. Is mein 2 din ki gunjaish hai, agar meter reader der se aaye.",
-    none: "Ab se har unit is hadd se upar jayega.",
-    nowOnly: "Is se neeche koi sasta rate is mahine mumkin nahi.",
-    bill: "Bill ka andaza", billMore: "Fixed charge shamil hai. Tax, surcharge aur adjustment shamil nahi, is liye asli bill zyada hoga.",
-    jump: "Hadd paar karne ka farq",
-    jumpProtected: "{a} units par Rs {ra}, lekin {b} units par Rs {rb}. Us ke baad agle 6 mahine bhi sasta rate nahi milta.",
-    jumpOther: "{a} units par Rs {ra}, lekin {b} units par Rs {rb}, kyun ke naya rate sab units par lagta hai.",
-    note1: "Ye andaza hai. Jin gharon ko model ne pehle nahi dekha tha, un mein 100 mein se 80 dafa asli units is range ke andar the.",
-    unusual: "Aap ka istemal hamare data ke gharon se bohat alag hai, is liye ye andaza kamzor ho sakta hai.",
-    note2: "Rates: IESCO ki list, February 2026, 5 kW tak ke ghar.",
-    note3: "Aap ki readings isi phone mein rehti hain. Ye page unhe kahin nahi bhejta.",
-    eReading: "Pehli aur aaj ki reading dono likhein.", eDate: "Dono tareekhein chunein.",
-    eOrder: "Aaj ki reading pehli reading se zyada honi chahiye.",
-    eEarly: "Pehli reading ke kam az kam 5 din baad hisaab ho sakta hai. Abhi {n} din hue hain.",
-    eLate: "Pehli reading ko {n} din ho gaye. Ye page 30 din ke mahine ke liye hai, is liye naye bill ki reading likhein.",
-    eThree: "3 din pehle ki reading, pehli aur aaj ki reading ke darmiyan honi chahiye.",
-    eLast: "Pichle mahine ke units 1 ya zyada hone chahiyen. Na pata hon to khali chhor dein.",
-  },
-  en: {
-    other: "Roman Urdu", title: "How many units this month, and what bill?",
-    city: "City", cityHint: "Your city is not in the list? Choose the one with the most similar weather.",
-    first: "First reading of the month", firstHint: "The last (present) reading printed on your previous bill, and its date.",
-    today: "Today's reading", todayHint: "The whole units on the meter. Leave out the part after the point.",
-    three: "Reading of 3 days ago (optional)", threeHint: "What did the meter show on {date}? It makes the estimate better.",
-    last: "Units of last month (optional)", lastHint: "Printed on your previous bill. It makes the estimate better.",
-    protected: "Was every bill of the last 6 months {limit} units or less?",
-    yes: "Yes, all were {limit} or less", no: "No, at least one was above {limit}",
-    load: "Sanctioned load (kW)", loadHint: "Printed on the bill. Leave it at 1 if you do not know.",
-    go: "Show my estimate", example: "Try an example", clear: "Clear all",
-    emptyTitle: "Enter your readings to see:",
-    empty1: "how many units you may reach by month end", empty2: "what the bill may be", empty3: "how many units a day are safe",
-    atEnd: "By the end of the month (30 days)", to: "to",
-    safe: "You will probably stay under {limit} units", may: "You may cross {limit} units",
-    will: "At this rate you will cross {limit} units",
-    crossed: "You have already crossed {limit} units. ", top: "You are above {last} units, at the highest rate",
-    limit: "limit {limit}", keyUsed: "so far {n}", keyBand: "range {a} to {b}", keyGuess: "most likely {n}",
-    safeTitle: "To stay under {limit}, use per day", topTitle: "Your use per day",
-    safeValue: "{n} units or less", reached: "You have reached the limit",
-    less: "You now use {now} units a day, so you need to save {cut} units a day. This leaves room for a meter reader who comes up to 2 days late.",
-    fine: "You now use {now} units a day. Watch out when the weather changes. This leaves room for a meter reader who comes up to 2 days late.",
-    none: "From now on every unit is above this limit.",
-    nowOnly: "No cheaper rate can be reached this month.",
-    bill: "Estimated bill", billMore: "With the fixed charge, but without taxes, surcharges and adjustments, so the real bill will be higher.",
-    jump: "What crossing the limit costs",
-    jumpProtected: "{a} units cost Rs {ra}, but {b} units cost Rs {rb}. You then also lose the cheap rate for the next 6 months.",
-    jumpOther: "{a} units cost Rs {ra}, but {b} units cost Rs {rb}, because the new rate counts for all units.",
-    note1: "This is an estimate. For homes the model had never seen, the real units were inside this range 80 times out of 100.",
-    unusual: "Your use is very different from the homes in our data, so this estimate may be weak.",
-    note2: "Rates: IESCO list of February 2026, homes up to 5 kW.",
-    note3: "Your readings stay on this phone. This page does not send them anywhere.",
-    eReading: "Enter both the first reading and today's reading.", eDate: "Choose both dates.",
-    eOrder: "Today's reading must be higher than the first reading.",
-    eEarly: "The estimate works from 5 days after the first reading. So far it is {n} days.",
-    eLate: "The first reading is {n} days old. This page is for a month of 30 days, so enter the reading of your new bill.",
-    eThree: "The reading of 3 days ago must lie between the first reading and today's reading.",
-    eLast: "The units of last month must be 1 or more. Leave it empty if you do not know.",
-  },
+  title: "Electricity bill estimate", when: "Before the month ends", notReal: "An estimate, not a real bill",
+  city: "City", cityHint: "Not in the list? Choose one with similar weather",
+  load: "Load (kW)", loadHint: "\"Load\" on the bill. Not sure? Use 1",
+  billMonth: "Bill month", day: "Day of the month", dayOf: "{n} / 30", lastDay: "Last day",
+  first: "Previous reading", firstHint: "\"Present reading\" and \"Reading date\" on your last bill",
+  today: "Today's reading", todayHint: "Whole units on the meter, without the part after the point",
+  three: "Reading of 3 days ago", threeHint: "What did the meter show on {date}? Optional, but it makes the estimate better.",
+  soFar: "Units so far", perDay: "Units per day", meter: "Your meter",
+  month: "Month", pastHint: "Copy them from your last bill. Optional, but the latest month makes the estimate better.",
+  protected: "Were the last 6 bills all {limit} units or less?", yes: "Yes (protected rate)", no: "No, at least one was above {limit}",
+  chosen: "Chosen from the units above.",
+  go: "Show my bill", example: "Example", clear: "Clear all",
+  empty: "Fill in the yellow cells and the rest of the bill fills itself.",
+  atEnd: "By the end of the month", to: "to",
+  safe: "You will probably stay under {limit} units", may: "You may cross {limit} units", will: "At this rate you will cross {limit} units",
+  crossed: "You have already crossed {limit} units. ", top: "You are above {last} units, at the highest rate",
+  limit: "limit {limit}", keyUsed: "so far {n}", keyBand: "range {a} to {b}", keyGuess: "most likely {n}",
+  company: "Electricity charges", govt: "Government tax", total: "Total bill", calc: "How the cost is worked out",
+  units: "Units (most likely)", energy: "Cost of electricity", fixed: "Fixed charges", surcharge: "FC surcharge", quarter: "Quarterly adjustment", fuel: "Fuel adjustment (FPA)", sum: "Sum",
+  gst: "GST {gst}%", duty: "Electricity duty", income: "Income tax", tv: "TV fee", left: "not included", ended: "ended in July 2025",
+  least: "At least", most: "At most", likely: "Most likely", nUnits: "{n} units",
+  pay: "Your bill may come to",
+  jumpProtected: "Only 1 unit more, and Rs {more} more to pay. You then also lose the cheap rate for the next 6 months.",
+  jumpOther: "Only 1 unit more, and Rs {more} more to pay, because the new rate counts for all units.",
+  unusual: "Your use is very different from the homes in our data, so this estimate may be weak.",
+  note1: "For homes the model had never seen, the real units were inside this range 80 times out of 100.",
+  adjusted: "The fuel and quarterly adjustments are only set for the bills of December 2026 to February 2027.",
+  adjustedLate: "Please note: the fuel and quarterly adjustments are those of December 2026 to February 2027. Your bill will have new ones.",
+  note2: "Some bills also have 1.5% electricity duty, meter rent and, for big bills, income tax. Rates: list of February 2026, homes up to 5 kW.",
+  note3: "The {limit} unit rule may change in 2027. Check the rate on your next bill.",
+  note4: "Your readings stay on this phone. This page does not send them anywhere.",
+  cut: "Cut here and put it on the fridge", print: "Print",
+  safeTitle: "To stay under {limit}, use per day", topTitle: "Your use per day", safeValue: "{n} units or less", reached: "You have reached the limit",
+  less: "You now use {now} units a day, so you need to save {cut} units a day.", fine: "You now use {now} units a day. Watch out when the weather changes.",
+  none: "From now on every unit is above this limit.", nowOnly: "No cheaper rate can be reached this month.",
+  plan: "On these dates the meter should not be past this number. It leaves room for a meter reader who comes up to 2 days late.", planDate: "Date", planRead: "Reading limit", planReal: "Real reading",
+  eReading: "Enter both the previous reading and today's reading.", eDate: "Choose the date of both readings.", eOrder: "Today's reading must be higher than the previous reading.",
+  eEarly: "The estimate works from 5 days after the previous reading. So far it is {n} days.",
+  eLate: "The previous reading is {n} days old. This page is for a month of 30 days, so enter the reading of your new bill.",
+  eThree: "The reading of 3 days ago must lie between the previous reading and today's reading.",
 };
 
 const $ = id => document.getElementById(id);
-const FIELDS = ["city", "first", "firstDate", "today", "todayDate", "three", "lastUnits", "kw"];
-let language = "ur", shown = false;
-const RULE = { limit: MODEL.limit, last: Math.max(...MODEL.unprotected.map(s => s[0] || 0)) };    // the limits from settings.py
-const t = (name, values = {}) => TEXT[language][name].replace(/\{(\w+)\}/g, (_, key) => ({ ...RULE, ...values })[key]);
+const FIELDS = ["city", "first", "firstDate", "today", "todayDate", "three", "kw"], MONTHS = 6;
+let past = {};                                                                // past: units of old bills, by number of the month
+const RULE = { limit: MODEL.limit, last: Math.max(...MODEL.unprotected.map(s => s[0] || 0)), gst: Math.round(MODEL.gst * 100) };
+const t = (name, values = {}) => TEXT[name].replace(/\{(\w+)\}/g, (_, key) => ({ ...RULE, ...values })[key]);
 const whole = n => Math.round(n).toLocaleString("en-US");
 const rupees = n => (Math.round(n / 10) * 10).toLocaleString("en-US");        // to the nearest 10 rupees
 const dayText = d => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const long = ms => `${new Date(ms).getUTCDate()} ${NAMES[new Date(ms).getUTCMonth()]}`;                     // 28 December
+const short = ms => `${new Date(ms).getUTCDate()} ${NAMES[new Date(ms).getUTCMonth()].slice(0, 3)}`;       // 28 Dec
+// The bill gets the month of its last days. Counting 27 days from the previous reading never skips a month and never names one twice.
+const billMonth = ms => { const d = new Date(ms + 27 * DAY); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+const monthName = n => `${NAMES[n % 12].slice(0, 3)} ${String(Math.floor(n / 12)).slice(2)}`;               // Dec 26
 const store = {                                                               // some phones block this for files
   read() { try { return JSON.parse(localStorage.getItem("units-page")) || {}; } catch { return {}; } },
   write(values) { try { localStorage.setItem("units-page", JSON.stringify(values)); } catch {} },
 };
 
-function showLanguage() {
-  document.documentElement.lang = language === "ur" ? "ur-Latn" : "en";
-  document.title = t("title");
-  document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
-  $("language").textContent = t("other");
-  showThreeHint();
-  if (shown) show();
+// The digits of the meter: seven bars each, the bars that are off stay a little visible.
+const BARS = ["M15 8H45", "M50 13V45", "M50 55V87", "M15 92H45", "M10 55V87", "M10 13V45", "M15 50H45"];
+const ON = ["012345", "12", "01346", "01236", "1256", "02356", "023456", "012", "0123456", "012356"];
+function lcd(text) {
+  const digits = text.padStart(6, " ").split("").map((c, i) => `<g transform="translate(${i * 64 + 14} 0) skewX(-5)" stroke-width="9">` +
+    BARS.map((d, n) => `<path d="${d}" stroke="#141a13" opacity="${c !== " " && ON[c].includes(n) ? 1 : 0.08}"/>`).join("") + "</g>");
+  $("lcd").innerHTML = `<svg viewBox="0 0 390 100">${digits.join("")}</svg>`;
 }
 
-function showThreeHint() {
-  const date = Date.parse($("todayDate").value);
-  const text = isNaN(date) ? "" : new Date(date - 3 * DAY).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
-  $("threeHint").textContent = text ? t("threeHint", { date: text }) : "";
+// The date of the previous reading. While a date is being typed it can be far away, so only dates of the last weeks count.
+function lastBill() {
+  const date = Date.parse($("firstDate").value), away = Math.abs(Date.now() - date);
+  return isNaN(date) || away > 62 * DAY ? Date.parse(dayText(new Date())) - 12 * DAY : date;
+}
+
+function pastRows() {
+  const last = billMonth(lastBill()) - 1;
+  $("past").innerHTML = Array.from({ length: MONTHS }, (_, i) => last - MONTHS + 1 + i).map(n =>
+    `<tr><td><label for="m${n}">${monthName(n)}</label></td><td class="fill"><input id="m${n}" data-month="${n}" inputmode="numeric" maxlength="4" autocomplete="off" value="${past[n] || ""}"></td><td><div class="bar"></div></td></tr>`).join("");
+}
+const months = () => [...$("past").querySelectorAll("input")];
+
+// Six old bills decide the protected rate. Without all of them the family answers the question.
+function chooseRate() {
+  const units = months().map(e => Number(e.value)), over = units.some(u => u > MODEL.limit), known = over || units.every(u => u > 0);
+  document.querySelectorAll("[name=protected]").forEach(e => { if (known) e.checked = (e.value === "no") === over; e.closest("label").hidden = known && !e.checked; });
+  $("chosen").textContent = known ? t("chosen") : "";
+}
+
+function bars(r) {
+  const units = months().map(e => Number(e.value)), top = Math.max(MODEL.limit * 1.25, ...units, r ? r.high : 0) * 1.03, at = u => (u / top * 100).toFixed(1) + "%";
+  const line = `<b style="left:${at(MODEL.limit)}"></b>`;
+  $("past").querySelectorAll(".bar").forEach((e, i) => { e.innerHTML = (units[i] ? `<i class="${units[i] > MODEL.limit ? "over" : ""}" style="width:${at(units[i])}"></i>` : "") + line; });
+  $("nowBar").innerHTML = (r ? `<i class="guess" style="left:${at(r.low)};width:${at(r.high - r.low)}"></i>` : "") + line;
+  $("nowUnits").textContent = r ? `${whole(r.low)}–${whole(r.high)}` : "–";
 }
 
 // Reads the form. Gives either the family for estimate() or the text of what has to be fixed.
 function read() {
   const number = id => $(id).value.trim() === "" ? null : Number($(id).value);
-  const [first, today, three, lastUnits] = ["first", "today", "three", "lastUnits"].map(number);
-  if (first === null || today === null || isNaN(first) || isNaN(today)) return { error: t("eReading") };
+  const [first, today, three] = ["first", "today", "three"].map(number);
+  if (first === null || today === null) return { error: t("eReading") };
   const days = Math.round((Date.parse($("todayDate").value) - Date.parse($("firstDate").value)) / DAY);
   if (isNaN(days)) return { error: t("eDate") };
   if (days < 5) return { error: t("eEarly", { n: Math.max(0, days) }) };
   if (days > 29) return { error: t("eLate", { n: days }) };
   if (today <= first) return { error: t("eOrder") };
   if (three !== null && !(three >= first && three <= today)) return { error: t("eThree") };
-  if (lastUnits !== null && !(lastUnits >= 1)) return { error: t("eLast") };
   return { family: {
     city: $("city").value, start: $("firstDate").value, days, used: today - first, last3: three === null ? null : today - three,
-    lastUnits, monthDays: 30, isProtected: document.querySelector("[name=protected]:checked").value === "yes", kw: Number($("kw").value),
+    lastUnits: Number(months().at(-1).value) || null, monthDays: 30, isProtected: document.querySelector("[name=protected]:checked").value === "yes", kw: Number($("kw").value),
   } };
 }
 
+const row = (name, value, kind = "", more = "") => `<div class="${kind}"><dt>${name}${more && `<small>${more}</small>`}</dt><dd>${value}</dd></div>`;
+
 function show() {
-  const { family, error } = read();
-  $("error").textContent = error || "";
-  shown = !error;
-  $("answer").hidden = !shown;
-  $("empty").hidden = shown;
-  if (error) return false;
-  const r = estimate(family), limit = r.limit;
+  // 1. What is known without an estimate: dates, the meter, units so far
+  const { family, error } = read(), start = Date.parse($("firstDate").value), now = Date.parse($("todayDate").value), dash = "–";
+  const month = billMonth(lastBill()), days = Math.round((now - start) / DAY);
+  lcd($("today").value); chooseRate();
+  if (family) family.isProtected = document.querySelector("[name=protected]:checked").value === "yes";
+  $("billMonth").textContent = $("nowMonth").textContent = monthName(month);
+  $("lastDay").textContent = isNaN(start) ? dash : short(start + 30 * DAY);
+  $("day").textContent = days >= 0 && days < 99 ? t("dayOf", { n: days }) : dash;
+  $("threeHint").textContent = isNaN(now) ? "" : t("threeHint", { date: long(now - 3 * DAY) });
+  $("soFar").textContent = family ? whole(family.used) : dash;
+  $("perDay").textContent = family ? (family.used / family.days).toFixed(1) : dash;
 
-  // 1. The answer in one sentence
-  const kind = limit === null ? "will" : { safe: "safe", "may cross": "may", "will cross": "will" }[r.answer];
-  $("verdict").className = "verdict " + kind;
-  $("verdict").firstElementChild.textContent = { safe: "✓", may: "?", will: "!" }[kind];
-  const gone = family.isProtected && family.used > MODEL.limit ? t("crossed") : "";
-  $("verdict").lastElementChild.textContent = gone + (limit === null ? t("top") : t(kind, { limit }));
+  const r = family ? estimate(family) : null, limit = r && r.limit, line = r ? billLines(r.units, family.isProtected, family.kw) : {};
+  const money = n => n === undefined ? dash : whole(n);
+  bars(r);
+
+  // 2. The three columns of the bill. Without readings they stay empty, like a printed form.
+  $("company").innerHTML = row(t("units"), r ? whole(r.units) : dash) + ["energy", "fixed", "surcharge", "quarter", "fuel"].map(k => row(t(k), money(line[k]))).join("") + row(t("sum"), money(line.charges), "sum");
+  $("govt").innerHTML = row(t("gst"), money(line.gst)) + row(t("duty"), t("left"), "off") + row(t("income"), t("left"), "off") + row(t("tv"), t("ended"), "off") + row(t("sum"), money(line.gst), "sum");
+  $("total").innerHTML = [["least", "low", "payLow"], ["likely", "units", "pay"], ["most", "high", "payHigh"]].map(([name, units, pay]) => row(t(name), r ? rupees(r[pay]) : dash, "sum", r ? t("nUnits", { n: whole(r[units]) }) : "")).join("");
+  $("bill").textContent = r ? `Rs ${rupees(r.payLow)} ${t("to")} ${rupees(r.payHigh)}` : dash;
+  $("calc").textContent = r ? slabs(Math.round(r.units), family.isProtected) : dash;
+
+  $("result").className = !r ? "empty" : limit === null ? "will" : { safe: "safe", "may cross": "may", "will cross": "will" }[r.answer];
+  const [from, until] = MODEL.adjusted.map(m => Number(m.slice(0, 4)) * 12 + Number(m.slice(5)) - 1);
+  $("adjusted").textContent = t(month < from || month > until ? "adjustedLate" : "adjusted");
+  $("unusual").hidden = !r || (r.perDayNow >= MODEL.usual[0] && r.perDayNow <= MODEL.usual[1]);
+  $("unusual").textContent = t("unusual");
+  if (!r) { say(t("empty")); return error; }
+
+  // 3. The answer in one sentence, and the ruler: units so far, range, most likely value and the limit
+  say((family.isProtected && family.used > MODEL.limit ? t("crossed") : "") + (limit === null ? t("top") : t($("result").className, { limit })));
   $("range").textContent = `${whole(r.low)} ${t("to")} ${whole(r.high)}`;
-
-  // 2. The ruler: units so far, range, most likely value and the limit
-  const end = Math.max(r.high, limit || 0) * 1.12, at = units => (units / end * 100).toFixed(2) + "%";
-  const step = end > 1600 ? 500 : end > 800 ? 200 : 100;
+  const top = Math.max(r.high, limit || 0) * 1.12, at = units => (units / top * 100).toFixed(2) + "%", step = top > 1600 ? 500 : top > 800 ? 200 : 100;
   let ticks = "";
-  for (let u = 0; u <= end * 0.97; u += step) ticks += `<span class="tick" style="left:${u ? at(u) : "4px"}">${u}</span>`;
-  $("ruler").innerHTML = `<div class="track"></div><div class="used" style="width:${at(family.used)}"></div>
-    <div class="band" style="left:${at(r.low)};width:${at(r.high - r.low)}"></div>
-    <div class="guess" style="left:${at(r.units)}"></div>
-    ${limit === null ? "" : `<div class="limit" style="left:${at(limit)}"><b>${t("limit", { limit })}</b></div>`}${ticks}`;
-  $("key").innerHTML = `<span><i style="background:var(--blue)"></i>${t("keyUsed", { n: whole(family.used) })}</span>
-    <span><i style="background:var(--band)"></i>${t("keyBand", { a: whole(r.low), b: whole(r.high) })}</span>
-    <span><i class="stick" style="background:var(--ink)"></i>${t("keyGuess", { n: whole(r.units) })}</span>`;
+  for (let u = 0; u <= top * 0.97; u += step) ticks += `<span class="tick" style="left:${u ? at(u) : "4px"}">${u}</span>`;
+  $("ruler").innerHTML = `<div class="track"></div><div class="used" style="width:${at(family.used)}"></div><div class="band" style="left:${at(r.low)};width:${at(r.high - r.low)}"></div>
+    <div class="most" style="left:${at(r.units)}"></div>${limit === null ? "" : `<div class="limit" style="left:${at(limit)}"><b>${t("limit", { limit })}</b></div>`}${ticks}`;
+  $("key").innerHTML = `<span><i style="background:var(--purple)"></i>${t("keyUsed", { n: whole(family.used) })}</span><span><i style="background:var(--sky);border:1.5px solid var(--purple)"></i>${t("keyBand", { a: whole(r.low), b: whole(r.high) })}</span>
+    <span><i style="background:var(--ink);width:3px;margin-left:5px"></i>${t("keyGuess", { n: whole(r.units) })}</span>`;
 
-  // 3. Safe units per day, always rounded down
-  const now = r.perDayNow.toFixed(1), safe = limit === null ? 0 : Math.floor(r.perDaySafe * 10) / 10;
-  $("safeTitle").textContent = limit === null ? t("topTitle") : t("safeTitle", { limit });
-  $("safe").textContent = limit === null ? `${now} units` : safe > 0 ? t("safeValue", { n: safe.toFixed(1) }) : t("reached");
-  const cut = Number(now) - safe;
-  $("safeMore").textContent = limit === null ? t("nowOnly") : safe <= 0 ? t("none") : cut > 0.05 ? t("less", { now, cut: cut.toFixed(1) }) : t("fine", { now });
-
-  // 4. The bill, and what one unit above the limit costs
-  $("bill").textContent = `Rs ${rupees(r.billLow)} ${t("to")} ${rupees(r.billHigh)}`;
+  // 4. What one unit above the limit costs
   $("jump").hidden = limit === null;
   if (limit !== null) {
-    const cheap = family.isProtected && family.used <= MODEL.limit;
-    $("jumpText").textContent = t(cheap ? "jumpProtected" : "jumpOther", { a: limit, b: limit + 1,
-      ra: rupees(bill(limit, cheap, family.kw)), rb: rupees(bill(limit + 1, cheap, family.kw)) });
+    const cheap = family.isProtected && family.used <= MODEL.limit, [a, b] = [limit, limit + 1].map(u => billLines(u, cheap, family.kw).total);
+    $("jumpA").innerHTML = `${t("nUnits", { n: limit })}<b>Rs ${rupees(a)}</b>`; $("jumpB").innerHTML = `${t("nUnits", { n: limit + 1 })}<b>Rs ${rupees(b)}</b>`;
+    $("jumpText").textContent = t(cheap ? "jumpProtected" : "jumpOther", { more: rupees(b - a) });
   }
-  const strange = r.perDayNow < MODEL.usual[0] || r.perDayNow > MODEL.usual[1];
-  $("unusual").hidden = !strange;
-  $("unusual").textContent = t("unusual");
-  return true;
+
+  // 5. The slip for the fridge: safe units per day, always rounded down, and the highest reading on some dates
+  const daily = r.perDayNow.toFixed(1), safe = limit === null ? 0 : Math.floor(r.perDaySafe * 10) / 10, cut = Number(daily) - safe;
+  $("safeTitle").textContent = limit === null ? t("topTitle") : t("safeTitle", { limit });
+  $("safe").textContent = limit === null ? `${daily} units` : safe > 0 ? t("safeValue", { n: safe.toFixed(1) }) : t("reached");
+  $("safeMore").textContent = limit === null ? t("nowOnly") : safe <= 0 ? t("none") : cut > 0.05 ? t("less", { now: daily, cut: cut.toFixed(1) }) : t("fine", { now: daily });
+  $("plan").hidden = safe <= 0;
+  const left = 30 - family.days, count = Math.min(4, left), dates = Array.from({ length: count }, (_, i) => Math.round(left * (i + 1) / count));
+  $("plan").innerHTML = `<caption>${t("plan")}</caption><tr><th>${t("planDate")}</th><th>${t("planRead")}</th><th>${t("planReal")}</th></tr>` +
+    dates.map(d => `<tr><td>${short(now + d * DAY)}</td><td>${String(Math.floor(Number($("today").value) + r.perDaySafe * d)).padStart(6, "0")}</td><td></td></tr>`).join("");
+  return "";
+}
+const say = text => { if ($("verdict").textContent !== text) $("verdict").textContent = text; };      // so screen readers speak only when it changes
+
+// "100 × 10.54 + 99 × 13.01", as the bill calculation of a printed bill
+function slabs(units, isProtected) {
+  if (!isProtected || units > MODEL.limit) return `${units} × ${MODEL.unprotected.find(s => s[0] === null || units <= s[0])[1].toFixed(2)}`;
+  const [[end, a], [, b]] = MODEL.protected;
+  return units <= end ? `${units} × ${a.toFixed(2)}` : `${end} × ${a.toFixed(2)} + ${units - end} × ${b.toFixed(2)}`;
 }
 
 function save() {
   const values = Object.fromEntries(FIELDS.map(id => [id, $(id).value]));
-  values.protected = document.querySelector("[name=protected]:checked").value;
-  store.write({ ...values, language });
+  store.write({ ...values, past, protected: document.querySelector("[name=protected]:checked").value });
 }
 
 function fill(values) {
   FIELDS.forEach(id => { if (values[id] !== undefined) $(id).value = values[id]; });
+  past = values.past || {};
   if (values.protected) document.querySelector(`[name=protected][value=${values.protected}]`).checked = true;
   $("todayDate").value = dayText(new Date());                                 // today is always today
-  showThreeHint();
+  pastRows();
 }
 
 $("city").innerHTML = Object.keys(MODEL.normal).map(c => `<option>${c}</option>`).join("");
 $("kw").innerHTML = [1, 2, 3, 4, 5].map(k => `<option>${k}</option>`).join("");
-document.querySelectorAll(".drums, .units").forEach(e => e.addEventListener("input", () => { e.value = e.value.replace(/\D/g, ""); }));
-$("todayDate").addEventListener("change", showThreeHint);
-$("language").addEventListener("click", () => { language = language === "ur" ? "en" : "ur"; showLanguage(); save(); });
+$("form").addEventListener("input", e => {
+  if (e.target.inputMode === "numeric") e.target.value = e.target.value.replace(/\D/g, "");
+  if (e.target.dataset.month) past[e.target.dataset.month] = e.target.value;
+  if (e.target.id === "firstDate") pastRows();
+  if (!show()) { $("error").textContent = ""; save(); }                                   // the bill fills itself, mistakes are only named after the button
+});
 $("form").addEventListener("submit", e => {
   e.preventDefault();
-  if (show()) { save(); $("result").focus({ preventScroll: true }); $("result").scrollIntoView({ block: "start" }); }
+  $("error").textContent = show();
+  if (!$("error").textContent) { save(); $("result").focus({ preventScroll: true }); $("result").scrollIntoView({ block: "start" }); }
 });
 $("example").addEventListener("click", () => {
   const start = new Date(); start.setDate(start.getDate() - 12);
-  fill({ city: "Lahore", first: "004512", firstDate: dayText(start), today: "004590", three: "004570", lastUnits: "185", protected: "yes", kw: "1" });
-  $("error").textContent = "";
+  const last = billMonth(Date.parse(dayText(start))) - 1, units = [196, 188, 191, 174, 152, 185];
+  fill({ city: "Lahore", first: "004512", firstDate: dayText(start), today: "004590", three: "004570", kw: "1", protected: "yes",
+         past: Object.fromEntries(units.map((u, i) => [last - MONTHS + 1 + i, String(u)])) });
+  $("error").textContent = ""; show();
 });
-$("clear").addEventListener("click", () => {
-  $("form").reset(); $("todayDate").value = dayText(new Date()); $("error").textContent = "";
-  shown = false; $("answer").hidden = true; $("empty").hidden = false; store.write({ language }); showThreeHint();
-});
+$("clear").addEventListener("click", () => { $("form").reset(); fill({}); $("error").textContent = ""; store.write({}); show(); });
+$("print").addEventListener("click", () => print());
 
 const saved = store.read();
 if (saved.todayDate !== dayText(new Date())) { delete saved.today; delete saved.three; }   // old readings do not belong to today
-language = saved.language || "ur";
 fill(saved);
-showLanguage();
+document.querySelectorAll("[data-t]").forEach(e => { e.textContent = t(e.dataset.t); });
+for (const id of ["first", "today"]) $(id + "Date").setAttribute("aria-label", `${t(id)}, ${t("planDate")}`);
+show();
 </script>
 </body>
 </html>

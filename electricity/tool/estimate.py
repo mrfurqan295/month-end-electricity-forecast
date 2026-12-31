@@ -17,7 +17,7 @@ from first_test import CHECK_DAYS, INPUTS, build_table, cold, heat, load
 from new_days import add_start, guess_new_days
 from ranges import ENDS, learn_factors, normal_only
 
-from bill import answer, bill, goal, safe_per_day
+from bill import answer, bill, goal, lines, safe_per_day
 
 
 def tool_table():
@@ -75,7 +75,9 @@ def estimate(tool, normal, city, start, days, used, last_3=None, last_units=None
     units = used + rest
     limit = goal(used, units, protected)
     return {"units": units, "low": low, "high": high, "bill": bill(units, protected, kw),
-            "bill_low": bill(low, protected, kw), "bill_high": bill(high, protected, kw), "limit": limit,
+            "bill_low": bill(low, protected, kw), "bill_high": bill(high, protected, kw),
+            "pay": lines(units, protected, kw)["total"], "pay_low": lines(low, protected, kw)["total"],
+            "pay_high": lines(high, protected, kw)["total"], "limit": limit,
             "answer": answer(low, high, limit) if limit else None, "per_day_now": used / days,
             "per_day_safe": safe_per_day(used, month_days - days, limit) if limit else None}
 

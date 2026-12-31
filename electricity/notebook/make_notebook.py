@@ -126,7 +126,7 @@ charts.tool_answers();"""),
 - The 80% range holds for about 80% of the bills on average. For single homes it can be much less.
 - For the plain question "will it cross 200 units, yes or no?" special yes or no models were **not** better than the simple rule.
 - Only 55 homes, and very few that always stay under 200 units. The results for small homes need a trial with real families.
-- The bill leaves out taxes, surcharges and monthly adjustments. The rates are those of February 2026."""),
+- `bill()` is before taxes, `pay` has the FC surcharge, the fuel and quarterly adjustments of December 2026 to February 2027 and 18% GST. Duty, income tax and meter rent are left out."""),
 ]
 
 

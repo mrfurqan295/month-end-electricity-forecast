@@ -4,7 +4,7 @@ Step 3: from units to rupees, and the units per day that keep a home under its l
 Run this file to check it against known bills (1 second):
     electricity/.venv/Scripts/python.exe electricity/tool/bill.py
 """
-from settings import LATE_DAYS, LIMIT, PROTECTED, UNPROTECTED
+from settings import FUEL, GST, LATE_DAYS, LIMIT, PROTECTED, QUARTER, SURCHARGE, UNPROTECTED
 
 
 def bill(units, protected, kw=0):
@@ -17,6 +17,16 @@ def bill(units, protected, kw=0):
     # Not protected: the rate of the slab counts for ALL units, not only for the extra ones.
     _, rate, fixed = next(slab for slab in UNPROTECTED if units <= slab[0])
     return units * rate + fixed * kw
+
+
+def lines(units, protected, kw, quarter=QUARTER, fuel=FUEL):
+    """All lines of the printed bill in rupees. The total is what the family pays."""
+    units = round(units)
+    surcharge = SURCHARGE["protected" if protected and units <= LIMIT else "other"]
+    out = {"energy": bill(units, protected), "fixed": bill(units, protected, kw) - bill(units, protected),
+           "surcharge": units * surcharge, "quarter": units * quarter, "fuel": units * fuel}
+    out["gst"] = sum(out.values()) * GST
+    return out | {"total": sum(out.values())}
 
 
 def goal(used, expected, protected):
@@ -46,6 +56,11 @@ def check():
     for units, protected, kw, rupees in known:
         assert abs(bill(units, protected, kw) - rupees) < 0.01, (units, protected, kw, bill(units, protected, kw))
     assert all(bill(u + 1, p, 1) > bill(u, p, 1) for u in range(1, 1200) for p in (True, False))     # never gets cheaper
+    # With tax: 200 and 201 units worked out by hand, and a real LESCO bill of April 2026 (228 units, 2 kW, the
+    # adjustments of that month, shown on qaaf.com.pk/electricity-bill-calculator): Rs 9,222.57 before tax
+    assert abs(lines(200, True, 1)["total"] - 4191.31) < 0.01 and abs(lines(201, True, 1)["total"] - 9991.47) < 0.01
+    real = lines(228, False, 2, quarter=0.3504, fuel=0.6993)
+    assert abs(real["total"] - real["gst"] - 9222.57) < 0.01
     # (used, expected, protected, goal)
     for used, expected, protected, limit in [(90, 260, True, 200), (90, 150, True, 200), (210, 350, True, 300),
                                              (90, 150, False, 200), (90, 460, False, 400), (210, 290, False, 300),
@@ -54,6 +69,8 @@ def check():
     assert safe_per_day(80, 18, 200) == 6 and safe_per_day(210, 5, 200) == 0
     print(f"All {len(known)} known bills are right.")
     print(f"One unit more, from {LIMIT} to {LIMIT + 1}: Rs {bill(LIMIT, True):,.0f} becomes Rs {bill(LIMIT + 1, True):,.0f}")
+    print(f"  with adjustments and tax, 1 kW: Rs {lines(LIMIT, True, 1)['total']:,.0f} becomes "
+          f"Rs {lines(LIMIT + 1, True, 1)['total']:,.0f}")
     print("The same units with and without the protected rate, before taxes and fixed charge:")
     for units in (100, 150, 200):
         print(f"  {units} units: Rs {bill(units, True):,.0f} protected, Rs {bill(units, False):,.0f} not protected")

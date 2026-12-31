@@ -14,7 +14,7 @@ import numpy as np
 
 from estimate import estimate, tool_table, train                # also makes the model folder importable
 from first_test import CHECK_DAYS
-from settings import LATE_DAYS, LIMIT, PROTECTED, UNPROTECTED
+from settings import ADJUSTED, FUEL, GST, LATE_DAYS, LIMIT, PROTECTED, QUARTER, SURCHARGE, UNPROTECTED
 
 PAGE = Path(__file__).resolve().parents[1] / "page"
 
@@ -31,7 +31,8 @@ def as_numbers(tool, normal, usual):
                    "low": round(float(factors.loc[k].iloc[0]), 6), "high": round(float(factors.loc[k].iloc[1]), 6)}
     slabs = lambda table: [[None if end == float("inf") else end, rate, fixed] for end, rate, fixed in table]
     return {"checkDays": CHECK_DAYS, "limit": LIMIT, "lateDays": LATE_DAYS, "protected": slabs(PROTECTED),
-            "unprotected": slabs(UNPROTECTED), "days": days, "usual": usual,
+            "unprotected": slabs(UNPROTECTED), "quarter": QUARTER, "fuel": FUEL, "adjusted": ADJUSTED,
+            "surcharge": SURCHARGE, "gst": GST, "days": days, "usual": usual,
             "normal": {city: [round(t[d], 3) for d in range(1, 367)] for city, t in normal.items()}}
 
 
