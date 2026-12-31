@@ -20,8 +20,8 @@ electricity/report/
 SKILLS.md
 CLAUDE.local.md
 
-# The user wants only the video with voice on GitHub
-electricity/video/video_without_voice.mp4
+# The user wants only the video without voice on GitHub
+electricity/video/video_with_voice.mp4
 
 # Python and program files
 .venv/

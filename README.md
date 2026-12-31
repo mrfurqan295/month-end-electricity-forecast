@@ -16,9 +16,9 @@ On a phone:
 
 ## Watch the video
 
-[<img src="electricity/video/preview.jpg" width="640" alt="A moment of the video: the page on a phone and the range 167 to 233 units">](electricity/video/video_with_voice.mp4)
+[<img src="electricity/video/preview.jpg" width="640" alt="A moment of the video: the page on a phone and the range 167 to 233 units">](electricity/video/video_without_voice.mp4)
 
-[Download the video](electricity/video/video_with_voice.mp4): 72 seconds, English, with voice and captions.
+[Download the video](electricity/video/video_without_voice.mp4): 56 seconds, English, with music and captions, no voice.
 
 ## Try it
 
@@ -93,5 +93,5 @@ For Google Colab, `electricity/notebook/make_notebook.py` then writes `colab_fil
 - Electricity data: [LUMS REWD-P](https://lei.lums.edu.pk/datasets/residential-energy-and-weather-data-pakistan.html) by the LUMS Energy Institute. This repository has the trained model and the results, but not the data itself.
 - Temperatures: [Open-Meteo](https://open-meteo.com/) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Rates: [IESCO tariff guide](https://iesco.com.pk/tariff-guide), [quarterly adjustment](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO-2356I-2026-Dated-09-12-2026.pdf) and [fuel adjustment](https://www.ke.com.pk/wp-content/uploads/2026/12/SRO2353I2026-FFCA-XWDISCOs-Oct-2026-to-Dec-2026-Dated-08-12-2026.pdf).
 - Similar work: [slabwatch](https://github.com/ArqamWaheed/slabwatch) and [BijliCast](https://github.com/muhammad-umar-218980/BijliCast).
-- Voice in the video: [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an AI voice model (Apache 2.0). The music and the sounds are calculated by `sound.py`.
+- Music and sounds of the video are calculated by `sound.py`. The spoken lines in `video/voice/`, for a version with voice, are from [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M), an AI voice model (Apache 2.0).
 - The code was written with the help of an AI assistant (Claude).

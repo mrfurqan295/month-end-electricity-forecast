@@ -2,7 +2,7 @@
   {"id": "hook",    "beats": 5, "say": "In Pakistan, two hundred units of electricity costs you about twenty-three fifty.", "show": "In Pakistan, 200 units of electricity | costs you about Rs 2,350.", "silent": "200 units cost this much"},
   {"id": "one",     "beats": 3, "say": "Now use just one more…", "show": "Now use just one more…", "silent": "Now use one more"},
   {"id": "boom",    "beats": 3, "say": "and it's sixty-six fifty.", "show": "and it’s Rs 6,650.", "silent": ""},
-  {"id": "triple",  "beats": 4, "say": "Yeah. One unit, and the bill almost triples.", "show": "Yeah. One unit, | and the bill almost triples.", "silent": "One unit. Almost triple the bill."},
+  {"id": "triple",  "beats": 4, "say": "Yeah. One unit, and the bill almost triples.", "show": "Yeah. One unit, | and the bill almost triples.", "silent": "One unit. Almost triple the price."},
   {"id": "late",    "beats": 6, "say": "And the annoying part? You only find out when the bill shows up.", "show": "And the annoying part? | You only find out when the bill shows up.", "silent": "You find out when the bill shows up"},
   {"id": "fix",     "beats": 6, "say": "So, here's a page that warns you way before that.", "show": "So, here’s a page | that warns you way before that.", "silent": "What if you knew on day 12?"},
   {"id": "type",    "beats": 7, "say": "You just type in two meter readings. The one from your last bill, and the one from today.", "show": "You just type in two meter readings. | The one from your last bill, | and the one from today.", "silent": "Type in two meter readings"},

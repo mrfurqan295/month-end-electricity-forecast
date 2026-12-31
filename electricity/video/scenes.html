@@ -39,7 +39,7 @@
   #ph { position: absolute; left: 300px; top: 20px; width: 600px; height: 1240px; transform-style: preserve-3d; }
   #front, #rear { position: absolute; inset: 0; border-radius: 76px; background: #11191e; overflow: clip; backface-visibility: hidden; } #rear { transform: rotateY(180deg); background: #1f2c34; } #rear i { position: absolute; left: 60px; top: 60px; width: 150px; height: 150px; border-radius: 40px; background: #11191e; }
   #glass { position: absolute; inset: 16px; border-radius: 60px; overflow: clip; background: var(--case); }
-  #glass iframe { position: absolute; left: 0; top: 0; width: 390px; height: 2600px; border: 0; transform-origin: 0 0; }
+  #glass iframe { position: absolute; left: 0; top: 0; width: 390px; height: 4200px; border: 0; transform-origin: 0 0; }
   #ring { position: absolute; border: 7px solid var(--red); border-radius: 18px; } #tap { position: absolute; width: 96px; height: 96px; margin: -48px; border-radius: 50%; background: #c8281c55; border: 5px solid var(--red); }
   #phone::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 330px; background: linear-gradient(#084a7200, var(--deep) 45%); }
   .strip { position: absolute; display: grid; grid-template-columns: repeat(10, 62px); gap: 12px; } .strip i { height: 40px; border-radius: 8px; background: #ffffff33; }
@@ -167,23 +167,21 @@ $("lines").innerHTML = [0, 5, 10, 15, 20].map(e => `<path d="M290 ${Y(e)}H1640" 
 
 // ---- The real page inside the phone
 const SCALE = 568 / 390, inPage = id => $("app").contentDocument.getElementById(id);
-const type = (id, text) => { const f = inPage(id); if (f.value !== text) { f.value = text; f.dispatchEvent(new Event("input")); } };
+const type = (id, text) => { const f = inPage(id); if (f.value !== text) { f.value = text; f.dispatchEvent(new Event("input", { bubbles: true })); } };
 const spot = e => { let x = 0, y = 0; const w = e.offsetWidth, h = e.offsetHeight; for (let n = e; n; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x: x * SCALE, y: y * SCALE, w: w * SCALE, h: h * SCALE }; };
-let press, change, keysAt;
+let press, keysAt;
 function screen(t) {
   const doc = $("app").contentDocument, main = doc.querySelector(".main");
-  if ((t > change) !== (doc.documentElement.lang === "en")) inPage("language").click();
   inPage("city").value = "Lahore"; inPage("firstDate").value = "2026-12-14"; inPage("todayDate").value = "2026-12-26";
   type("first", "004512".slice(0, keysAt.slice(0, 6).filter(k => t >= k).length)); type("today", "004590".slice(0, keysAt.slice(6).filter(k => t >= k).length));
-  if (t > press && inPage("answer").hidden) inPage("form").requestSubmit();
   const y = id => spot(inPage(id)).y, stops = [[at.type.start - 0.1, y("first") - 420], [keysAt[6] - 0.65, y("today") - 420], [press - 0.55, spot(main).y - 560]];
   if (t > press) stops.push([press + 0.1, y("result") - 40], [at.six.start - 0.1, y("safe") - 420], [at.phone.start, y("bill") - 420]);
   let scroll = 0; for (const [start, to] of stops) scroll = mix(scroll, to, p(t, start, 0.5, both));
   css($("app"), { transform: `translateY(${-scroll.toFixed(1)}px) scale(${SCALE})` });
   const ring = [["first", keysAt[0] - 0.25, keysAt[6] - 0.65], ["today", keysAt[6] - 0.2, press - 0.55], ["range", press + 0.7, at.six.start - 0.1], ["safe", at.six.start + 0.45, at.phone.start - 0.1]].find(([, a, b]) => t >= a && t < b);
   css($("ring"), { opacity: ring ? p(t, ring[1], 0.15) : 0 });
-  if (ring) { const b = spot(inPage(ring[0])), gap = { first: 10, today: 10, range: -5 }[ring[0]] ?? 3, wide = ring[0] === "safe" ? 330 : b.w; css($("ring"), { left: b.x - 14 + "px", top: b.y - scroll - gap + "px", width: wide + 28 + "px", height: b.h + 2 * gap + "px" }); }
-  const tap = [[change, inPage("language")], [press, main]].find(([when]) => Math.abs(t - when) < 0.4);
+  if (ring) { const b = spot(inPage(ring[0])), gap = { first: 1, today: 1, range: -2 }[ring[0]] ?? 3, wide = { safe: 330, range: b.w + 82 }[ring[0]] ?? b.w; css($("ring"), { left: b.x - 14 + "px", top: b.y - scroll - gap + "px", width: wide + 28 + "px", height: b.h + 2 * gap + "px" }); }
+  const tap = Math.abs(t - press) < 0.4 ? [press, main] : null;
   css($("tap"), { opacity: tap ? 1 - p(Math.abs(t - tap[0]), 0.12, 0.28, soft) : 0 });
   if (tap) { const b = spot(tap[1]); css($("tap"), { left: b.x + b.w / 2 + "px", top: b.y + b.h / 2 - scroll + "px", transform: `scale(${mix(1.7, 0.85, p(t, tap[0] - 0.4, 0.4)).toFixed(3)})` }); }
 }
@@ -234,7 +232,7 @@ const DRAW = {
     const block = (id, a, b, from = 90) => css($(id), { opacity: t < a ? 0 : 1 - p(t, b - 0.18, 0.18, even), transform: `translateX(${mix(from, 0, p(t, a, 0.45)) - 70 * p(t, b - 0.18, 0.18, late)}px)` });
     block("c0", s + 0.3, at.type.start); all("i", strip).forEach((d, i) => css(d, { background: i < 12 * p(t, s + 0.4, 0.6, even) ? "var(--lamp)" : "#ffffff33" }));
     block("c1", press + 0.45, at.six.start); block("c2", at.six.start + 0.1, at.phone.start);
-    const r = inPage("answer").hidden ? ["", ""] : [inPage("range").textContent.replace(" to ", "–"), inPage("safe").textContent.split(" ")[0]]; $("c1n").textContent = r[0]; $("c2n").textContent = r[1];
+    const r = inPage("result").className === "empty" ? ["", ""] : [inPage("range").textContent.replace(" to ", "–"), inPage("safe").textContent.split(" ")[0]]; $("c1n").textContent = r[0]; $("c2n").textContent = r[1];
     css($("c1used"), { width: 234 * p(t, press + 0.6, 0.4) + "px" }); css($("c1band"), { left: 4 + 167 * 3 + "px", width: 66 * 3 * p(t, press + 0.9, 0.5) + "px" });
     pop($("c3"), t, w("phone", 0.28), 0.35, 1.5); pop($("c4"), t, w("phone", 0.68), 0.35, 1.5);
     camera("phone", t, [960, 540, 1, 0], [[at.type.start - 0.2, 0.6, [610, 560, 1.75, -1.5]], [keysAt[6] - 0.6, 0.5, [590, 560, 1.85, 1.5]], [press - 0.1, 0.6, [960, 540, 1, 0]], [at.six.start, 0.6, [980, 520, 1.05, 0]], [at.phone.start - 0.1, 0.7, [960, 540, 1, 0]]]);
@@ -285,7 +283,7 @@ async function start(story, quiet) {
   scenes = [["meter", 0, "cut"], ["boom", at.boom.start, "cut"], ["triple", at.triple.start, "up"], ["month", at.late.start, "left"], ["phone", f, "zoom"], ["homes", at.homes.start, "down"], ["trust", at.safe.start, "left"], ["perfect", at.perfect.start, "cut"], ["chart", at.ten.start, "up"], ["next", at.next.start, "left"], ["end", at.git.start, "zoom"]]
     .map(([id, from, how], i, a) => ({ id, from, how, to: a[i + 1]?.[1] ?? total + 1, leave: a[i + 1]?.[2] ?? "cut" }));
   dayAt = [at.late.start + 0.15, w("late", 0.62) - at.late.start]; billAt = w("late", 0.84) - 0.3; noAt = w("perfect", 0.68); if (silent) noAt = at.perfect.start + 0.9;
-  change = at.type.start - 0.6; press = at.range.start - 0.1;
+  press = at.range.start - 0.1;
   const k = silent ? 0.09 : 0.11; keysAt = [...Array.from({ length: 6 }, (_, i) => (silent ? at.type.start + 0.5 : w("type", 0.22)) + i * k), ...Array.from({ length: 6 }, (_, i) => (silent ? at.type.start + 1.9 : w("type", 0.68)) + i * k)];
   dots = (silent ? [1.2, 0, 1.8, 2.1, 2.4, 1.5] : [0.46, 0, 0.7, 0.78, 0.9, 0.6].map(x => x * (at.better.end - at.better.start))).map(x => at.better.start + x); dots[1] = at.ten.start + 0.5;
   $("cap").className = silent ? "silent" : "";
@@ -330,7 +328,7 @@ function sounds() {
   add(w("hook", 0.4), "whoosh", 0.5, 0.6); add(w("hook", 0.52), "count", 0.5, 0.9); add(at.one.start - 0.1, "whoosh", 0.6, 0.5); add(at.one.start + 0.2, "riser", 0.9, at.boom.start - at.one.start - 0.42); add(at.boom.start - 0.06, "tick", 1.3);
   add(at.boom.start, "boom", 1.2); add(at.triple.start + 0.35, "riser", 0.4, 0.8); add(w("triple", 0.62), "hit", 0.8);
   for (let d = 1; d < 30; d += 2) add(dayAt[0] + dayAt[1] * (d / 30), "paper", 0.35); add(billAt + 0.27, "hit", 1.1); add(billAt, "whoosh", 0.6, 0.35);
-  add(at.fix.start, "rewind", 1, 1); add(at.fix.start + 1.05, "riser", 0.5, 0.42); add(change, "tap", 0.8); keysAt.forEach((k, i) => add(k, "key", 0.8 + 0.2 * noise(i))); add(press, "tap", 1.1); add(press + 0.5, "ding", 0.8); add(at.six.start + 0.1, "pop", 0.8);
+  add(at.fix.start, "rewind", 1, 1); add(at.fix.start + 1.05, "riser", 0.5, 0.42); keysAt.forEach((k, i) => add(k, "key", 0.8 + 0.2 * noise(i))); add(press, "tap", 1.1); add(press + 0.5, "ding", 0.8); add(at.six.start + 0.1, "pop", 0.8);
   add(at.phone.start + 0.05, "whoosh", 0.7, 0.8); add(w("phone", 0.28), "hit", 0.5); add(w("phone", 0.68), "hit", 0.5);
   const gather = w("homes", 0.74); for (let i = 0; i < 55; i += 3) add(at.homes.start + 0.1 + (gather - at.homes.start - 0.2) * i / 60, "switch", 0.5 + 0.2 * noise(i)); add(gather, "whoosh", 0.7, 0.8);
   for (let k = at.hidden.start + 0.2; k < at.safe.start - 0.2; k += 0.3) add(k, "blip", 0.5);
